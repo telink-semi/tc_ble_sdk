@@ -26,16 +26,14 @@
 
 #include "app_config.h"
 
-
 #if (FEATURE_TEST_MODE == TEST_2M_CODED_PHY_CONNECTION)
 
-extern 	int	central_pairing_enable;
-extern 	int central_unpair_enable;
+extern int central_pairing_enable;
+extern int central_unpair_enable;
 
-extern	int central_disconnect_connhandle;
+extern int central_disconnect_connhandle;
 
-extern	int user_manual_pairing;
-
+extern int user_manual_pairing;
 
 /**
  * @brief      keyboard task handler
@@ -52,9 +50,6 @@ void proc_keyboard(u8 e, u8 *p, int n);
  * @return  none.
  */
 void proc_master_role_unpair(void);
-
-
-
 
 #endif /* APP_UI_H_ */
 

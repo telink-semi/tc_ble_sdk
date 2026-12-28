@@ -26,25 +26,22 @@
 
 #include "vendor/common/user_config.h"
 
-
-
 #ifndef ACL_CENTRAL_CUSTOM_PAIR_ENABLE
-#define ACL_CENTRAL_CUSTOM_PAIR_ENABLE					0
+#define ACL_CENTRAL_CUSTOM_PAIR_ENABLE 0
 #endif
-
 
 #ifndef FLASH_CUSTOM_PAIRING_MAX_SIZE
-#define FLASH_CUSTOM_PAIRING_MAX_SIZE     				4096
+#define FLASH_CUSTOM_PAIRING_MAX_SIZE 4096
 #endif
 
-
-/*!  Pair parameter manager type */
-typedef struct _attribute_aligned_(4){ 
-	u8 manual_pair;
-	u8 mac_type;  //address type
-	u8 mac[6];
-	u32 pair_tick;
-}man_pair_t;
+/*! Pair parameter manager type */
+typedef struct _attribute_aligned_(4)
+{
+    u8 manual_pair;
+    u8 mac_type;  //address type
+    u8 mac[6];
+    u32 pair_tick;
+} man_pair_t;
 
 extern man_pair_t blm_manPair;
 
@@ -76,7 +73,6 @@ int user_tbl_slave_mac_search(u8 adr_type, u8 * adr);
  */
 int user_tbl_slave_mac_add(u8 adr_type, u8 *adr);
 
-
 /**
  * @brief      Delete bonding info.
  * @param[in]  adr_type   address type
@@ -92,9 +88,5 @@ int user_tbl_slave_mac_delete_by_adr(u8 adr_type, u8 *adr);
  * @return     none.
  */
 void user_tbl_slave_mac_delete_all(void);
-
-
-
-
 
 #endif /* APP_PAIR_H_ */

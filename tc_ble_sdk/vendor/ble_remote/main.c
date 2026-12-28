@@ -27,7 +27,6 @@
 #include "rc_ir_learn.h"
 #include "stack/ble/ble.h"
 
-
 extern void rc_ir_irq_prc(void);
 
 /**
@@ -38,19 +37,19 @@ extern void rc_ir_irq_prc(void);
 _attribute_ram_code_ void irq_handler(void)
 {
 #if (REMOTE_IR_ENABLE)
-	rc_ir_irq_prc();
+    rc_ir_irq_prc();
 #endif
 
 #if (REMOTE_IR_LEARN_ENABLE)
     ir_learn_irq_handler();
 #endif
-	blc_sdk_irq_handler();
+    blc_sdk_irq_handler();
 
 }
 
 /**
- * @brief		This is main function
- * @param[in]	none
+ * @brief       This is main function
+ * @param[in]   none
  * @return      none
  */
 #if (PM_DEEPSLEEP_RETENTION_ENABLE)
@@ -59,37 +58,37 @@ _attribute_ram_code_sec_noinline_
 int main(void)
 {
 
-	#if (BLE_APP_PM_ENABLE)
-		blc_pm_select_internal_32k_crystal();
-	#endif
-	cpu_wakeup_init(DCDC_LDO_MODE, INTERNAL_CAP_XTAL24M);
+    #if (BLE_APP_PM_ENABLE)
+    blc_pm_select_internal_32k_crystal();
+    #endif
+    cpu_wakeup_init(DCDC_LDO_MODE, INTERNAL_CAP_XTAL24M);
 
-	wd_32k_stop();
+    wd_32k_stop();
 
-	/* detect if MCU is wake_up from deep retention mode */
-	int deepRetWakeUp = pm_is_MCU_deepRetentionWakeup();  //MCU deep retention wakeUp
+    /* detect if MCU is wake_up from deep retention mode */
+    int deepRetWakeUp = pm_is_MCU_deepRetentionWakeup();  //MCU deep retention wakeUp
 
-	
-	clock_init(SYS_CLK_TYPE);
+    clock_init(SYS_CLK_TYPE);
 
-	rf_drv_ble_init();
+    rf_drv_ble_init();
 
-	gpio_init(!deepRetWakeUp);
+    gpio_init(!deepRetWakeUp);
 
+    if (deepRetWakeUp)  //MCU wake_up from deepSleep retention mode
+    {
+        user_init_deepRetn();
+    }
+    else  //MCU power_on or wake_up from deepSleep mode
+    {
+        user_init_normal();
+    }
 
-	if(deepRetWakeUp){ //MCU wake_up from deepSleep retention mode
-		user_init_deepRetn();
-	}
-	else{ //MCU power_on or wake_up from deepSleep mode
-		user_init_normal();
-	}
+    irq_enable();
 
-	irq_enable();
-
-	while(1)
-	{
-		main_loop();
-	}
-	return 0;
+    while (1)
+    {
+        main_loop();
+    }
+    return 0;
 }
 

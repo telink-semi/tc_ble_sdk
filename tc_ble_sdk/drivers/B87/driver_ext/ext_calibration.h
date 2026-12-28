@@ -1,7 +1,7 @@
 /********************************************************************************************************
  * @file    ext_calibration.h
  *
- * @brief   This is the header file for B85
+ * @brief   This is the header file for B87
  *
  * @author  BLE Group
  * @date    May 8,2018

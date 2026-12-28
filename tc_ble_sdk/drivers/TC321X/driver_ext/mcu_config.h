@@ -41,7 +41,7 @@
 #define FLASH_P25Q80SU_SUPPORT_EN					1
 #define FLASH_P25Q16SU_SUPPORT_EN					1
 #define FLASH_TH25Q80U_SUPPORT_EN					1
-
+#define FLASH_TH25D40UC_SUPPORT_EN					1
 
 /**
  * @brief	this MCU do not support multiple priority interrupt, do not change this macro !!!

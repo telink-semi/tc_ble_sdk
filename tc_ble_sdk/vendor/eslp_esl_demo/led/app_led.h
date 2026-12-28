@@ -28,7 +28,7 @@
 #ifndef APP_LED
 #define APP_LED
 
-#define APP_LED_MAX_LEDS    4
+#define APP_LED_MAX_LEDS 4
 
 typedef enum {
     APP_LED_TYPE_SRGB = 0x00,

@@ -316,6 +316,18 @@ SET_BOOT:
 	tj			COPY_RAMCODE_END
 SET_BOOT_END:
 
+	tmov	r0, #0
+	tloadr	r1, DAT0 + 72		@ r1 = _retention_bss_start_
+	tloadr	r2, DAT0 + 76		@ r2 = _retention_bss_end_
+
+ZERO_RETENTION_BSS_BEGIN:
+	tcmp	r1, r2
+	tjge	ZERO_RETENTION_BSS_END
+	tstorer	r0, [r1, #0]
+	tadd	r1, #4
+	tj		ZERO_RETENTION_BSS_BEGIN
+ZERO_RETENTION_BSS_END:
+
 COPY_RAMCODE_START:
 	tjl			rf_sw_config
     tjl 		copy_ramcode
@@ -387,6 +399,8 @@ DAT0:
     .word   (_cstartup_ram_funcs_size_)
     .word   (_reboot_data_size_)
     .word   (_reboot_data_size_div_16_)
+    .word   (_retention_bss_start_)     @72
+    .word   (_retention_bss_end_)       @76
 
 DATA_I:
 	.word	_dstored_					@0

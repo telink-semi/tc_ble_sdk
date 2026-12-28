@@ -24,24 +24,29 @@
 #ifndef LL_PM_H_
 #define LL_PM_H_
 
-
-
 /**
- *  @brief	Enumeration defining sleep mode masks.
+ *  @brief  Enumeration defining sleep mode masks.
  */
 typedef enum {
-	PM_SLEEP_DISABLE		= 0,
-	PM_SLEEP_LEG_ADV		= BIT(0),
-	PM_SLEEP_LEG_SCAN 		= BIT(1),
-	PM_SLEEP_ACL_SLAVE		= BIT(2),     	    PM_SLEEP_ACL_PERIPHR		= BIT(2),
-	PM_SLEEP_ACL_MASTER 	= BIT(3),       	PM_SLEEP_ACL_CENTRAL 		= BIT(3),
-	PM_SLEEP_EXT_ADV	    = BIT(4),
-	PM_SLEEP_PDA_SYNC		= BIT(5),
-    PM_SLEEP_PAWRS_SUB      = BIT(6),
-    PM_SLEEP_PAWRS_RSP      = BIT(7),
-}sleep_mask_t;
+    PM_SLEEP_DISABLE    = 0,
+    PM_SLEEP_LEG_ADV    = BIT(0),
+    PM_SLEEP_LEG_SCAN   = BIT(1),
+    PM_SLEEP_ACL_SLAVE  = BIT(2), PM_SLEEP_ACL_PERIPHR = BIT(2),
+    PM_SLEEP_ACL_MASTER = BIT(3), PM_SLEEP_ACL_CENTRAL = BIT(3),
+    PM_SLEEP_EXT_ADV    = BIT(4),
+    PM_SLEEP_PDA_SYNC   = BIT(5),
+    PM_SLEEP_PAWRS_SUB  = BIT(6),
+    PM_SLEEP_PAWRS_RSP  = BIT(7),
+} sleep_mask_t;
+
 /**
- *  @brief	DeepSleepRetention_Enable
+ * @brief	Telink defined Low power state Type
+ */
+#define			PM_SLEEP_MODE_SUSPEND				BIT(0)	/* enable suspend */
+#define			PM_SLEEP_MODE_SUSPEND_DEEPRTEN		BIT(1)	/* enable suspend and deepretn */
+
+/**
+ *  @brief  DeepSleepRetention_Enable
  */
 typedef enum {
     PM_DeepRetn_Disable = 0x00,
@@ -55,14 +60,12 @@ typedef enum {
  */
 void blc_ll_initPowerManagement_module(void);
 
-
 /**
  * @brief   LinkLayer initialization after deepSleep retention wake_up
  * @param   none
  * @return  none
  */
 void blc_ll_recoverDeepRetention(void);
-
 
 /**
  * @brief   for user to set low power mode mask
@@ -71,6 +74,12 @@ void blc_ll_recoverDeepRetention(void);
  */
 void blc_pm_setSleepMask(sleep_mask_t mask);
 
+/**
+ * @brief   for user to set low power mode mask
+ * @param   mask - low power mode mask
+ * @return  none
+ */
+void blc_pm_setSleepModeEnableMask(u8 mask);
 
 /**
  * @brief   for user to enable or disable deepSleep retention function
@@ -85,7 +94,6 @@ void blc_pm_setDeepsleepRetentionEnable(deep_retn_en_t en);
  * @return  none
  */
 void blc_pm_setWakeupSource(SleepWakeupSrc_TypeDef wakeup_src);
-
 
 /**
  * @brief   for user to get low power mode wake up time
@@ -115,7 +123,6 @@ void blc_pm_setDeepsleepRetentionEarlyWakeupTiming(u32 earlyWakeup_us);
  */
 void blc_pm_setDeepsleepRetentionType(SleepMode_TypeDef sleep_type);
 
-
 /**
  * @brief   application wake up low power mode process callback function
  */
@@ -135,7 +142,5 @@ void blc_pm_setAppWakeupLowPower(u32 wakeup_tick, u8 enable);
  * @return  none.
  */
 void blc_pm_registerAppWakeupLowPowerCb(pm_appWakeupLowPower_callback_t cb);
-
-
 
 #endif /* LL_PM_H_ */

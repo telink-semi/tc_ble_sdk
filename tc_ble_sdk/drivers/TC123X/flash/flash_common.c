@@ -39,24 +39,32 @@
 	#9 Due to the high power supply voltage of VDDF(greater than 2.0V), the TC123X can only use wide-voltage Flash. Issue:RAP-3.
 
     If add flash type, need pay attention to the read uid command and the bit number of status register
-	Flash Type	  uid CMD	   MID		 Company	Sector Erase Time(MAX)
-	P25Q40SU      0x4b       0x136085     PUYA          30ms
-    P25Q80SU      0x4b       0x146085     PUYA          20ms
-    TH25Q80U      0x4b       0x1471cd     TSINGTENG     2ms
-	P25Q16SU      0x4b       0x156085     PUYA          30ms
-	ZB25WD80C	  0x4b		 0x0114325E   ZB			500ms
-	UC25WD20      0x4b       0x1260b3     UCUN          20ms
-	UC25WD40IB    0x4b       0x1360b3     UCUN          20ms
+	Flash Type            uid CMD   MID         Company   Sector Erase Time(MAX)
+	P25Q40SU              0x4b      0x136085    PUYA      30ms
+	P25Q80SU              0x4b      0x146085    PUYA      20ms
+	TH25Q80U              0x4b      0x1471cd    TSINGTENG 2ms
+	P25Q16SU              0x4b      0x156085    PUYA      30ms
+	ZB25WD80C             0x4b      0x0114325E  ZB        500ms
+	UC25WQ20IBG           0x4b      0x011260B3  UCUN      8ms
+	UC25WD20              0x4b      0x1260b3    UCUN      20ms
+	UC25WD40IB            0x4b      0x1360b3    UCUN      20ms
+	P25D24U               0x4b      0x124585    PUYA      20ms
+	TH25D40UC             0x4b      0x1371cd    TSINGTENG 20ms
+	TH25D20UB             0x4b      0x1271cd    TSINGTENG 20ms
  */
 const flash_hal_handler_t flash_list[] = {
 	//128K
 	{0x114485,flash_get_lock_block_mid114485, flash_unlock_mid114485, flash_lock_mid114485,FLASH_LOCK_LOW_64K_MID114485},
 	{0x1164c8,flash_get_lock_block_mid1164c8, flash_unlock_mid1164c8, flash_lock_mid1164c8,FLASH_LOCK_LOW_64K_MID1164C8},
 	//256K
+	{0x124585,flash_get_lock_block_mid124585, flash_unlock_mid124585, flash_lock_mid124585,FLASH_LOCK_LOW_128K_MID124585},
 	{0x1260b3,flash_get_lock_block_mid1260b3, flash_unlock_mid1260b3, flash_lock_mid1260b3,FLASH_LOCK_LOW_128K_MID1260B3},
+	{0x1271cd,flash_get_lock_block_mid1271cd, flash_unlock_mid1271cd, flash_lock_mid1271cd,FLASH_LOCK_LOW_128K_MID1271CD},
+	{0x011260b3,flash_get_lock_block_mid011260b3, flash_unlock_mid011260b3, flash_lock_mid011260b3,FLASH_LOCK_LOW_128K_MID011260B3},
 	//512K
 	{0x1360b3,flash_get_lock_block_mid1360b3, flash_unlock_mid1360b3, flash_lock_mid1360b3,FLASH_LOCK_LOW_256K_MID1360B3},
 	{0x136085,flash_get_lock_block_mid136085, flash_unlock_mid136085, flash_lock_mid136085,FLASH_LOCK_LOW_256K_MID136085},
+	{0x1371cd,flash_get_lock_block_mid1371cd, flash_unlock_mid1371cd, flash_lock_mid1371cd,FLASH_LOCK_LOW_256K_MID1371CD},
 	//1M
 	{0x146085,flash_get_lock_block_mid146085, flash_unlock_mid146085, flash_lock_mid146085,FLASH_LOCK_LOW_512K_MID146085},
 	{0x1471cd,flash_get_lock_block_mid1471cd, flash_unlock_mid1471cd, flash_lock_mid1471cd,FLASH_LOCK_LOW_512K_MID1471cd},

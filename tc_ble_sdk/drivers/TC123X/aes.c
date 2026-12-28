@@ -31,6 +31,7 @@
  * @brief       This function servers to initialize aes_128 encryption
  * @return      none
  */
+_attribute_ram_code_     /* BLE USED */
 void aes_init(void)
 {
 	reg_rst1 |= FLD_RST1_AES;

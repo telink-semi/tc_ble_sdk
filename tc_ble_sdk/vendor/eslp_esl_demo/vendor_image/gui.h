@@ -24,12 +24,12 @@
 #ifndef _TELINK_ESL_GUI_H
 #define _TELINK_ESL_GUI_H
 
-#define END_MARK          0
+#define END_MARK 0
 
-#define CNY_CHAR          'Y'
-#define USD_CHAR          '$'
-#define EUR_CHAR          'E'
-#define GBP_CHAR          'F'
+#define CNY_CHAR 'Y'
+#define USD_CHAR '$'
+#define EUR_CHAR 'E'
+#define GBP_CHAR 'F'
 
 #define FONT_8_16_WIDTH   8
 #define FONT_8_16_HEIGHT  16
@@ -117,6 +117,5 @@ unsigned char GUI_DispPic(unsigned char *image, int x, int y, const unsigned cha
  * @return     none.
  */
 void GUI_Clear(unsigned char *image, unsigned char colour);
-
 
 #endif

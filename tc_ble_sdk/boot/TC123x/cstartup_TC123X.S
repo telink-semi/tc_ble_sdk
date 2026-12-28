@@ -1,7 +1,7 @@
 /********************************************************************************************************
  * @file    cstartup_TC123X.S
  *
- * @brief   This is the boot file for TC321X
+ * @brief   This is the boot file for TC123X
  *
  * @author  BLE GROUP
  * @date    06,2020
@@ -201,13 +201,14 @@ __reset:
 
 #if GPIO_DEBUG_EN
 	@ add debug, PB4 output 1
+	@ Note: PB OEN is active low on TC123X (0: output enable, 1: input), so clear PB4 bit.
 	tloadr     	r1, DEBUG_GPIO_OEN    @0x80050a  PB oen
-	tmov		r0, #16		@0b 00010000
+	tmov		r0, #239		@0b 11101111, clear PB4 oen bit
 	tstorerb	r0, [r1, #0]
 
 	tloadr     	r1, DEBUG_GPIO_OUTPUT
 	tmov		r0, #16			@0b 00010000
-	tstorerb	r0, [r1, #0]	@0x8005c4  PB output set
+	tstorerb	r0, [r1, #0]	@0x800530  PB output set
 #endif
 
 
@@ -319,6 +320,18 @@ SET_BOOT:
 	tj			COPY_RAMCODE_END
 SET_BOOT_END:
 
+	tmov	r0, #0
+	tloadr	r1, DAT0 + 72		@ r1 = _retention_bss_start_
+	tloadr	r2, DAT0 + 76		@ r2 = _retention_bss_end_
+
+ZERO_RETENTION_BSS_BEGIN:
+	tcmp	r1, r2
+	tjge	ZERO_RETENTION_BSS_END
+	tstorer	r0, [r1, #0]
+	tadd	r1, #4
+	tj		ZERO_RETENTION_BSS_BEGIN
+ZERO_RETENTION_BSS_END:
+
 COPY_RAMCODE_START:
 	//tjl			rf_sw_config
     tjl 		copy_ramcode
@@ -390,6 +403,8 @@ DAT0:
     .word   (_cstartup_ram_funcs_size_)
     .word   (_reboot_data_size_)
     .word   (_reboot_data_size_div_16_)
+    .word   (_retention_bss_start_)     @72
+    .word   (_retention_bss_end_)       @76
 
 DATA_I:
 	.word	_dstored_					@0

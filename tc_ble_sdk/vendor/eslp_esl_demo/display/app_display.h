@@ -28,7 +28,7 @@
 #ifndef APP_DISPLAY
 #define APP_DISPLAY
 
-#define APP_DISPLAY_MAX_DISPLAYS    4
+#define APP_DISPLAY_MAX_DISPLAYS 4
 
 typedef bool (*app_display_image_cb_t)(void);
 typedef bool (*app_display_get_buffer_cb_t)(u8 **buffer_ptr);

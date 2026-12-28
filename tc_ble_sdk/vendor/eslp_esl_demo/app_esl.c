@@ -48,17 +48,17 @@
 
 typedef struct
 {
-    bool             active;
-    u32              start;
-    u32              timeout;
+    bool active;
+    u32 start;
+    u32 timeout;
     blc_esl_handle_t handle;
 } unassociateTimer_t;
 
 typedef struct
 {
     bool active;
-    u32  timer;
-    u32  lastTick;
+    u32 timer;
+    u32 lastTick;
 } currentTime_t;
 
 typedef struct
@@ -76,8 +76,6 @@ typedef struct {
     bool active : 1;
     // Pending timed command
     bool pendingUpdate : 1;
-    // Display has been requested
-    bool newImage : 1;
     // Last requested image index
     u8 imageIdx;
     // Image index in timed command
@@ -87,20 +85,20 @@ typedef struct {
 } displayControl_t;
 
 _attribute_data_retention_ u8 hostMallocBuffer[HOST_MALLOC_BUFF_SIZE];
-_attribute_data_retention_ static currentTime_t      currentTime                                 = {0};
+_attribute_data_retention_ static currentTime_t currentTime = {0};
 _attribute_data_retention_ bool pendingUnassociate;
-_attribute_data_retention_ static unassociateTimer_t unTimer                                     = {0};
-_attribute_data_retention_ static blc_esls_displayData_t       displayData[ESLS_DISPLAYS_SUPPORTED];
+_attribute_data_retention_ static unassociateTimer_t unTimer = {0};
+_attribute_data_retention_ static blc_esls_displayData_t displayData[ESLS_DISPLAYS_SUPPORTED];
 _attribute_data_retention_ static blc_esls_sensorInformation_t sensorInformation[ESLS_SENSORS_SUPPORTED];
-_attribute_data_retention_ static blc_esls_ledInformation_t    ledInformation[ESLS_LEDS_SUPPORTED];
-_attribute_data_retention_ static blc_eslss_regParam_t         eslsRegParam;
-_attribute_data_retention_ static ledControlData_t   ledControlData[ARRAY_SIZE(ledInformation)];
+_attribute_data_retention_ static blc_esls_ledInformation_t ledInformation[ESLS_LEDS_SUPPORTED];
+_attribute_data_retention_ static blc_eslss_regParam_t eslsRegParam;
+_attribute_data_retention_ static ledControlData_t ledControlData[ARRAY_SIZE(ledInformation)];
 _attribute_data_retention_ static displayControl_t displayControlData[ARRAY_SIZE(displayData)];
 #if APP_VENDOR_IMAGE
 _attribute_data_retention_ static u8 app_vendor_image_idx = 0;
 #endif
-static const electronicShelfLabelParam_t                       electronicShelfLabelParams = {
-                          .eslssParam = &eslsRegParam,
+static const electronicShelfLabelParam_t electronicShelfLabelParams = {
+    .eslssParam = &eslsRegParam,
 };
 // Random image type
 static const u8 image_type_uuid[] = {0x28, 0xb7, 0x63, 0x2c, 0xc4, 0xd4, 0x43, 0x1f, 0x8c, 0x2d, 0xa3, 0xeb, 0xd1, 0x7a, 0xfc, 0x00};
@@ -113,10 +111,10 @@ _attribute_data_retention_ static blc_esls_state_t state = BLC_ESLS_STATE_UNASSO
 
 static void reloadUnassociateTimer(u32 timeout, blc_esl_handle_t handle)
 {
-    unTimer.active  = true;
-    unTimer.handle  = handle;
+    unTimer.active = true;
+    unTimer.handle = handle;
     unTimer.timeout = timeout;
-    unTimer.start   = clock_time();
+    unTimer.start = clock_time();
 }
 
 static void stopUnassociateTimer(void)
@@ -126,10 +124,14 @@ static void stopUnassociateTimer(void)
 
 static void checkUnassociateTimer(void)
 {
-    if (unTimer.active && clock_time_exceed(unTimer.start, unTimer.timeout)) {
-        if (unTimer.handle.type == BLC_ESL_TRANSPORT_TYPE_ACL) {
+    if (unTimer.active && clock_time_exceed(unTimer.start, unTimer.timeout))
+    {
+        if (unTimer.handle.type == BLC_ESL_TRANSPORT_TYPE_ACL)
+        {
             blc_ll_disconnect(unTimer.handle.connHandle, HCI_ERR_REMOTE_USER_TERM_CONN);
-        } else {
+        }
+        else
+        {
             pendingUnassociate = false;
             blc_eslp_esl_unassociate();
         }
@@ -140,11 +142,13 @@ static void checkUnassociateTimer(void)
 
 static bool currentTimeCheckTimedCommand(u32 time)
 {
-    if (!currentTime.active) {
+    if (!currentTime.active)
+    {
         return false;
     }
 
-    if (currentTime.timer <= time) {
+    if (currentTime.timer <= time)
+    {
         return (time - currentTime.timer) <= IMPLAUSIBLE_TIME_OFFSET_MS;
     }
 
@@ -153,7 +157,8 @@ static bool currentTimeCheckTimedCommand(u32 time)
 
 static bool currentTimeExpired(u32 prev, u32 next, u32 expirationTime)
 {
-    if (next > prev) {
+    if (next > prev)
+    {
         return (expirationTime > prev) && (expirationTime <= next);
     }
 
@@ -169,29 +174,34 @@ static u16 updateBasicState(blc_eslss_controlPointResponseHdr_t *rsp)
 
     basicState->serviceNeeded = 0;
     // make this simple assumption that we are synchronized only in synchronized state
-    basicState->synchronized         = (state == BLC_ESLS_STATE_SYNCHRONIZED ? 1 : 0);
-    basicState->pendingLedUpdate     = 0;
+    basicState->synchronized = (state == BLC_ESLS_STATE_SYNCHRONIZED ? 1 : 0);
+    basicState->pendingLedUpdate = 0;
     basicState->pendingDisplayUpdate = 0;
-    basicState->activeLed            = 0;
+    basicState->activeLed = 0;
 
-    for (u8 i = 0; i < ARRAY_SIZE(ledControlData); i++) {
+    for (u8 i = 0; i < ARRAY_SIZE(ledControlData); i++)
+    {
         ledControlData_t *ledControl = &ledControlData[i];
-        bool              ledActive  = false;
+        bool ledActive = false;
 
         ledActive = app_led_is_active(i);
-        if (ledActive) {
+        if (ledActive)
+        {
             basicState->activeLed = 1;
         }
 
-        if (ledControl->pendingUpdate) {
+        if (ledControl->pendingUpdate)
+        {
             basicState->pendingLedUpdate = 1;
         }
     }
 
-    for (u8 i = 0; i < ARRAY_SIZE(displayControlData); i++) {
+    for (u8 i = 0; i < ARRAY_SIZE(displayControlData); i++)
+    {
         displayControl_t *displayControl = &displayControlData[i];
 
-        if (displayControl->pendingUpdate) {
+        if (displayControl->pendingUpdate)
+        {
             basicState->pendingDisplayUpdate = 1;
         }
     }
@@ -199,39 +209,10 @@ static u16 updateBasicState(blc_eslss_controlPointResponseHdr_t *rsp)
     return sizeof(*basicState);
 }
 
-static void displayControlDataLoop(u8 displayId)
-{
-    displayControl_t *displayCtrl = &displayControlData[displayId];
-    if (displayCtrl->newImage && !app_display_is_busy(displayId)) {
-        u16 imageSize;
-        u8 *image;
-
-        if (!app_display_get_buffer(displayId, &image) ||
-                !app_display_get_info(displayId, NULL, NULL, NULL, &imageSize)) {
-            goto done;
-        }
-
-#if APP_VENDOR_IMAGE
-        if (displayCtrl->imageIdx == app_vendor_image_idx) {
-            if (app_vendor_image_get_image_size() == imageSize) {
-                app_vendor_image_get_image(image);
-                app_display_image(displayId);
-            }
-        } else {
-#endif
-            app_image_storage_get_image_data(displayCtrl->imageIdx, 0, imageSize, image);
-            app_display_image(displayId);
-#if APP_VENDOR_IMAGE
-        }
-#endif
-done:
-        displayCtrl->newImage = false;
-    }
-}
-
 static void app_esl_leds_fill_led_information(void)
 {
-    for (u8 i = 0; i < min(app_led_get_num_leds(), ARRAY_SIZE(ledInformation)); i++) {
+    for (u8 i = 0; i < min(app_led_get_num_leds(), ARRAY_SIZE(ledInformation)); i++)
+    {
         app_led_config_t config;
 
         app_led_get_info(i, &config);
@@ -242,360 +223,508 @@ static void app_esl_leds_fill_led_information(void)
     }
 }
 
+static u32 app_esl_get_image_size(u8 image_id)
+{
+    u32 imageLength = 0;
+
+#if APP_VENDOR_IMAGE
+    if (image_id == app_vendor_image_idx)
+    {
+        imageLength = app_vendor_image_get_image_size();
+    }
+    else
+    {
+#endif
+        app_image_storage_get_image_length(image_id, &imageLength);
+#if APP_VENDOR_IMAGE
+    }
+#endif
+
+    return imageLength;
+}
+
+static bool app_esl_image_display_possible(u8 display_id, u8 image_id, u8 *error)
+{
+    u32 imageLength = 0;
+    u16 expectedImageLength = 0;
+    u8 internal_error;
+
+    if (!app_display_get_info(display_id, NULL, NULL, NULL, &expectedImageLength))
+    {
+        internal_error = BLC_ESLSS_ERROR_CODE_UNSPECIFIED;
+
+        goto failed;
+    }
+
+    imageLength = app_esl_get_image_size(image_id);
+
+    if (imageLength != expectedImageLength)
+    {
+        internal_error = BLC_ESLSS_ERROR_CODE_IMAGE_NOT_AVAILABLE;
+
+        goto failed;
+    }
+
+    return true;
+    failed:
+    if (error)
+    {
+        *error = internal_error;
+    }
+
+    return false;
+}
+
+static bool app_esl_image_display(u8 display_id, u8 image_id, u8 *error)
+{
+    u8 internal_error;
+    u8 *image;
+    u32 image_length;
+
+    if (!app_esl_image_display_possible(display_id, image_id, &internal_error))
+    {
+        goto failed;
+    }
+
+    image_length = app_esl_get_image_size(image_id);
+    if (!app_display_get_buffer(display_id, &image))
+    {
+        internal_error = BLC_ESLSS_ERROR_CODE_UNSPECIFIED;
+        goto failed;
+    }
+
+    // Check if display is available to display new image
+    if (app_display_is_busy(display_id))
+    {
+        internal_error = BLC_ESLSS_ERROR_CODE_RETRY;
+        goto failed;
+    }
+
+#if APP_VENDOR_IMAGE
+    if (image_id == app_vendor_image_idx)
+    {
+        app_vendor_image_get_image(image);
+    }
+    else
+    {
+#endif
+        app_image_storage_get_image_data(image_id, 0, image_length, image);
+#if APP_VENDOR_IMAGE
+    }
+#endif
+    app_display_image(display_id);
+
+    return true;
+
+    failed:
+    if (error)
+    {
+        *error = internal_error;
+    }
+
+    return false;
+}
+
 static void app_esl_handleControlPointCmds(blc_eslp_esl_controlPointCommant_t *cmd)
 {
-    u8                                   rspBuf[MAX_ESL_PAYLOAD_SIZE];
+    u8 rspBuf[MAX_ESL_PAYLOAD_SIZE];
     blc_eslss_controlPointResponseHdr_t *response = (blc_eslss_controlPointResponseHdr_t *)rspBuf;
-    blc_eslss_controlPointCommandHdr_t  *command  = (blc_eslss_controlPointCommandHdr_t *)cmd->cmds;
-    u8                                   rspIndex = 0;
-    u8                                   rspLeft  = 0;
+    blc_eslss_controlPointCommandHdr_t *command = (blc_eslss_controlPointCommandHdr_t *)cmd->cmds;
+    u8 rspIndex = 0;
+    u8 rspLeft = 0;
 
-    for (u8 i = 0; i < cmd->numCmds; i++) {
-        if (command->eslId != BLC_ESLS_ESL_ID_BROADCAST) {
+    for (u8 i = 0; i < cmd->numCmds; i++)
+    {
+        if (command->eslId != BLC_ESLS_ESL_ID_BROADCAST)
+        {
             rspLeft++;
         }
 
         command = (blc_eslss_controlPointCommandHdr_t *)(((u8 *)command) + blc_esl_getCommandSize(command));
     }
 
-    if (rspLeft * BLC_ESLS_CMD_RSP_MIN_LENGTH > sizeof(rspBuf)) {
+    if (rspLeft * BLC_ESLS_CMD_RSP_MIN_LENGTH > sizeof(rspBuf))
+    {
         return;
     }
 
     command = (blc_eslss_controlPointCommandHdr_t *)cmd->cmds;
 
-    for (u8 i = 0; i < cmd->numCmds; i++) {
+    for (u8 i = 0; i < cmd->numCmds; i++)
+    {
         u16 rspLen = 0;
-        u8  rsp[BLC_ESLS_CMD_RSP_MAX_LENGTH];
+        u8 rsp[BLC_ESLS_CMD_RSP_MAX_LENGTH];
 
-        switch (command->opcode) {
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_PING:
-            if (command->eslId != BLC_ESLS_ESL_ID_BROADCAST) {
+        switch (command->opcode)
+        {
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_PING:
+            if (command->eslId != BLC_ESLS_ESL_ID_BROADCAST)
+            {
                 rspLen = updateBasicState((blc_eslss_controlPointResponseHdr_t *)rsp);
             }
             break;
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_0:
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_1:
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_2:
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_3:
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_4:
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_5:
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_6:
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_7:
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_8:
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_9:
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_A:
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_B:
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_C:
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_D:
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_E:
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_F:
-        {
-            blc_eslss_controlPointCommandVendorSpecific_t *v = (blc_eslss_controlPointCommandVendorSpecific_t *)command;
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_0:
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_1:
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_2:
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_3:
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_4:
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_5:
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_6:
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_7:
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_8:
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_9:
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_A:
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_B:
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_C:
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_D:
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_E:
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_VENDOR_F:
+            {
+                blc_eslss_controlPointCommandVendorSpecific_t *v = (blc_eslss_controlPointCommandVendorSpecific_t *)command;
 #if APP_VENDOR_IMAGE
-            if (!app_vendor_image_handle_vendor_cmd(v, (blc_eslss_controlPointResponseHdr_t *)rsp)) {
+                if (!app_vendor_image_handle_vendor_cmd(v, (blc_eslss_controlPointResponseHdr_t *)rsp))
+                {
 #endif
-                blc_eslss_controlPointResponseError_t *errorRsp = (blc_eslss_controlPointResponseError_t *)rsp;
-                errorRsp->hdr.opcode                            = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_ERROR;
-                errorRsp->error                                 = BLC_ESLSS_ERROR_CODE_INVALID_OPCODE;
+                    blc_eslss_controlPointResponseError_t *errorRsp = (blc_eslss_controlPointResponseError_t *)rsp;
+                    errorRsp->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_ERROR;
+                    errorRsp->error = BLC_ESLSS_ERROR_CODE_INVALID_OPCODE;
 #if APP_VENDOR_IMAGE
-            }
+                }
 #endif
 
-            if (command->eslId != BLC_ESLS_ESL_ID_BROADCAST) {
-                rspLen = blc_esl_getResponseSize((blc_eslss_controlPointResponseHdr_t *)rsp);
+                if (command->eslId != BLC_ESLS_ESL_ID_BROADCAST)
+                {
+                    rspLen = blc_esl_getResponseSize((blc_eslss_controlPointResponseHdr_t *)rsp);
+                }
+                break;
             }
-            break;
-        }
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_SERVICE_RESET:
-        {
-            if (command->eslId != BLC_ESLS_ESL_ID_BROADCAST) {
-                rspLen = updateBasicState((blc_eslss_controlPointResponseHdr_t *)rsp);
-            }
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_SERVICE_RESET:
+            {
+                if (command->eslId != BLC_ESLS_ESL_ID_BROADCAST)
+                {
+                    rspLen = updateBasicState((blc_eslss_controlPointResponseHdr_t *)rsp);
+                }
 
-            break;
-        }
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_UNASSOCIATE_FROM_AP:
+                break;
+            }
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_UNASSOCIATE_FROM_AP:
             rspLen = updateBasicState((blc_eslss_controlPointResponseHdr_t *)rsp);
             // TODO: We should disconnect after sending notification. Currently set timer and discnnect then
             pendingUnassociate = true;
             reloadUnassociateTimer(1000 * 1000, cmd->handle);
             break;
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_FACTORY_RESET:
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_FACTORY_RESET:
             // No response required, we should disconnect
             pendingUnassociate = true;
             blc_ll_disconnect(cmd->handle.connHandle, HCI_ERR_REMOTE_USER_TERM_CONN);
             break;
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_UPDATE_COMPLETE:
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_UPDATE_COMPLETE:
             // No response required
             break;
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_READ_SENSOR_DATA:
-        {
-            if (command->eslId != BLC_ESLS_ESL_ID_BROADCAST) {
-                blc_eslss_controlPointCommandReadSensorData_t *sensorCmd = (blc_eslss_controlPointCommandReadSensorData_t *) command;
-                blc_eslss_controlPointResponseSensorValue_t *sensorRsp = (blc_eslss_controlPointResponseSensorValue_t *) rsp;
-                u8 val[15];
-                u8 valLength = sizeof(val);
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_READ_SENSOR_DATA:
+            {
+                if (command->eslId != BLC_ESLS_ESL_ID_BROADCAST)
+                {
+                    blc_eslss_controlPointCommandReadSensorData_t *sensorCmd = (blc_eslss_controlPointCommandReadSensorData_t *) command;
+                    blc_eslss_controlPointResponseSensorValue_t *sensorRsp = (blc_eslss_controlPointResponseSensorValue_t *) rsp;
+                    u8 val[15];
+                    u8 valLength = sizeof(val);
 
-                app_sensor_read(sensorCmd->sensorId, &valLength, val);
+                    app_sensor_read(sensorCmd->sensorId, &valLength, val);
 
-                sensorRsp->hdr.opcode = BLC_ESLSS_SENSOR_VALUE_OPCODE(valLength);
-                sensorRsp->sensorId = sensorCmd->sensorId;
-                memcpy(sensorRsp->sensorData, val, valLength);
-                rspLen = blc_esl_getResponseSize(&sensorRsp->hdr);
-            }
-            break;
-        }
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_DISPLAY_IMAGE:
-        {
-            blc_eslss_controlPointCommandDisplayImage_t *displayImage = (blc_eslss_controlPointCommandDisplayImage_t *) command;
-            displayControl_t *displayControl = &displayControlData[displayImage->displayId];
-            u32 imageLength = 0;
-            u16 expectedImageLength = 0;
-
-            tlkapi_printf(APP_LOG_EN, "DISPLAY [%d] IMAGE [%d]", displayImage->displayId, displayImage->imageId);
-
-            app_image_storage_get_image_length(displayImage->imageId, &imageLength);
-            app_display_get_info(displayImage->displayId, NULL, NULL, NULL, &expectedImageLength);
-
-#if APP_VENDOR_IMAGE
-            if (displayImage->imageId == app_vendor_image_idx) {
-                imageLength = app_vendor_image_get_image_size();
-            }
-#endif
-
-            if (imageLength != expectedImageLength) {
-                if (displayImage->hdr.eslId != BLC_ESLS_ESL_ID_BROADCAST) {
-                    blc_eslss_controlPointResponseError_t *errorRsp = (blc_eslss_controlPointResponseError_t *) rsp;
-                    errorRsp->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_ERROR;
-                    errorRsp->error = BLC_ESLSS_ERROR_CODE_IMAGE_NOT_AVAILABLE;
-                    rspLen = blc_esl_getResponseSize(&errorRsp->hdr);
+                    sensorRsp->hdr.opcode = BLC_ESLSS_SENSOR_VALUE_OPCODE(valLength);
+                    sensorRsp->sensorId = sensorCmd->sensorId;
+                    memcpy(sensorRsp->sensorData, val, valLength);
+                    rspLen = blc_esl_getResponseSize(&sensorRsp->hdr);
                 }
-
                 break;
             }
-            displayControl->active = true;
-            displayControl->newImage = true;
-            displayControl->imageIdx = displayImage->imageId;
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_REFRESH_DISPLAY:
+            {
+                blc_eslss_controlPointCommandRefreshDisplay_t *refreshCmd = (blc_eslss_controlPointCommandRefreshDisplay_t *)command;
+                displayControl_t *displayControl = &displayControlData[refreshCmd->displayId];
 
-            if (displayImage->hdr.eslId != BLC_ESLS_ESL_ID_BROADCAST) {
-                blc_eslss_controlPointResponseDisplayState_t *displayState = (blc_eslss_controlPointResponseDisplayState_t *) rsp;
-                displayState->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_DISPLAY_STATE;
-                displayState->displayId = displayImage->displayId;
-                displayState->imageId = displayImage->imageId;
-                rspLen = blc_esl_getResponseSize(&displayState->hdr);
-            }
+                tlkapi_printf(APP_LOG_EN, "DISPLAY [%d] refresh", refreshCmd->displayId);
 
-            break;
-        }
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_DISPLAY_TIMED_IMAGE:
-        {
-            blc_eslss_controlPointCommandDisplayTimedImage_t *displayTimedImage = (blc_eslss_controlPointCommandDisplayTimedImage_t *) command;
-            displayControl_t *displayControl = &displayControlData[displayTimedImage->displayId];
-            u32 imageLength = 0;
-            u16 expectedImageLength = 0;
-
-            app_image_storage_get_image_length(displayTimedImage->imageId, &imageLength);
-            app_display_get_info(displayTimedImage->displayId, NULL, NULL, NULL, &expectedImageLength);
-
-#if APP_VENDOR_IMAGE
-            if (displayTimedImage->imageId == app_vendor_image_idx) {
-                imageLength = app_vendor_image_get_image_size();
-            }
-#endif
-
-            if (imageLength != expectedImageLength) {
-                if (displayTimedImage->hdr.eslId != BLC_ESLS_ESL_ID_BROADCAST) {
-                    blc_eslss_controlPointResponseError_t *errorRsp = (blc_eslss_controlPointResponseError_t *) rsp;
-                    errorRsp->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_ERROR;
-                    errorRsp->error = BLC_ESLSS_ERROR_CODE_IMAGE_NOT_AVAILABLE;
-                    rspLen = blc_esl_getResponseSize(&errorRsp->hdr);
-                }
-
-                break;
-            }
-
-            if (displayControl->pendingUpdate) {
-                if (displayTimedImage->absoluteTime == 0) {
-                    // 3.9.2.9.1 Handling multiple Display Timed Image commands "If the value of the Absolute Time parameter
-                    // is zero (0x00000000), then the pending Display Timed Image command shall be deleted.
-                    displayControl->pendingUpdate = true;
-                    if (displayTimedImage->hdr.eslId != BLC_ESLS_ESL_ID_BROADCAST) {
-                        blc_eslss_controlPointResponseDisplayState_t *displayState = (blc_eslss_controlPointResponseDisplayState_t *) rsp;
-                        displayState->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_DISPLAY_STATE;
-                        displayState->displayId = displayTimedImage->displayId;
-                        displayState->imageId = displayTimedImage->imageId;
-                        rspLen = blc_esl_getResponseSize(&displayState->hdr);
+                if (!displayControl->active)
+                {
+                    if (refreshCmd->hdr.eslId != BLC_ESLS_ESL_ID_BROADCAST)
+                    {
+                        blc_eslss_controlPointResponseError_t *errorRsp = (blc_eslss_controlPointResponseError_t *)rsp;
+                        errorRsp->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_ERROR;
+                        errorRsp->error = BLC_ESLSS_ERROR_CODE_IMAGE_NOT_AVAILABLE;
+                        rspLen = blc_esl_getResponseSize(&errorRsp->hdr);
                     }
+
                     break;
                 }
 
-                if (displayTimedImage->absoluteTime != displayControl->pendingUpdateAbsoluteTime) {
+                if (refreshCmd->hdr.eslId != BLC_ESLS_ESL_ID_BROADCAST)
+                {
+                    blc_eslss_controlPointResponseDisplayState_t *displayState = (blc_eslss_controlPointResponseDisplayState_t *)rsp;
+                    displayState->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_DISPLAY_STATE;
+                    displayState->displayId = refreshCmd->displayId;
+                    displayState->imageId = displayControl->imageIdx;
+                    rspLen = blc_esl_getResponseSize(&displayState->hdr);
+                }
+
+                break;
+            }
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_DISPLAY_IMAGE:
+            {
+                blc_eslss_controlPointCommandDisplayImage_t *displayImage = (blc_eslss_controlPointCommandDisplayImage_t *)command;
+                displayControl_t *displayControl = &displayControlData[displayImage->displayId];
+                u8 error;
+
+                tlkapi_printf(APP_LOG_EN, "DISPLAY [%d] IMAGE [%d]", displayImage->displayId, displayImage->imageId);
+
+                if (!app_esl_image_display(displayImage->displayId, displayImage->imageId, &error))
+                {
+                    if (displayImage->hdr.eslId != BLC_ESLS_ESL_ID_BROADCAST)
+                    {
+                        blc_eslss_controlPointResponseError_t *errorRsp = (blc_eslss_controlPointResponseError_t *)rsp;
+                        errorRsp->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_ERROR;
+                        errorRsp->error = error;
+                        rspLen = blc_esl_getResponseSize(&errorRsp->hdr);
+                    }
+
+                    break;
+                }
+
+                displayControl->active = true;
+                displayControl->imageIdx = displayImage->imageId;
+
+                if (displayImage->hdr.eslId != BLC_ESLS_ESL_ID_BROADCAST)
+                {
+                    blc_eslss_controlPointResponseDisplayState_t *displayState = (blc_eslss_controlPointResponseDisplayState_t *)rsp;
+                    displayState->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_DISPLAY_STATE;
+                    displayState->displayId = displayImage->displayId;
+                    displayState->imageId = displayImage->imageId;
+                    rspLen = blc_esl_getResponseSize(&displayState->hdr);
+                }
+
+                break;
+            }
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_DISPLAY_TIMED_IMAGE:
+            {
+                blc_eslss_controlPointCommandDisplayTimedImage_t *displayTimedImage = (blc_eslss_controlPointCommandDisplayTimedImage_t *)command;
+                displayControl_t *displayControl = &displayControlData[displayTimedImage->displayId];
+                u8 error;
+
+                if (!app_esl_image_display_possible(displayTimedImage->displayId, displayTimedImage->imageId, &error))
+                {
+                    if (displayTimedImage->hdr.eslId != BLC_ESLS_ESL_ID_BROADCAST)
+                    {
+                        blc_eslss_controlPointResponseError_t *errorRsp = (blc_eslss_controlPointResponseError_t *)rsp;
+                        errorRsp->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_ERROR;
+                        errorRsp->error = error;
+                        rspLen = blc_esl_getResponseSize(&errorRsp->hdr);
+                    }
+
+                    break;
+                }
+
+                if (displayControl->pendingUpdate)
+                {
+                    if (displayTimedImage->absoluteTime == 0)
+                    {
+                    // 3.9.2.9.1 Handling multiple Display Timed Image commands "If the value of the Absolute Time parameter
+                    // is zero (0x00000000), then the pending Display Timed Image command shall be deleted.
+                        displayControl->pendingUpdate = true;
+                        if (displayTimedImage->hdr.eslId != BLC_ESLS_ESL_ID_BROADCAST)
+                        {
+                            blc_eslss_controlPointResponseDisplayState_t *displayState = (blc_eslss_controlPointResponseDisplayState_t *)rsp;
+                            displayState->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_DISPLAY_STATE;
+                            displayState->displayId = displayTimedImage->displayId;
+                            displayState->imageId = displayTimedImage->imageId;
+                            rspLen = blc_esl_getResponseSize(&displayState->hdr);
+                        }
+                        break;
+                    }
+
+                    if (displayTimedImage->absoluteTime != displayControl->pendingUpdateAbsoluteTime)
+                    {
                     // 3.9.2.9.1 Handling multiple Display Timed Image commands "Otherwise, the ESL shall send the Error response:
                     // Queue Full, as described in Section 3.9.3.1, because it is not permitted to have more than one
                     // Display Timed Image command pending. In this case, the Display Timed Image command that was already
                     // pending remains unchanged.
-                    if (displayTimedImage->hdr.eslId != BLC_ESLS_ESL_ID_BROADCAST) {
-                        blc_eslss_controlPointResponseError_t *errorRsp = (blc_eslss_controlPointResponseError_t *) rsp;
+                        if (displayTimedImage->hdr.eslId != BLC_ESLS_ESL_ID_BROADCAST)
+                        {
+                            blc_eslss_controlPointResponseError_t *errorRsp = (blc_eslss_controlPointResponseError_t *)rsp;
+                            errorRsp->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_ERROR;
+                            errorRsp->error = BLC_ESLSS_ERROR_CODE_QUEUE_FULL;
+                            rspLen = blc_esl_getResponseSize(&errorRsp->hdr);
+                        }
+                        break;
+                    }
+
+                // If the value of the Absolute_Time parameter in the new command is equal to the value of the
+                // Absolute_Time parameter in the pending Display Timed Image command, then the newly received
+                // command shall replace the old pending command.
+                }
+
+                if (!currentTimeCheckTimedCommand(displayTimedImage->absoluteTime))
+                {
+                    if (displayTimedImage->hdr.eslId != BLC_ESLS_ESL_ID_BROADCAST)
+                    {
+                        blc_eslss_controlPointResponseError_t *errorRsp = (blc_eslss_controlPointResponseError_t *)rsp;
                         errorRsp->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_ERROR;
-                        errorRsp->error = BLC_ESLSS_ERROR_CODE_QUEUE_FULL;
+                        errorRsp->error = BLC_ESLSS_ERROR_CODE_IMPLAUSIBLE_ABSOLUTE_TIME;
                         rspLen = blc_esl_getResponseSize(&errorRsp->hdr);
                     }
                     break;
                 }
 
-                // If the value of the Absolute_Time parameter in the new command is equal to the value of the
-                // Absolute_Time parameter in the pending Display Timed Image command, then the newly received
-                // command shall replace the old pending command.
-            }
+                displayControl->pendingUpdate = true;
+                displayControl->pendingUpdateImageIdx = displayTimedImage->imageId;
+                displayControl->pendingUpdateAbsoluteTime = displayTimedImage->absoluteTime;
 
-            if (!currentTimeCheckTimedCommand(displayTimedImage->absoluteTime)) {
-                if (displayTimedImage->hdr.eslId != BLC_ESLS_ESL_ID_BROADCAST) {
-                    blc_eslss_controlPointResponseError_t *errorRsp = (blc_eslss_controlPointResponseError_t *) rsp;
-                    errorRsp->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_ERROR;
-                    errorRsp->error = BLC_ESLSS_ERROR_CODE_IMPLAUSIBLE_ABSOLUTE_TIME;
-                    rspLen = blc_esl_getResponseSize(&errorRsp->hdr);
+                if (displayTimedImage->hdr.eslId != BLC_ESLS_ESL_ID_BROADCAST)
+                {
+                    blc_eslss_controlPointResponseDisplayState_t *displayState = (blc_eslss_controlPointResponseDisplayState_t *)rsp;
+                    displayState->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_DISPLAY_STATE;
+                    displayState->displayId = displayTimedImage->displayId;
+                    displayState->imageId = displayTimedImage->imageId;
+                    rspLen = blc_esl_getResponseSize(&displayState->hdr);
                 }
                 break;
             }
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_LED_CONTROL:
+            {
+                blc_eslss_controlPointCommandLedControl_t *ledCommand = (blc_eslss_controlPointCommandLedControl_t *)command;
+                u8 ledId = ledCommand->ledId;
+                app_led_command_t app_led_command = {
+                    .settings.colorRed = ledCommand->colorRed,
+                    .settings.colorGreen = ledCommand->colorGreen,
+                    .settings.colorBlue = ledCommand->colorBlue,
+                    .settings.brightness = ledCommand->brightness,
+                    .bit_off_period = ledCommand->flashingPattern[5],
+                    .bit_on_period = ledCommand->flashingPattern[6],
+                    .repeat_duration = ledCommand->repeatDuration,
+                    .repeat_type = ledCommand->repeatType,
+                };
+                app_led_config_t config;
 
-            displayControl->pendingUpdate = true;
-            displayControl->pendingUpdateImageIdx = displayTimedImage->imageId;
-            displayControl->pendingUpdateAbsoluteTime = displayTimedImage->absoluteTime;
+                memcpy(app_led_command.pattern, ledCommand->flashingPattern, sizeof(app_led_command.pattern));
 
-            if (displayTimedImage->hdr.eslId != BLC_ESLS_ESL_ID_BROADCAST) {
-                blc_eslss_controlPointResponseDisplayState_t *displayState = (blc_eslss_controlPointResponseDisplayState_t *) rsp;
-                displayState->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_DISPLAY_STATE;
-                displayState->displayId = displayTimedImage->displayId;
-                displayState->imageId = displayTimedImage->imageId;
-                rspLen = blc_esl_getResponseSize(&displayState->hdr);
-            }
-            break;
-        }
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_LED_CONTROL:
-        {
-            blc_eslss_controlPointCommandLedControl_t *ledCommand      = (blc_eslss_controlPointCommandLedControl_t *)command;
-            u8                                         ledId           = ledCommand->ledId;
-            app_led_command_t                          app_led_command = {
-                                         .settings.colorRed   = ledCommand->colorRed,
-                                         .settings.colorGreen = ledCommand->colorGreen,
-                                         .settings.colorBlue  = ledCommand->colorBlue,
-                                         .settings.brightness = ledCommand->brightness,
-                                         .bit_off_period      = ledCommand->flashingPattern[5],
-                                         .bit_on_period       = ledCommand->flashingPattern[6],
-                                         .repeat_duration     = ledCommand->repeatDuration,
-                                         .repeat_type         = ledCommand->repeatType,
-            };
-            app_led_config_t config;
-
-            memcpy(app_led_command.pattern, ledCommand->flashingPattern, sizeof(app_led_command.pattern));
-
-            app_led_command_apply(ledCommand->ledId, &app_led_command);
-            if (app_led_get_info(ledCommand->ledId, &config) && config.type == APP_LED_TYPE_SRGB) {
+                app_led_command_apply(ledCommand->ledId, &app_led_command);
+                if (app_led_get_info(ledCommand->ledId, &config) && config.type == APP_LED_TYPE_SRGB)
+                {
                 // Need to update LED in case of RGB LED
-                app_esl_leds_fill_led_information();
-                blc_eslss_updateEslLedInformation(0xFFFF, min(app_led_get_num_leds(), ARRAY_SIZE(ledInformation)), ledInformation);
-            }
-
-            if (command->eslId != BLC_ESLS_ESL_ID_BROADCAST) {
-                blc_eslss_controlPointResponseLedState_t *ledState = (blc_eslss_controlPointResponseLedState_t *)rsp;
-                ledState->hdr.opcode                               = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_LED_STATE,
-                ledState->ledId                                    = ledId;
-                rspLen                                             = sizeof(blc_eslss_controlPointResponseLedState_t);
-            }
-            break;
-        }
-        case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_LED_TIMED_CONTROL:
-        {
-            blc_eslss_controlPointCommandLedTimedControl_t *ledTimedCommand = (blc_eslss_controlPointCommandLedTimedControl_t *)command;
-            u8                                              ledId           = ledTimedCommand->ledId;
-
-            if (ledControlData[ledId].pendingUpdate) {
-                if (ledTimedCommand->absoluteTime == 0) {
-                    // ESLS spec 3.9.2.11.1 Handling multiple LED Timed Control commands "If the value of the Absolute
-                    // Time parameter is zero (0x00000000), then the pending LED Timed Control command shall be deleted."
-                    tlkapi_printf(APP_LOG_EN, "LED [%d] pending update: true -> false", ledId);
-
-                    ledControlData[ledId].pendingUpdate = false;
-                    if (ledTimedCommand->hdr.eslId != BLC_ESLS_ESL_ID_BROADCAST) {
-                        blc_eslss_controlPointResponseLedState_t *ledState = (blc_eslss_controlPointResponseLedState_t *)rsp;
-                        ledState->hdr.opcode                               = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_LED_STATE,
-                        ledState->ledId                                    = ledId;
-                        rspLen                                             = sizeof(blc_eslss_controlPointResponseLedState_t);
-                    }
-                    break;
+                    app_esl_leds_fill_led_information();
+                    blc_eslss_updateEslLedInformation(0xFFFF, min(app_led_get_num_leds(), ARRAY_SIZE(ledInformation)), ledInformation);
                 }
 
-                if (ledTimedCommand->absoluteTime != ledControlData[ledId].scheduledCommandTime) {
+                if (command->eslId != BLC_ESLS_ESL_ID_BROADCAST)
+                {
+                    blc_eslss_controlPointResponseLedState_t *ledState = (blc_eslss_controlPointResponseLedState_t *)rsp;
+                    ledState->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_LED_STATE,
+                    ledState->ledId = ledId;
+                    rspLen = sizeof(blc_eslss_controlPointResponseLedState_t);
+                }
+                break;
+            }
+            case BLC_ESLSS_CONTROL_POINT_COMMAND_OPCODE_LED_TIMED_CONTROL:
+            {
+                blc_eslss_controlPointCommandLedTimedControl_t *ledTimedCommand = (blc_eslss_controlPointCommandLedTimedControl_t *)command;
+                u8 ledId = ledTimedCommand->ledId;
+
+                if (ledControlData[ledId].pendingUpdate)
+                {
+                    if (ledTimedCommand->absoluteTime == 0)
+                    {
+                    // ESLS spec 3.9.2.11.1 Handling multiple LED Timed Control commands "If the value of the Absolute
+                    // Time parameter is zero (0x00000000), then the pending LED Timed Control command shall be deleted."
+                        tlkapi_printf(APP_LOG_EN, "LED [%d] pending update: true -> false", ledId);
+
+                        ledControlData[ledId].pendingUpdate = false;
+                        if (ledTimedCommand->hdr.eslId != BLC_ESLS_ESL_ID_BROADCAST)
+                        {
+                            blc_eslss_controlPointResponseLedState_t *ledState = (blc_eslss_controlPointResponseLedState_t *)rsp;
+                            ledState->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_LED_STATE,
+                            ledState->ledId = ledId;
+                            rspLen = sizeof(blc_eslss_controlPointResponseLedState_t);
+                        }
+                        break;
+                    }
+
+                    if (ledTimedCommand->absoluteTime != ledControlData[ledId].scheduledCommandTime)
+                    {
                     // ESLS spec 3.9.2.11.1 Handling multiple LED Timed Control commands "Otherwise,
                     // the ESL shall send the Error response: Queue Full, as described in Section 3.9.3.1, as it
                     // is not permitted to have more than one LED Timed Control command pending. In this case, the LED
                     // Timed Control command that was already pending remains unchanged.
-                    if (ledTimedCommand->hdr.eslId != BLC_ESLS_ESL_ID_BROADCAST) {
-                        blc_eslss_controlPointResponseError_t *errorRsp = (blc_eslss_controlPointResponseError_t *)rsp;
-                        errorRsp->hdr.opcode                            = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_ERROR;
-                        errorRsp->error                                 = BLC_ESLSS_ERROR_CODE_QUEUE_FULL;
-                        rspLen                                          = blc_esl_getResponseSize(&errorRsp->hdr);
+                        if (ledTimedCommand->hdr.eslId != BLC_ESLS_ESL_ID_BROADCAST)
+                        {
+                            blc_eslss_controlPointResponseError_t *errorRsp = (blc_eslss_controlPointResponseError_t *)rsp;
+                            errorRsp->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_ERROR;
+                            errorRsp->error = BLC_ESLSS_ERROR_CODE_QUEUE_FULL;
+                            rspLen = blc_esl_getResponseSize(&errorRsp->hdr);
+                        }
+                        break;
                     }
-                    break;
-                }
 
                 // ESLS spec 3.9.2.11.1 Handling multiple LED Timed Control commands "If the value of the
                 // Absolute_Time parameter in the new command is equal to the value of the Absolute_Time
                 // parameter in the pending LED Timed Control command, then the newly received command
                 // shall replace the old pending command.
-            }
+                }
 
-            if (!currentTimeCheckTimedCommand(ledTimedCommand->absoluteTime)) {
-                blc_eslss_controlPointResponseError_t *errorRsp = (blc_eslss_controlPointResponseError_t *)rsp;
-                errorRsp->hdr.opcode                            = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_ERROR;
-                errorRsp->error                                 = BLC_ESLSS_ERROR_CODE_IMPLAUSIBLE_ABSOLUTE_TIME;
-                rspLen                                          = blc_esl_getResponseSize(&errorRsp->hdr);
+                if (!currentTimeCheckTimedCommand(ledTimedCommand->absoluteTime))
+                {
+                    blc_eslss_controlPointResponseError_t *errorRsp = (blc_eslss_controlPointResponseError_t *)rsp;
+                    errorRsp->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_ERROR;
+                    errorRsp->error = BLC_ESLSS_ERROR_CODE_IMPLAUSIBLE_ABSOLUTE_TIME;
+                    rspLen = blc_esl_getResponseSize(&errorRsp->hdr);
+                    break;
+                }
+
+                ledControlData[ledId].scheduledCommand.settings.colorRed = ledTimedCommand->colorRed;
+                ledControlData[ledId].scheduledCommand.settings.colorGreen = ledTimedCommand->colorGreen;
+                ledControlData[ledId].scheduledCommand.settings.colorBlue = ledTimedCommand->colorBlue;
+                ledControlData[ledId].scheduledCommand.settings.brightness = ledTimedCommand->brightness;
+                ledControlData[ledId].scheduledCommand.bit_off_period = ledTimedCommand->flashingPattern[5];
+                ledControlData[ledId].scheduledCommand.bit_on_period = ledTimedCommand->flashingPattern[6];
+                ledControlData[ledId].scheduledCommand.repeat_duration = ledTimedCommand->repeatDuration;
+                ledControlData[ledId].scheduledCommand.repeat_type = ledTimedCommand->repeatType;
+                memcpy(ledControlData[ledId].scheduledCommand.pattern, ledTimedCommand->flashingPattern, 5);
+                ledControlData[ledId].scheduledCommandTime = ledTimedCommand->absoluteTime;
+                ledControlData[ledId].pendingUpdate = true;
+
+                if (command->eslId != BLC_ESLS_ESL_ID_BROADCAST)
+                {
+                    blc_eslss_controlPointResponseLedState_t *ledState = (blc_eslss_controlPointResponseLedState_t *)rsp;
+                    ledState->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_LED_STATE,
+                    ledState->ledId = ledId;
+                    rspLen = blc_esl_getResponseSize(&ledState->hdr);
+                }
                 break;
             }
-
-            ledControlData[ledId].scheduledCommand.settings.colorRed   = ledTimedCommand->colorRed;
-            ledControlData[ledId].scheduledCommand.settings.colorGreen = ledTimedCommand->colorGreen;
-            ledControlData[ledId].scheduledCommand.settings.colorBlue  = ledTimedCommand->colorBlue;
-            ledControlData[ledId].scheduledCommand.settings.brightness = ledTimedCommand->brightness;
-            ledControlData[ledId].scheduledCommand.bit_off_period      = ledTimedCommand->flashingPattern[5];
-            ledControlData[ledId].scheduledCommand.bit_on_period       = ledTimedCommand->flashingPattern[6];
-            ledControlData[ledId].scheduledCommand.repeat_duration     = ledTimedCommand->repeatDuration;
-            ledControlData[ledId].scheduledCommand.repeat_type         = ledTimedCommand->repeatType;
-            memcpy(ledControlData[ledId].scheduledCommand.pattern, ledTimedCommand->flashingPattern, 5);
-            ledControlData[ledId].scheduledCommandTime = ledTimedCommand->absoluteTime;
-            ledControlData[ledId].pendingUpdate        = true;
-
-            if (command->eslId != BLC_ESLS_ESL_ID_BROADCAST) {
-                blc_eslss_controlPointResponseLedState_t *ledState = (blc_eslss_controlPointResponseLedState_t *)rsp;
-                ledState->hdr.opcode                               = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_LED_STATE,
-                ledState->ledId                                    = ledId;
-                rspLen                                             = blc_esl_getResponseSize(&ledState->hdr);
-            }
-            break;
-        }
         }
 
-        if (rspLen) {
+        if (rspLen)
+        {
             rspLeft--;
             rspIndex++;
 
-            if ((unsigned int)(rspLen + (rspLeft * BLC_ESLS_CMD_RSP_MIN_LENGTH)) > (unsigned int)(sizeof(rspBuf) - (((u8 *) response) - rspBuf))) {
+            if ((unsigned int)(rspLen + (rspLeft * BLC_ESLS_CMD_RSP_MIN_LENGTH)) > (unsigned int)(sizeof(rspBuf) - (((u8 *) response) - rspBuf)))
+            {
                 // We can't fit this response, send error instead
                 blc_eslss_controlPointResponseError_t *errorRsp = (blc_eslss_controlPointResponseError_t *)rsp;
-                errorRsp->hdr.opcode                            = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_ERROR;
-                errorRsp->error                                 = BLC_ESLSS_ERROR_CODE_CAPACITY_LIMIT;
-                rspLen                                          = blc_esl_getResponseSize(&errorRsp->hdr);
+                errorRsp->hdr.opcode = BLC_ESLSS_CONTROL_POINT_RESPONSE_OPCODE_ERROR;
+                errorRsp->error = BLC_ESLSS_ERROR_CODE_CAPACITY_LIMIT;
+                rspLen = blc_esl_getResponseSize(&errorRsp->hdr);
             }
 
             memcpy((u8 *)response, rsp, rspLen);
         }
 
         response = (blc_eslss_controlPointResponseHdr_t *)(((u8 *)response) + rspLen);
-        command  = (blc_eslss_controlPointCommandHdr_t *)(((u8 *)command) + blc_esl_getCommandSize(command));
+        command = (blc_eslss_controlPointCommandHdr_t *)(((u8 *)command) + blc_esl_getCommandSize(command));
     }
 
-    if (rspIndex) {
+    if (rspIndex)
+    {
         blc_eslp_esl_controlPointResponse(cmd->handle, rspIndex, (blc_eslss_controlPointResponseHdr_t *)rspBuf);
     }
 
@@ -608,39 +737,44 @@ static int app_esl_prfEvtCb(u16 aclHandle, int evtID, u8 *pData, u16 dataLen)
     (void)dataLen;
     (void)aclHandle;
 
-    switch (evtID) {
-    case ESL_EVT_ESLP_ESL_CURRENT_ABSOLUTE_TIME:
+    switch (evtID)
     {
-        blc_eslp_esl_currentAbsoluteTimeEvt_t *pEvt = (blc_eslp_esl_currentAbsoluteTimeEvt_t *)pData;
+        case ESL_EVT_ESLP_ESL_CURRENT_ABSOLUTE_TIME:
+        {
+            blc_eslp_esl_currentAbsoluteTimeEvt_t *pEvt = (blc_eslp_esl_currentAbsoluteTimeEvt_t *)pData;
 
-        currentTime.active   = true;
-        currentTime.timer    = pEvt->time;
-        currentTime.lastTick = clock_time();
-        break;
-    }
-    case ESL_EVT_ESLP_ESL_CONTROL_POINT_CMD:
+            currentTime.active = true;
+            currentTime.timer = pEvt->time;
+            currentTime.lastTick = clock_time();
+            break;
+        }
+        case ESL_EVT_ESLP_ESL_CONTROL_POINT_CMD:
         app_esl_handleControlPointCmds((blc_eslp_esl_controlPointCommant_t *)pData);
         break;
-    case ESL_EVT_ESLP_ESL_STATE:
-    {
-        blc_eslp_esl_stateEvt_t *pEvt = (blc_eslp_esl_stateEvt_t *)pData;
+        case ESL_EVT_ESLP_ESL_STATE:
+        {
+            blc_eslp_esl_stateEvt_t *pEvt = (blc_eslp_esl_stateEvt_t *)pData;
 
-        if (pEvt->state == BLC_ESLS_STATE_UNSYNCHRONIZED) {
-            blc_ll_setAdvEnable(BLC_ADV_ENABLE); //ADV enable
-        } else if (pEvt->state == BLC_ESLS_STATE_UNASSOCIATED) {
+            if (pEvt->state == BLC_ESLS_STATE_UNSYNCHRONIZED)
+            {
+                blc_ll_setAdvEnable(BLC_ADV_ENABLE);  //ADV enable
+            }
+            else if (pEvt->state == BLC_ESLS_STATE_UNASSOCIATED)
+            {
             // Remove bonding information
-            blc_smp_eraseAllBondingInfo();
-            blc_ll_setAdvEnable(BLC_ADV_ENABLE); //ADV enable
-        } else if (pEvt->state == BLC_ESLS_STATE_UPDATING ||
-                   pEvt->state == BLC_ESLS_STATE_CONFIGURING ||
-                   pEvt->state == BLC_ESLS_STATE_SYNCHRONIZED) {
-        	blc_ll_setAdvEnable(BLC_ADV_DISABLE);
-        }
+                blc_smp_eraseAllBondingInfo();
+                blc_ll_setAdvEnable(BLC_ADV_ENABLE);  //ADV enable
+            } else if (pEvt->state == BLC_ESLS_STATE_UPDATING ||
+            pEvt->state == BLC_ESLS_STATE_CONFIGURING ||
+            pEvt->state == BLC_ESLS_STATE_SYNCHRONIZED)
+            {
+                blc_ll_setAdvEnable(BLC_ADV_DISABLE);
+            }
 
-        state = pEvt->state;
-        break;
-    }
-    default:
+            state = pEvt->state;
+            break;
+        }
+        default:
         break;
     }
 
@@ -649,7 +783,8 @@ static int app_esl_prfEvtCb(u16 aclHandle, int evtID, u8 *pData, u16 dataLen)
 
 static void currentTimeLoop(void)
 {
-    if (currentTime.active && clock_time_exceed(currentTime.lastTick, 1000)) {
+    if (currentTime.active && clock_time_exceed(currentTime.lastTick, 1000))
+    {
         // increase timer and check if any pending command timer expired
         u32 tick = clock_time();
         u32 prev = currentTime.timer;
@@ -657,29 +792,37 @@ static void currentTimeLoop(void)
         currentTime.timer += ((tick - currentTime.lastTick) / (SYSTEM_TIMER_TICK_1US * 1000));
         currentTime.lastTick = tick;
 
-        for (u8 i = 0; i < ARRAY_SIZE(ledControlData); i++) {
-			ledControlData_t *ledControl = &ledControlData[i];
-			app_led_config_t  config;
+        for (u8 i = 0; i < ARRAY_SIZE(ledControlData); i++)
+        {
+            ledControlData_t *ledControl = &ledControlData[i];
+            app_led_config_t config;
 
-			if (ledControl->pendingUpdate && currentTimeExpired(prev, currentTime.timer, ledControl->scheduledCommandTime)) {
-				// Move pending command to current command
-				app_led_command_apply(i, &ledControl->scheduledCommand);
-				if (app_led_get_info(i, &config) && config.type == APP_LED_TYPE_SRGB) {
-					// Need to update LED in case of RGB LED
-					app_esl_leds_fill_led_information();
-					blc_eslss_updateEslLedInformation(0xFFFF, min(app_led_get_num_leds(), ARRAY_SIZE(ledInformation)), ledInformation);
-				}
-				ledControl->pendingUpdate = false;
-			}
-		}
+            if (ledControl->pendingUpdate && currentTimeExpired(prev, currentTime.timer, ledControl->scheduledCommandTime))
+            {
+                // Move pending command to current command
+                app_led_command_apply(i, &ledControl->scheduledCommand);
+                if (app_led_get_info(i, &config) && config.type == APP_LED_TYPE_SRGB)
+                {
+                    // Need to update LED in case of RGB LED
+                    app_esl_leds_fill_led_information();
+                    blc_eslss_updateEslLedInformation(0xFFFF, min(app_led_get_num_leds(), ARRAY_SIZE(ledInformation)), ledInformation);
+                }
+                ledControl->pendingUpdate = false;
+            }
+        }
 
-        for (u8 i = 0; i < ARRAY_SIZE(displayControlData); i++) {
+        for (u8 i = 0; i < ARRAY_SIZE(displayControlData); i++)
+        {
             displayControl_t *displayControl = &displayControlData[i];
 
-            if (displayControl->pendingUpdate && currentTimeExpired(prev, currentTime.timer, displayControl->pendingUpdateAbsoluteTime)) {
-                displayControl->newImage = true;
-                displayControl->active = true;
-                displayControl->imageIdx = displayControl->pendingUpdateImageIdx;
+            if (displayControl->pendingUpdate && currentTimeExpired(prev, currentTime.timer, displayControl->pendingUpdateAbsoluteTime))
+            {
+                if (app_esl_image_display(i, displayControl->pendingUpdateImageIdx, NULL))
+                {
+                    displayControl->active = true;
+                    displayControl->imageIdx = displayControl->pendingUpdateImageIdx;
+                }
+
                 displayControl->pendingUpdate = false;
             }
         }
@@ -690,14 +833,18 @@ void app_esl_handle_controller_event(u32 h, u8 *p, int n)
 {
     blc_eslp_esl_stackEventCallback(h, p, n);
 
-    if (h & HCI_FLAG_EVENT_BT_STD) {
+    if (h & HCI_FLAG_EVENT_BT_STD)
+    {
         u8 evtCode = h & 0xff;
-        if (evtCode == HCI_EVT_DISCONNECTION_COMPLETE) {
+        if (evtCode == HCI_EVT_DISCONNECTION_COMPLETE)
+        {
             stopUnassociateTimer();
-            if (state == BLC_ESLS_STATE_UNASSOCIATED || state == BLC_ESLS_STATE_UNSYNCHRONIZED) {
-                blc_ll_setAdvEnable(BLC_ADV_ENABLE); //ADV enable
+            if (state == BLC_ESLS_STATE_UNASSOCIATED || state == BLC_ESLS_STATE_UNSYNCHRONIZED)
+            {
+                blc_ll_setAdvEnable(BLC_ADV_ENABLE);  //ADV enable
             }
-            if (pendingUnassociate) {
+            if (pendingUnassociate)
+            {
                 pendingUnassociate = false;
                 stopUnassociateTimer();
                 blc_eslp_esl_unassociate();
@@ -714,11 +861,12 @@ void app_esl_handle_host_event(u32 h, u8 *p, int n)
 
 static u16 ots_read_cb(blc_ots_object_id_t *id, u16 offset, u16 length, u8 **outData)
 {
-	_attribute_data_retention_ static u8 buf_temp[OTSS_L2CAP_MTU];
+    _attribute_data_retention_ static u8 buf_temp[OTSS_L2CAP_MTU];
 
     foreach_arr(i, objectIds)
     {
-        if (blc_ots_object_id_equal(&objectIds[i], id)) {
+        if (blc_ots_object_id_equal(&objectIds[i], id))
+        {
             u32 ret = app_image_storage_get_image_data(i, offset, min(length, sizeof(buf_temp)), buf_temp);
             *outData = buf_temp;
             return ret;
@@ -732,9 +880,11 @@ static u16 ots_write_cb(blc_ots_object_id_t *id, u8 mode, u16 offset, u16 length
 {
     foreach_arr(i, objectIds)
     {
-        if (blc_ots_object_id_equal(&objectIds[i], id)) {
+        if (blc_ots_object_id_equal(&objectIds[i], id))
+        {
             u16 ret = app_image_storage_image_write(i, length, offset, data, !!(mode & BLC_OTS_OACP_WRITE_MODE_TRUNCATE));
-            if (mode & BLC_OTS_OACP_WRITE_MODE_TRUNCATE) {
+            if (mode & BLC_OTS_OACP_WRITE_MODE_TRUNCATE)
+            {
                 app_image_storage_update_image_info(i, offset + length);
             }
 
@@ -746,7 +896,7 @@ static u16 ots_write_cb(blc_ots_object_id_t *id, u8 mode, u16 offset, u16 length
 }
 
 static const blc_otss_object_callbacks_t ots_callbacks = {
-    .read_cb  = ots_read_cb,
+    .read_cb = ots_read_cb,
     .write_cb = ots_write_cb,
 };
 
@@ -756,30 +906,34 @@ static void app_esl_add_objects(void)
 
     app_image_storage_init();
 
-    for (u8 i = 0; i < app_image_storage_get_max_image_number(); i++) {
+    for (u8 i = 0; i < app_image_storage_get_max_image_number(); i++)
+    {
         uuid_t type = {
-            .uuidLen     = ATT_128_UUID_LEN,
+            .uuidLen = ATT_128_UUID_LEN,
         };
 
         memcpy(type.uuidVal.u128, image_type_uuid, sizeof(type.uuidVal.u128));
         u32 props = BLC_OTS_OBJECT_PROPERTIES_READ |
-                    BLC_OTS_OBJECT_PROPERTIES_WRITE |
-                    BLC_OTS_OBJECT_PROPERTIES_PATCH |
-                    BLC_OTS_OBJECT_PROPERTIES_TRUNCATE;
+        BLC_OTS_OBJECT_PROPERTIES_WRITE |
+        BLC_OTS_OBJECT_PROPERTIES_PATCH |
+        BLC_OTS_OBJECT_PROPERTIES_TRUNCATE;
         blc_ots_object_size_t size = {
-            .currentSize   = 0,
+            .currentSize = 0,
             .allocatedSize = app_image_storage_get_max_image_length(),
         };
 
         app_image_storage_get_image_length(i, &size.currentSize);
 
-        if (blc_otss_objectAdd(&size, &type, props, &objectIds[i]) == BLE_SUCCESS) {
-            u8  objectName[] = {'i', 'd', ':', '0' + (i / 10), '0' + i};
+        if (blc_otss_objectAdd(&size, &type, props, &objectIds[i]) == BLE_SUCCESS)
+        {
+            u8 objectName[] = {'i', 'd', ':', '0' + (i / 10), '0' + i};
 
             blc_otss_objectSetName(&objectIds[i], objectName, sizeof(objectName));
 
             maxImageNum++;
-        } else {
+        }
+        else
+        {
             tlkapi_printf(APP_LOG_EN, "Failed to add object");
         }
     }
@@ -787,24 +941,27 @@ static void app_esl_add_objects(void)
 #if APP_VENDOR_IMAGE
     // Add one more object to represent the vendor image
     uuid_t type = {
-        .uuidLen     = ATT_16_UUID_LEN,
-        .uuidVal.u16 = 0xabcd, //TODO: set type of image
+        .uuidLen = ATT_16_UUID_LEN,
+        .uuidVal.u16 = 0xabcd,  //TODO: set type of image
     };
-    u32                   props = 0;
-    blc_ots_object_size_t size  = {
-         .currentSize   = app_vendor_image_get_image_size(),
-         .allocatedSize = app_vendor_image_get_image_size(),
+    u32 props = 0;
+    blc_ots_object_size_t size = {
+        .currentSize = app_vendor_image_get_image_size(),
+        .allocatedSize = app_vendor_image_get_image_size(),
     };
     blc_ots_object_id_t vendorObjectId;
 
-    if (blc_otss_objectAdd(&size, &type, props, &vendorObjectId) == BLE_SUCCESS) {
+    if (blc_otss_objectAdd(&size, &type, props, &vendorObjectId) == BLE_SUCCESS)
+    {
         u8 objectName[] = {'i', 'd', ':', '0' + (maxImageNum / 10), '0' + maxImageNum};
 
         blc_otss_objectSetName(&objectIds[maxImageNum], objectName, sizeof(objectName));
 
         app_vendor_image_idx = maxImageNum;
         maxImageNum++;
-    } else {
+    }
+    else
+    {
         tlkapi_printf(APP_LOG_EN, "Failed to add vendor image object");
     }
 #endif
@@ -820,11 +977,13 @@ static void app_esl_displays_init(void)
     app_display_register(app_display_dummy_get_iface(), NULL);
 #endif
 
-    for (u8 i = 0; i < app_display_get_num_displays(); i++) {
+    for (u8 i = 0; i < app_display_get_num_displays(); i++)
+    {
         app_display_clean(i);
     }
 
-    for (u8 i = 0; i < min(app_display_get_num_displays(), ARRAY_SIZE(displayData)); i++) {
+    for (u8 i = 0; i < min(app_display_get_num_displays(), ARRAY_SIZE(displayData)); i++)
+    {
         app_display_get_info(i, &displayData[i].width, &displayData[i].height, &displayData[i].displayType, NULL);
     }
 
@@ -851,17 +1010,22 @@ static void app_esl_sensors_init(void)
     app_sensor_register(app_sensor_dummy_type0_get_iface(), NULL);
     app_sensor_register(app_sensor_dummy_type1_get_iface(), NULL);
 
-    for (u8 i = 0; i < min(app_sensor_get_num_sensors(), ARRAY_SIZE(sensorInformation)); i++) {
+    for (u8 i = 0; i < min(app_sensor_get_num_sensors(), ARRAY_SIZE(sensorInformation)); i++)
+    {
         app_sensor_config_t config;
 
-        if (!app_sensor_get_info(i, &config)) {
+        if (!app_sensor_get_info(i, &config))
+        {
             continue;
         }
 
         sensorInformation[i].size = config.size == APP_SENSOR_SIZE_0 ? BLC_ESLS_SENSOR_INFORMATION_SIZE_0 : BLC_ESLS_SENSOR_INFORMATION_SIZE_1;
-        if (sensorInformation[i].size == BLC_ESLS_SENSOR_INFORMATION_SIZE_0) {
+        if (sensorInformation[i].size == BLC_ESLS_SENSOR_INFORMATION_SIZE_0)
+        {
             sensorInformation[i].sensorType0 = config.size0;
-        } else {
+        }
+        else
+        {
             sensorInformation[i].sensorType1 = config.size1;
         }
 
@@ -894,10 +1058,6 @@ void app_esl_loop(void)
     currentTimeLoop();
     checkUnassociateTimer();
 
-    for (u8 i = 0; i < ARRAY_SIZE(displayControlData); i++) {
-        displayControlDataLoop(i);
-    }
-
     app_sensor_loop();
     app_led_loop();
     app_display_loop();
@@ -905,16 +1065,19 @@ void app_esl_loop(void)
 
 bool app_esl_task_is_busy(void)
 {
-	// Allow sleep - for now there is no active LEDs or display
+    // Allow sleep - for now there is no active LEDs or display
     bool LED_BUSY_FLAG = false;
     bool DISPLAY_BUSY_FLAG = false;
 
-    for(u8 i = 0; i < APP_DISPLAY_MAX_DISPLAYS; i++) {
+    for (u8 i = 0; i < APP_DISPLAY_MAX_DISPLAYS; i++)
+    {
         DISPLAY_BUSY_FLAG |= app_display_is_busy(i);
     }
 
-    for(u8 i = 0; i < APP_LED_MAX_LEDS; i++) {
-        if (app_led_is_active(i)) {
+    for (u8 i = 0; i < APP_LED_MAX_LEDS; i++)
+    {
+        if (app_led_is_active(i))
+        {
             LED_BUSY_FLAG = true;
             break;
         }

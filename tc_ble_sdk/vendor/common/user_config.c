@@ -24,8 +24,8 @@
 #include "user_config.h"
 
 #if PM_DEEPSLEEP_RETENTION_ENABLE
-asm(".equ __PM_DEEPSLEEP_RETENTION_ENABLE,	1");
+asm(".equ __PM_DEEPSLEEP_RETENTION_ENABLE, 1");
 #else
-asm(".equ __PM_DEEPSLEEP_RETENTION_ENABLE,	0");
+asm(".equ __PM_DEEPSLEEP_RETENTION_ENABLE, 0");
 #endif
 asm(".global __PM_DEEPSLEEP_RETENTION_ENABLE");

@@ -24,10 +24,9 @@
 #ifndef RAM_CHECK_H_
 #define RAM_CHECK_H_
 
-
 /**
- * @brief		This function is used to check whether the firmware in RAM is OK.
- * @param[in]	none
+ * @brief       This function is used to check whether the firmware in RAM is OK.
+ * @param[in]   none
  * @return      none
  */
 void blc_app_ram_check(u32 ramStartAddr, u32 ramEndAddr, u32 flashStartAddr);

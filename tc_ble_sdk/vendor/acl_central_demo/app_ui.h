@@ -24,12 +24,10 @@
 #ifndef APP_UI_H_
 #define APP_UI_H_
 
+extern int central_pairing_enable;
+extern int central_unpair_enable;
 
-
-extern 	int	central_pairing_enable;
-extern 	int central_unpair_enable;
-
-extern	int central_disconnect_connhandle;
+extern int central_disconnect_connhandle;
 
 /**
  * @brief      keyboard task handler
@@ -47,14 +45,12 @@ void proc_keyboard(u8 e, u8 *p, int n);
  */
 void proc_master_role_unpair(void);
 
-
 /**
- * @brief		this function is used to detect if button pressed or released.
- * @param[in]	none
+ * @brief       this function is used to detect if button pressed or released.
+ * @param[in]   none
  * @return      none
  */
-void 	proc_button(void);
-
+void proc_button(void);
 
 /**
  * @brief       This function is used to send keyboard HID report by USB.
@@ -62,7 +58,7 @@ void 	proc_button(void);
  * @param[in]   p        - Pointer point to data buffer.
  * @return
  */
-void	att_keyboard (u16 conn, u8 *p);
+void att_keyboard (u16 conn, u8 *p);
 
 /**
  * @brief       This function is used to send consumer HID report by USB.
@@ -70,7 +66,6 @@ void	att_keyboard (u16 conn, u8 *p);
  * @param[in]   p        - Pointer point to data buffer.
  * @return
  */
-void	att_keyboard_media (u16 conn, u8 *p);
-
+void att_keyboard_media (u16 conn, u8 *p);
 
 #endif /* APP_UI_H_ */

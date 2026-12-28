@@ -24,15 +24,12 @@
 #ifndef ACL_CENTRAL_H_
 #define ACL_CENTRAL_H_
 
-
 /**
  * @brief      for user to initialize ACL connection central role.
  * @param      none
  * @return     none
  */
 void blc_ll_initAclCentralRole_module(void);
-
-
 
 /**
  * @brief      for user to initialize LinkLayer ACL connection RX FIFO.
@@ -42,7 +39,6 @@ void blc_ll_initAclCentralRole_module(void);
  *                     other: failed
  */
 ble_sts_t blc_ll_setAclCentralBaseConnectionInterval(conn_inter_t conn_interval);
-
 
 /**
  * @brief      this function is used to change the ACL connection parameters.
@@ -58,13 +54,11 @@ ble_sts_t blc_ll_setAclCentralBaseConnectionInterval(conn_inter_t conn_interval)
  */
 ble_sts_t blc_ll_updateConnection(u16 connHandle, conn_inter_t conn_min, conn_inter_t conn_max, u16 conn_latency, conn_tm_t timeout, u16 ce_min, u16 ce_max);
 
-
 /**
  * @brief      This function is used to customize Connection Establish Event
  * @param[in]  enable - 1: enable;  0: disable
  * @return     none
  */
 void blc_ll_customizeConnectionEstablishEvent(int enable);
-
 
 #endif /* ACL_CENTRAL_H_ */

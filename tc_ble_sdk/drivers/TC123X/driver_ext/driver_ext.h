@@ -1,7 +1,7 @@
 /********************************************************************************************************
  * @file    driver_ext.h
  *
- * @brief   This is the header file for B85
+ * @brief   This is the source file for TC123X
  *
  * @author  BLE Group
  * @date    May 8,2018

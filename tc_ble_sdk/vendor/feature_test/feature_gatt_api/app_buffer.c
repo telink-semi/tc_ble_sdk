@@ -28,53 +28,33 @@
 #include "app_config.h"
 #include "app_buffer.h"
 
-
 #if (FEATURE_TEST_MODE == TEST_GATT_API)
-
-
 
 /********************* ACL connection LinkLayer TX & RX data FIFO allocation, Begin *******************************/
 
 /**
- * @brief	ACL RX buffer. size & number defined in app_buffer.h
+ * @brief   ACL RX buffer. size & number defined in app_buffer.h
  * ACL RX FIFO is shared by all connections to hold LinkLayer RF RX data, user should define this buffer
  * if either ACl connection master role or ACl connection slave role is used.
  */
-_attribute_ble_data_retention_ u8	app_acl_rxfifo[ACL_RX_FIFO_SIZE * ACL_RX_FIFO_NUM] = {0};
-
+_attribute_ble_data_retention_ u8 app_acl_rxfifo[ACL_RX_FIFO_SIZE * ACL_RX_FIFO_NUM] = {0};
 
 /**
- * @brief	ACL TX buffer. size & number defined in app_buffer.h
+ * @brief   ACL TX buffer. size & number defined in app_buffer.h
  *  ACL MASTER TX buffer should be defined only when ACl connection master role is used.
  *  ACL SLAVE  TX buffer should be defined only when ACl connection slave role is used.
  */
-_attribute_ble_data_retention_ u8	app_acl_mstTxfifo[ACL_MASTER_TX_FIFO_SIZE * ACL_MASTER_TX_FIFO_NUM * ACL_CENTRAL_MAX_NUM] = {0};
-_attribute_ble_data_retention_ u8	app_acl_slvTxfifo[ACL_SLAVE_TX_FIFO_SIZE * ACL_SLAVE_TX_FIFO_NUM * ACL_PERIPHR_MAX_NUM] = {0};
+_attribute_ble_data_retention_ u8 app_acl_mstTxfifo[ACL_MASTER_TX_FIFO_SIZE * ACL_MASTER_TX_FIFO_NUM * ACL_CENTRAL_MAX_NUM] = {0};
+_attribute_ble_data_retention_ u8 app_acl_slvTxfifo[ACL_SLAVE_TX_FIFO_SIZE * ACL_SLAVE_TX_FIFO_NUM * ACL_PERIPHR_MAX_NUM] = {0};
 
 /******************** ACL connection LinkLayer TX & RX data FIFO allocation, End ***********************************/
 
-
-
-
-
-
 /***************** ACL connection L2CAP layer MTU TX & RX data FIFO allocation, Begin ********************************/
-_attribute_ble_data_retention_	u8 mtu_m_rx_fifo[ACL_CENTRAL_MAX_NUM * MTU_M_BUFF_SIZE_MAX];
+_attribute_ble_data_retention_ u8 mtu_m_rx_fifo[ACL_CENTRAL_MAX_NUM * MTU_M_BUFF_SIZE_MAX];
 
-_attribute_ble_data_retention_	u8 mtu_s_rx_fifo[ACL_PERIPHR_MAX_NUM * MTU_S_BUFF_SIZE_MAX];
-_attribute_ble_data_retention_	u8 mtu_s_tx_fifo[ACL_PERIPHR_MAX_NUM * MTU_S_BUFF_SIZE_MAX];
+_attribute_ble_data_retention_ u8 mtu_s_rx_fifo[ACL_PERIPHR_MAX_NUM * MTU_S_BUFF_SIZE_MAX];
+_attribute_ble_data_retention_ u8 mtu_s_tx_fifo[ACL_PERIPHR_MAX_NUM * MTU_S_BUFF_SIZE_MAX];
 /***************** ACL connection L2CAP layer MTU TX & RX data FIFO allocation, End **********************************/
 
-
-
-
-
-
-
 #endif
-
-
-
-
-
 

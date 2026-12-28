@@ -28,8 +28,7 @@
 extern "C" {
 #endif
 
-
-/**If Isochronous endpoint,
+    /**If Isochronous endpoint,
 Bits 3..2 = Synchronisation Type (Iso Mode)
 00 = No Synchronisation
 01 = Asynchronous
@@ -41,27 +40,26 @@ Bits 5..4 = Usage Type (Iso Mode)
 10 = Explicit Feedback Data Endpoint
 11 = Reserved
 */
-#define EP_SYNC_TYPE_NO_SYNC                0
-#define EP_SYNC_TYPE_ASYN                   1
-#define EP_SYNC_TYPE_ADAPTIVE               2
-#define EP_SYNC_TYPE_SYNC                   3
+#define EP_SYNC_TYPE_NO_SYNC        0
+#define EP_SYNC_TYPE_ASYN           1
+#define EP_SYNC_TYPE_ADAPTIVE       2
+#define EP_SYNC_TYPE_SYNC           3
 
-#define EP_USAGE_TYPE_DATA                  0
-#define EP_USAGE_TYPE_FEEDBACK              1
-#define EP_USAGE_TYPE_FEEDBACK_DATA         2
-#define EP_USAGE_TYPE_RSV                   3
+#define EP_USAGE_TYPE_DATA          0
+#define EP_USAGE_TYPE_FEEDBACK      1
+#define EP_USAGE_TYPE_FEEDBACK_DATA 2
+#define EP_USAGE_TYPE_RSV           3
 
+#define ENDPOINT_DIR_MASK   BIT(7)
+#define ENDPOINT_DIR_OUT    0
+#define ENDPOINT_DIR_IN     BIT(7)
+#define EP_TYPE_MASK        3
+#define EP_TYPE_CONTROL     0
+#define EP_TYPE_ISOCHRONOUS 1
+#define EP_TYPE_BULK        2
+#define EP_TYPE_INTERRUPT   3
 
-#define ENDPOINT_DIR_MASK				    BIT(7)
-#define ENDPOINT_DIR_OUT				    0
-#define ENDPOINT_DIR_IN 				    BIT(7)
-#define EP_TYPE_MASK					    3
-#define EP_TYPE_CONTROL 				    0
-#define EP_TYPE_ISOCHRONOUS 			    1
-#define EP_TYPE_BULK					    2
-#define EP_TYPE_INTERRUPT				    3
-
-/* Disable C linkage for C++ Compilers: */
+    /* Disable C linkage for C++ Compilers: */
 #if defined(__cplusplus)
 }
 #endif

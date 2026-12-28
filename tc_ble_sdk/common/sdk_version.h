@@ -1,7 +1,7 @@
 /********************************************************************************************************
  * @file    sdk_version.h
  *
- * @brief   This is the header file for B85m
+ * @brief   This is the header file for BLE SDK
  *
  * @author  Driver Group
  * @date    2022
@@ -28,34 +28,32 @@
  */
 
 // Version : CERTIFICATION_MARK.SOFT_STRUCTURE.Major.Minor Patch
-#define	CERTIFICATION_MARK			4
-#define	SOFT_STRUCTURE				0
-#define	MAJOR_VERSION				2
-#define	MINOR_VERSION				4
-#define	PATCH_NUM					0
+#define CERTIFICATION_MARK 4
+#define SOFT_STRUCTURE     0
+#define MAJOR_VERSION      2
+#define MINOR_VERSION      6
+#define PATCH_NUM          0
 
-#define CUSTOM_MAJOR_VERSION		0
-#define CUSTOM_MINOR_VERSION		0
+#define CUSTOM_MAJOR_VERSION 0
+#define CUSTOM_MINOR_VERSION 0
 
 /*
  * Release Tool need to change this macro to match the release version,
  * the replace rules is: "$$$B85m_driver_sdk_"#sdk_version_num"$$$", The "#sdk_version_num"
  * will replace with this macro value.
  */
-#define B85m_SDK_VERSION_NUM						CERTIFICATION_MARK.SOFT_STRUCTURE.MAJOR_VERSION.MINOR_VERSION
+#define B85m_SDK_VERSION_NUM CERTIFICATION_MARK.SOFT_STRUCTURE.MAJOR_VERSION.MINOR_VERSION
 
-#define SDK_VERSION_NUM								B85m_SDK_VERSION_NUM
+#define SDK_VERSION_NUM               B85m_SDK_VERSION_NUM
 
-#define	SDK_VERSION1(sdk_version_num)				"$$$b85m_ble_multi_connection_sdk_V"#sdk_version_num"$$$"
-#define	SDK_VERSION(sdk_version_num)				SDK_VERSION1(sdk_version_num)
+#define SDK_VERSION1(sdk_version_num) "$$$b85m_ble_multi_connection_sdk_V"#sdk_version_num"$$$"
+#define SDK_VERSION(sdk_version_num)  SDK_VERSION1(sdk_version_num)
 
-#define	PATCH_VERSION1(patch_num)					"$$$patch_"#patch_num"$$$"
-#define	PATCH_VERSION(patch_num)					PATCH_VERSION1(patch_num)
+#define PATCH_VERSION1(patch_num) "$$$patch_"#patch_num"$$$"
+#define PATCH_VERSION(patch_num)  PATCH_VERSION1(patch_num)
 
-#define CUSTOM_VERSION_NUM							CUSTOM_MAJOR_VERSION.CUSTOM_MINOR_VERSION
+#define CUSTOM_VERSION_NUM                   CUSTOM_MAJOR_VERSION.CUSTOM_MINOR_VERSION
 
-#define	CUSTOM_VERSION1(cunstom_version_num)		"$$$custom_"#cunstom_version_num"$$$"
-#define	CUSTOM_VERSION(cunstom_version_num)			CUSTOM_VERSION1(cunstom_version_num)
-
-
+#define CUSTOM_VERSION1(cunstom_version_num) "$$$custom_"#cunstom_version_num"$$$"
+#define CUSTOM_VERSION(cunstom_version_num)  CUSTOM_VERSION1(cunstom_version_num)
 

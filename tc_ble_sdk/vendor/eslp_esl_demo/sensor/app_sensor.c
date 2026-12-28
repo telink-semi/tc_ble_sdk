@@ -26,7 +26,7 @@
 #include "stack/ble/ble.h"
 #include "app_sensor.h"
 
-_attribute_data_retention_  static struct {
+_attribute_data_retention_ static struct {
     bool in_use : 1;
     const app_sensor_iface_t *iface;
 } sensors[APP_SENSOR_MAX_SENSORS];
@@ -35,7 +35,8 @@ u8 app_sensor_get_num_sensors(void)
 {
     u8 ret = 0;
 
-    foreach_arr(i, sensors) {
+    foreach_arr(i, sensors)
+    {
         ret += sensors[i].in_use ? 1 : 0;
     }
 
@@ -44,22 +45,27 @@ u8 app_sensor_get_num_sensors(void)
 
 bool app_sensor_register(const app_sensor_iface_t *iface, u8 *sensor_id)
 {
-    if (!iface || !iface->read) {
+    if (!iface || !iface->read)
+    {
         return false;
     }
 
-    foreach_arr(i, sensors) {
-        if (sensors[i].in_use) {
+    foreach_arr(i, sensors)
+    {
+        if (sensors[i].in_use)
+        {
             continue;
         }
 
         sensors[i].in_use = true;
         sensors[i].iface = iface;
-        if (sensor_id) {
+        if (sensor_id)
+        {
             *sensor_id = i;
         }
 
-        if (sensors[i].iface->init) {
+        if (sensors[i].iface->init)
+        {
             sensors[i].iface->init();
         }
 
@@ -71,8 +77,10 @@ bool app_sensor_register(const app_sensor_iface_t *iface, u8 *sensor_id)
 
 void app_sensor_loop(void)
 {
-    foreach_arr(i, sensors) {
-        if (sensors[i].in_use || !sensors[i].iface || !sensors[i].iface->loop) {
+    foreach_arr(i, sensors)
+    {
+        if (sensors[i].in_use || !sensors[i].iface || !sensors[i].iface->loop)
+        {
             continue;
         }
 
@@ -82,7 +90,8 @@ void app_sensor_loop(void)
 
 bool app_sensor_read(u8 sensor_id, u8 *length, u8 *data)
 {
-    if (sensor_id < ARRAY_SIZE(sensors) && sensors[sensor_id].in_use) {
+    if (sensor_id < ARRAY_SIZE(sensors) && sensors[sensor_id].in_use)
+    {
         return sensors[sensor_id].iface->read(length, data);
     }
 
@@ -91,7 +100,8 @@ bool app_sensor_read(u8 sensor_id, u8 *length, u8 *data)
 
 bool app_sensor_get_info(u8 sensor_id, app_sensor_config_t *config)
 {
-    if (sensor_id < ARRAY_SIZE(sensors) && sensors[sensor_id].in_use) {
+    if (sensor_id < ARRAY_SIZE(sensors) && sensors[sensor_id].in_use)
+    {
         *config = sensors[sensor_id].iface->config;
         return true;
     }

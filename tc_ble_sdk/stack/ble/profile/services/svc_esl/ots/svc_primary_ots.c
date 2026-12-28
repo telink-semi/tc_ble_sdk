@@ -23,9 +23,9 @@
  *******************************************************************************************************/
 #include "stack/ble/ble.h"
 
-#define PRIMARY_OTS_START_HDL           SERVICE_PRIMARY_OTS_HDL
+#define PRIMARY_OTS_START_HDL SERVICE_PRIMARY_OTS_HDL
 
-#define OTS_OBJECT_NAME_SIZE            64
+#define OTS_OBJECT_NAME_SIZE 64
 
 const u16 primaryOtsObjectNameMaxSize = OTS_OBJECT_NAME_SIZE;
 

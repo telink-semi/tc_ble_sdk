@@ -26,14 +26,23 @@
 #include "stack/ble/ble.h"
 #include "app_display_dummy.h"
 
-#define DISPLAY_DUMMY_WIDTH         128
-#define DISPLAY_DUMMY_HEIGHT        128
-#define DISPLAY_DUMMY_IMAGE_SIZE    2048
-#define DISPLAY_DUMMY_TYPE          BLC_ESLS_DISPLAY_TYPE_BLACK_WHITE
+#define DISPLAY_DUMMY_WIDTH      128
+#define DISPLAY_DUMMY_HEIGHT     128
+#define DISPLAY_DUMMY_IMAGE_SIZE 2048
+#define DISPLAY_DUMMY_TYPE       BLC_ESLS_DISPLAY_TYPE_BLACK_WHITE
+
+static u8 buffer[DISPLAY_DUMMY_IMAGE_SIZE];
 
 static bool app_display_dummy_is_busy(void)
 {
     return false;
+}
+
+static bool app_display_dummy_get_buffer(u8 **ptr)
+{
+    *ptr = buffer;
+
+    return true;
 }
 
 static bool app_display_dummy_image(void)
@@ -50,6 +59,7 @@ static const app_display_iface_t app_display_dummy_cb = {
     .image_size = DISPLAY_DUMMY_IMAGE_SIZE,
     .is_busy = app_display_dummy_is_busy,
     .image = app_display_dummy_image,
+    .get_buffer = app_display_dummy_get_buffer,
 };
 
 const app_display_iface_t *app_display_dummy_get_iface(void)

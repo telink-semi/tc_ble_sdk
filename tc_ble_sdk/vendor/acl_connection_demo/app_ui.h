@@ -24,12 +24,10 @@
 #ifndef APP_UI_H_
 #define APP_UI_H_
 
+extern int central_pairing_enable;
+extern int central_unpair_enable;
 
-
-extern 	int	central_pairing_enable;
-extern 	int central_unpair_enable;
-
-extern	int central_disconnect_connhandle;
+extern int central_disconnect_connhandle;
 
 /**
  * @brief      keyboard task handler
@@ -46,8 +44,5 @@ void proc_keyboard(u8 e, u8 *p, int n);
  * @return  none.
  */
 void proc_master_role_unpair(void);
-
-
-
 
 #endif /* APP_UI_H_ */

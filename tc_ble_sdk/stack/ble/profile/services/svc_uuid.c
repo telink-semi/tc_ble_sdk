@@ -29,7 +29,7 @@
 
 const unsigned short attr16UuidLen = 2;
 const unsigned short attr128UuidLen = 16;
-const unsigned short gattIncludeValueLen    =   6;
+const unsigned short gattIncludeValueLen = 6;
 
 const unsigned short characteristicPropertiesLen = CHARACTERISTIC_PROPERTIES_LENGTH;
 
@@ -41,7 +41,6 @@ const unsigned char charPropReadWriteWriteWithoutNotify = CHAR_PROP_READ | CHAR_
 const unsigned char charPropReadWriteNotify = CHAR_PROP_READ | CHAR_PROP_WRITE | CHAR_PROP_NOTIFY;
 const unsigned char charPropReadWriteWithoutNotify = CHAR_PROP_READ | CHAR_PROP_WRITE_WITHOUT_RSP | CHAR_PROP_NOTIFY;
 const unsigned char charPropReadNotfiy = CHAR_PROP_READ | CHAR_PROP_NOTIFY;
-
 
 const unsigned char charPropWrite = CHAR_PROP_WRITE;
 const unsigned char charPropWriteWithout = CHAR_PROP_WRITE_WITHOUT_RSP;

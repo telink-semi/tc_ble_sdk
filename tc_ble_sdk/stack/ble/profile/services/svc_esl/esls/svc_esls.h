@@ -24,15 +24,15 @@
 #pragma once
 
 #ifndef ESLS_DISPLAYS_SUPPORTED
-#define ESLS_DISPLAYS_SUPPORTED             1
+#define ESLS_DISPLAYS_SUPPORTED 1
 #endif
 
 #ifndef ESLS_SENSORS_SUPPORTED
-#define ESLS_SENSORS_SUPPORTED              1
+#define ESLS_SENSORS_SUPPORTED 1
 #endif
 
 #ifndef ESLS_LEDS_SUPPORTED
-#define ESLS_LEDS_SUPPORTED                 1
+#define ESLS_LEDS_SUPPORTED 1
 #endif
 
 void blc_svc_addEslsGroup(void);

@@ -27,16 +27,14 @@
 #include "tl_common.h"
 #include "app_config.h"
 
-_attribute_ram_code_ void   abuf_dec_usb ();
-_attribute_ram_code_ void	usb_endpoints_irq_handler (void);
-_attribute_ram_code_ void	proc_audio (void);
+_attribute_ram_code_ void abuf_dec_usb ();
+_attribute_ram_code_ void usb_endpoints_irq_handler (void);
+_attribute_ram_code_ void proc_audio (void);
 
-void	abuf_init ();
-void	abuf_mic_add (u32 *p);
-void	abuf_mic_dec ();
-void	att_mic (u16 conn, u8 *p);
-
-
+void abuf_init ();
+void abuf_mic_add (u32 *p);
+void abuf_mic_dec ();
+void att_mic (u16 conn, u8 *p);
 
 #endif
 

@@ -1,7 +1,7 @@
 /********************************************************************************************************
  * @file    sdk_version.c
  *
- * @brief   This is the header file for B85m
+ * @brief   This is the source file for BLE SDK
  *
  * @author  Driver Group
  * @date    2022

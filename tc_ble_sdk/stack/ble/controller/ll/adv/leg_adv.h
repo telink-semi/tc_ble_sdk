@@ -24,40 +24,37 @@
 #ifndef LEG_ADV_H_
 #define LEG_ADV_H_
 
-
 /*
- * 					   1. Slave Connect            				   2. Slave Disconnect			            3. Set ADV enable when ADV task is not running
+ *                     1. Slave Connect                            2. Slave Disconnect                      3. Set ADV enable when ADV task is not running
  *
  *
- * Strategy 1	 if slave number reach MAX, stop ADV			if MAX slave number disconnect and ADV		   if slave number do not reach MAX, start ADV
+ * Strategy 1    if slave number reach MAX, stop ADV            if MAX slave number disconnect and ADV         if slave number do not reach MAX, start ADV
  *              (stop ADV task, keep ADV enable status)         enable status is 1, start ADV
  *
- * Strategy 2		        no change								  no change										start ADV
+ * Strategy 2               no change                                 no change                                     start ADV
  *
  *
- * Strategy 3	 			stop ADV								  no change										start ADV
- * 			    (stop ADV task, clear ADV enable status)
+ * Strategy 3               stop ADV                                  no change                                     start ADV
+ *              (stop ADV task, clear ADV enable status)
  *
  *
  */
 typedef enum{
-	LEG_ADV_EN_STRATEGY_1 = 0, /*!< SDK default strategy */
+    LEG_ADV_EN_STRATEGY_1 = 0, /*!< SDK default strategy */
 
-	LEG_ADV_EN_STRATEGY_2 = 1, /*!< ADV task running depends only on API "blc_ll_setAdvEnable" */
+    LEG_ADV_EN_STRATEGY_2 = 1, /*!< ADV task running depends only on API "blc_ll_setAdvEnable" */
 
-	LEG_ADV_EN_STRATEGY_3 = 2, /*!< ADV stop when peripheral connect, upper layer should set ADV enable again
-	                                    if needing another slave connected */
-}legadv_en_str_t;  //legacy ADV enable strategy
-
+    LEG_ADV_EN_STRATEGY_3 = 2, /*!< ADV stop when peripheral connect, upper layer should set ADV enable again
+                                        if needing another slave connected */
+} legadv_en_str_t;  //legacy ADV enable strategy
 
 /**
  * @brief      for user to initialize legacy advertising module
- * 			   notice that only one module can be selected between legacy advertising module, legacy advertising local RPA module and extended advertising module
- * @param	   none
+ *             notice that only one module can be selected between legacy advertising module, legacy advertising local RPA module and extended advertising module
+ * @param      none
  * @return     none
  */
-void        blc_ll_initLegacyAdvertising_module(void);
-
+void blc_ll_initLegacyAdvertising_module(void);
 
 /**
  * @brief      set the data used in advertising packets that have a data field.
@@ -65,8 +62,7 @@ void        blc_ll_initLegacyAdvertising_module(void);
  * @param[in]  len - The number of significant octets in the Advertising_Data.
  * @return     Status - 0x00: command succeeded; 0x01-0xFF: command failed
  */
-ble_sts_t  	blc_ll_setAdvData(u8 *data, u8 len);
-
+ble_sts_t blc_ll_setAdvData(u8 *data, u8 len);
 
 /**
  * @brief      This function is used to provide data used in Scanning Packets that have a data field.
@@ -74,8 +70,7 @@ ble_sts_t  	blc_ll_setAdvData(u8 *data, u8 len);
  * @param[in]  len - The number of significant octets in the Scan_Response_Data.
  * @return     Status - 0x00: command succeeded; 0x01-0xFF: command failed
  */
-ble_sts_t 	blc_ll_setScanRspData(u8 *data, u8 len);
-
+ble_sts_t blc_ll_setScanRspData(u8 *data, u8 len);
 
 /**
  * @brief      This function is used to set the advertising parameters.
@@ -89,9 +84,8 @@ ble_sts_t 	blc_ll_setScanRspData(u8 *data, u8 len);
  * @param[in]  advFilterPolicy - Advertising_Filter_Policy
  * @return     Status - 0x00: command succeeded; 0x01-0xFF: command failed
  */
-ble_sts_t   blc_ll_setAdvParam( adv_inter_t intervalMin, adv_inter_t intervalMax, adv_type_t 	advType,  		own_addr_type_t ownAddrType,  \
-							    u8 peerAddrType, 		 u8  *peerAddr,     	  adv_chn_map_t adv_channelMap, adv_fp_type_t   advFilterPolicy);
-
+ble_sts_t blc_ll_setAdvParam( adv_inter_t intervalMin, adv_inter_t intervalMax, adv_type_t advType, own_addr_type_t ownAddrType, \
+u8 peerAddrType, u8 *peerAddr, adv_chn_map_t adv_channelMap, adv_fp_type_t advFilterPolicy);
 
 /**
  * @brief      This function is used to request the Controller to start or stop advertising.
@@ -99,7 +93,6 @@ ble_sts_t   blc_ll_setAdvParam( adv_inter_t intervalMin, adv_inter_t intervalMax
  * @return     Status - 0x00: command succeeded; 0x01-0xFF: command failed
  */
 ble_sts_t blc_ll_setAdvEnable(adv_en_t adv_enable);
-
 
 /**
  * @brief      this function is used to set whether to continue sending broadcast packets when receiving scan request in the current adv interval.
@@ -109,7 +102,6 @@ ble_sts_t blc_ll_setAdvEnable(adv_en_t adv_enable);
  */
 void blc_ll_continue_adv_after_scan_req(u8 enable);
 
-
 /**
  * @brief      This function is used to set some other channel to replace primary advertising chn37/38/39 in ADV state.
  * @param[in]  chn0 - channel to replace channel 37
@@ -117,8 +109,7 @@ void blc_ll_continue_adv_after_scan_req(u8 enable);
  * @param[in]  chn2 - channel to replace channel 39
  * @return     none
  */
-void 		blc_ll_setAdvCustomizedChannel (u8 chn0, u8 chn1, u8 chn2);
-
+void blc_ll_setAdvCustomizedChannel (u8 chn0, u8 chn1, u8 chn2);
 
 /**
  * @brief      This function is used to configure leg_adv enabling by API only.
@@ -127,6 +118,5 @@ void 		blc_ll_setAdvCustomizedChannel (u8 chn0, u8 chn1, u8 chn2);
  * @return     none
  */
 void blc_ll_configLegacyAdvEnableStrategy(legadv_en_str_t strategy);
-
 
 #endif /* LEG_ADV_H_ */

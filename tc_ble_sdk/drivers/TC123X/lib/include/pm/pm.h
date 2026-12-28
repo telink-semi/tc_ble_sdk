@@ -24,7 +24,6 @@
 #pragma once
 
 #include "gpio.h"
-#include "lib/include/pm/pm_internal.h"
 
 /* BLE USED */
 #ifndef	PM_32k_RC_CALIBRATION_ALGORITHM_EN
@@ -245,6 +244,15 @@ static _always_inline void pm_clr_irq_status(pm_wakeup_status_e status)
 static _always_inline void pm_set_wakeup_src(SleepWakeupSrc_TypeDef wakeup_src)
 {
     analog_write(areg_0x25, (analog_read(areg_0x25) & 0xf8) | wakeup_src);
+}
+
+/**
+ * @brief       This function serves to enable core wakeup.
+ * @return      none.
+ */
+static inline void pm_set_core_wakeup_mask(soc_core_wakeup_mask_e core_wakeup_mask)
+{
+    reg_wakeup_en |= core_wakeup_mask;
 }
 
 /**

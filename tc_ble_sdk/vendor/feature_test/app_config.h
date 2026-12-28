@@ -23,58 +23,45 @@
  *******************************************************************************************************/
 #pragma once
 
-
 #include "feature_config.h"
 
-
-
-
-
-
 #if(FEATURE_TEST_MODE == TEST_LL_MD)
-	#include "feature_ll_more_data/app_config.h"
+    #include "feature_ll_more_data/app_config.h"
 #elif(FEATURE_TEST_MODE == TEST_CSA2)
-	#include "feature_csa2/app_config.h"
+    #include "feature_csa2/app_config.h"
 #elif(FEATURE_TEST_MODE == TEST_2M_CODED_PHY_CONNECTION)
-	#include "feature_2M_coded_phy/app_config.h"
+    #include "feature_2M_coded_phy/app_config.h"
 #elif (FEATURE_TEST_MODE == TEST_LL_DLE)
-	#include "feature_dle/app_config.h"
+    #include "feature_dle/app_config.h"
 #elif (FEATURE_TEST_MODE == TEST_PRIVACY_PERIPHERAL)
-	#include "feature_privacy_peripheral/app_config.h"
+    #include "feature_privacy_peripheral/app_config.h"
 #elif (FEATURE_TEST_MODE == TEST_PRIVACY_CENTRAL)
-	#include "feature_privacy_central/app_config.h"
+    #include "feature_privacy_central/app_config.h"
 #elif (FEATURE_TEST_MODE == TEST_WHITELIST)
-	#include "feature_whitelist/app_config.h"
+    #include "feature_whitelist/app_config.h"
 #elif (FEATURE_TEST_MODE == TEST_GATT_API)
-	#include "feature_gatt_api/app_config.h"
+    #include "feature_gatt_api/app_config.h"
 #elif (FEATURE_TEST_MODE == TEST_L2CAP_CONN_PARAM_UPDATE)
-	#include "feature_l2cap_conn_param_update/app_config.h"
+    #include "feature_l2cap_conn_param_update/app_config.h"
 #elif (FEATURE_TEST_MODE == TEST_EXT_ADV)
-	#include "feature_ext_adv/app_config.h"
+    #include "feature_ext_adv/app_config.h"
 #elif (FEATURE_TEST_MODE == TEST_PER_ADV)
-	#include "feature_per_adv/app_config.h"
+    #include "feature_per_adv/app_config.h"
 #elif (FEATURE_TEST_MODE == TEST_PER_ADV_SYNC)
-	#include "feature_per_adv_sync/app_config.h"
+    #include "feature_per_adv_sync/app_config.h"
 #elif (FEATURE_TEST_MODE == TEST_EXT_SCAN)
-	#include "feature_ext_scan/app_config.h"
+    #include "feature_ext_scan/app_config.h"
 #elif (FEATURE_TEST_MODE == TEST_OTA)
-	#include "feature_ota/app_config.h"
+    #include "feature_ota/app_config.h"
 #elif (FEATURE_TEST_MODE == TEST_SOFT_TIMER)
-	#include "feature_soft_timer/app_config.h"
-#elif (FEATURE_TEST_MODE == TEST_PTA)
-	#include "feature_pta/app_config.h"
+    #include "feature_soft_timer/app_config.h"
 #elif (FEATURE_TEST_MODE == TEST_FEATURE_BACKUP)
-	#include "feature_backup/app_config.h"
+    #include "feature_backup/app_config.h"
 #elif (FEATURE_TEST_MODE == TEST_SMP)
    #include "feature_smp/app_config.h"
-#elif (FEATURE_TEST_MODE == TEST_MULTIPLE_LOCAL_DEVICE)
-	#include "feature_multi_local_dev/app_config.h"
 #elif (FEATURE_TEST_MODE == TEST_L2CAP_COC)
-	#include "feature_l2cap_coc/app_config.h"
+    #include "feature_l2cap_coc/app_config.h"
 #elif (FEATURE_TEST_MODE == TEST_BLE_PHY)
-	#include "feature_phy_test/app_config.h"
-#elif (FEATURE_TEST_MODE == TEST_PAWR_SYNC)
-    #include "feature_pawr_sync/app_config.h"
+    #include "feature_phy_test/app_config.h"
 #endif
-
 

@@ -1,7 +1,7 @@
 /********************************************************************************************************
  * @file    mcu_config.h
  *
- * @brief   This is the header file for B85
+ * @brief   This is the header file for TC123X
  *
  * @author  BLE Group
  * @date    May 8,2018
@@ -38,13 +38,20 @@
 	ZB25WD80C				0x114325e	Zbit
 	UC25WD20I				0x1260b3	UC
 	UC25WD40I				0x1360b3	UC
+	P25D24U					0x124585	PY
+	UC25WQ20IBG				0x011260b3	UC
+	TH25D20UB				0x1271cd	TH
+	TH25D40UC				0x1371cd	TH
  */
 #define FLASH_P25D40T_SUPPORT_EN					1
+#define FLASH_P25D24U_SUPPORT_EN					1
 #define FLASH_TH25D40UC_SUPPORT_EN					1
 #define FLASH_TH25Q80U_SUPPORT_EN					1
 #define FLASH_ZB25WD80C_SUPPORT_EN					1
 #define FLASH_UC25WD20I_SUPPORT_EN					1
 #define FLASH_UC25WD40I_SUPPORT_EN					1
+#define FLASH_UC25WQ20IBG_SUPPORT_EN				1
+#define FLASH_TH25D20UB_SUPPORT_EN					1
 
 
 

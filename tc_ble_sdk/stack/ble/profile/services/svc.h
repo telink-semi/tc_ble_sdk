@@ -23,17 +23,15 @@
  *******************************************************************************************************/
 #pragma once
 
-#define SERVICE_GATT_START_HANDLE                       0x0001
+#define SERVICE_GATT_START_HANDLE          0x0001
 
-#define SERVICE_ELECTRONIC_SHELF_LABEL_HDL              0x0820
+#define SERVICE_ELECTRONIC_SHELF_LABEL_HDL 0x0820
 
 //Telink private Service all 128 uuid
-#define SERVICE_TELINK_PRIVATE_START_HDL                0x8000
-
+#define SERVICE_TELINK_PRIVATE_START_HDL 0x8000
 
 #include "svc_esl/svc_esl.h"
 #include "svc_telink/svc_telink.h"
 
 #include "svc_uuid.h"
-
 

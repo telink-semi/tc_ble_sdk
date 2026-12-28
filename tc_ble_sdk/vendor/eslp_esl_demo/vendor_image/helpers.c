@@ -25,43 +25,47 @@
 
 int app_strlen(const char *s)
 {
-	int len = 0;
+    int len = 0;
 
-	while (s[len]) {
-		len++;
-	}
+    while (s[len])
+    {
+        len++;
+    }
 
-	return len;
+    return len;
 }
 
 char app_tolower(char a)
 {
-	if ((a >= 'A') && (a <= 'Z')) {
-		return a + 0x20;
-	}
+    if ((a >= 'A') && (a <= 'Z'))
+    {
+        return a + 0x20;
+    }
 
-	return a;
+    return a;
 }
 
 char app_toupper(char a)
 {
-	if ((a >= 'a') && (a <= 'z')) {
-		return a - 0x20;
-	}
+    if ((a >= 'a') && (a <= 'z'))
+    {
+        return a - 0x20;
+    }
 
-	return a;
+    return a;
 }
 
 int app_strcasecmp(const char *a, const char *b)
 {
-	char _a, _b;
+    char _a, _b;
 
-	do {
-		_a = app_tolower(*a);
-		_b = app_tolower(*b);
-		a++;
-		b++;
-	} while ((_a == _b) && (_a != 0));
+    do
+    {
+        _a = app_tolower(*a);
+        _b = app_tolower(*b);
+        a++;
+        b++;
+    } while ((_a == _b) && (_a != 0));
 
-	return _a - _b;
+    return _a - _b;
 }

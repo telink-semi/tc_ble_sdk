@@ -27,7 +27,6 @@
 #include "stack/ble/ble.h"
 #include "app_image_storage.h"
 
-
 typedef struct __attribute__((packed))
 {
     u32 length;
@@ -41,21 +40,23 @@ typedef struct __attribute__((packed))
 } app_image_storage_hdr_t;
 
 _attribute_data_retention_ static bool app_image_storage_initialized;
-_attribute_data_retention_ static u8   app_image_storage_hdr_cache[sizeof(app_image_storage_hdr_t) + (APP_IMAGE_STORAGE_MAX_IMAGES * sizeof(app_image_storage_img_entry_t))];
+_attribute_data_retention_ static u8 app_image_storage_hdr_cache[sizeof(app_image_storage_hdr_t) + (APP_IMAGE_STORAGE_MAX_IMAGES * sizeof(app_image_storage_img_entry_t))];
 _attribute_data_retention_ static u8 image_data[APP_IMAGE_STORAGE_MAX_IMAGES][APP_IMAGE_STORAGE_MAX_IMAGE_SIZE];
 
 void app_image_storage_init(void)
 {
     app_image_storage_hdr_t *hdr = (app_image_storage_hdr_t *)app_image_storage_hdr_cache;
 
-    if (app_image_storage_initialized) {
+    if (app_image_storage_initialized)
+    {
         return;
     }
 
     hdr->image_max_size = APP_IMAGE_STORAGE_MAX_IMAGE_SIZE;
-    hdr->num_images     = APP_IMAGE_STORAGE_MAX_IMAGES;
+    hdr->num_images = APP_IMAGE_STORAGE_MAX_IMAGES;
 
-    for (u8 i = 0; i < hdr->num_images; i++) {
+    for (u8 i = 0; i < hdr->num_images; i++)
+    {
         hdr->entries[i].length = 0;
     }
 
@@ -66,7 +67,8 @@ u8 app_image_storage_get_max_image_number(void)
 {
     app_image_storage_hdr_t *hdr = (app_image_storage_hdr_t *)app_image_storage_hdr_cache;
 
-    if (!app_image_storage_initialized) {
+    if (!app_image_storage_initialized)
+    {
         return 0;
     }
 
@@ -75,10 +77,11 @@ u8 app_image_storage_get_max_image_number(void)
 
 u32 app_image_storage_get_max_image_length(void)
 {
-    app_image_storage_hdr_t *hdr        = (app_image_storage_hdr_t *)app_image_storage_hdr_cache;
-    u32  max_length = 0;
+    app_image_storage_hdr_t *hdr = (app_image_storage_hdr_t *)app_image_storage_hdr_cache;
+    u32 max_length = 0;
 
-    if (!app_image_storage_initialized) {
+    if (!app_image_storage_initialized)
+    {
         return 0;
     }
 
@@ -91,7 +94,8 @@ bool app_image_storage_get_image_length(u8 image_idx, u32 *length)
 {
     app_image_storage_hdr_t *hdr = (app_image_storage_hdr_t *)app_image_storage_hdr_cache;
 
-    if (!app_image_storage_initialized || hdr->num_images <= image_idx) {
+    if (!app_image_storage_initialized || hdr->num_images <= image_idx)
+    {
         return false;
     }
 
@@ -104,11 +108,13 @@ u32 app_image_storage_get_image_data(u8 image_idx, u32 offset, u32 length, u8 *b
 {
     u32 image_length;
 
-    if (!app_image_storage_get_image_length(image_idx, &image_length)) {
+    if (!app_image_storage_get_image_length(image_idx, &image_length))
+    {
         return 0;
     }
 
-    if (offset >= image_length) {
+    if (offset >= image_length)
+    {
         return 0;
     }
 
@@ -122,11 +128,13 @@ bool app_image_storage_update_image_info(u8 image_idx, u32 length)
 {
     app_image_storage_hdr_t *hdr = (app_image_storage_hdr_t *)app_image_storage_hdr_cache;
 
-    if (!app_image_storage_initialized || hdr->num_images <= image_idx) {
+    if (!app_image_storage_initialized || hdr->num_images <= image_idx)
+    {
         return false;
     }
 
-    if (length > app_image_storage_get_max_image_length()) {
+    if (length > app_image_storage_get_max_image_length())
+    {
         return false;
     }
 
@@ -141,11 +149,13 @@ u32 app_image_storage_image_write(u8 image_idx, u32 length, u32 offset, u8 *data
 
     (void)truncate;
 
-    if (!app_image_storage_initialized || hdr->num_images <= image_idx) {
+    if (!app_image_storage_initialized || hdr->num_images <= image_idx)
+    {
         return 0;
     }
 
-    if (offset + length > app_image_storage_get_max_image_length()) {
+    if (offset + length > app_image_storage_get_max_image_length())
+    {
         return 0;
     }
 

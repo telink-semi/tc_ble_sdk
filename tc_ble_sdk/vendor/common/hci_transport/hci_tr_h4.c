@@ -54,11 +54,10 @@ static hci_fifo_t _attribute_aligned_(4) h4TrRxFifo = {
 /*! HCI Transmit main control block */
 typedef struct _attribute_aligned_(4)
 {
-    hci_fifo_t *pHciRxFifo; /*!< Point to HCI rx fifo. */
     hci_fifo_t *pRxFifo; /*!< Point to H4 rx fifo. */
     u8 *pBackUpBuf;
     u32 flushTimer;
-    u8 backupCnt;
+    u16 backupCnt;
     u8 align[3];
 } HciH4TrCb_t;
 
@@ -69,9 +68,8 @@ static HciH4TrCb_t _attribute_aligned_(4) hciH4TrCB;
  * @param  : pFifo    Pointer point to hci rx FIFO.
  * @return : None.
  */
-void HCI_Tr_H4Init(hci_fifo_t *pHciRxFifo)
+void HCI_Tr_H4Init(void)
 {
-    hciH4TrCB.pHciRxFifo = pHciRxFifo;
     hciH4TrCB.pRxFifo = &h4TrRxFifo;
     hciH4TrCB.pBackUpBuf = h4TrBackupBuf;
     hciH4TrCB.backupCnt = 0;
@@ -140,7 +138,7 @@ int HCI_Tr_H4BackUpHandler(u8 *pPacket, u32 len)
     BSTREAM_TO_UINT8(hciType, pBuf);
 
     u16 paramLen = 0;
-    hci_fifo_t *pHciRxFifo = hciH4TrCB.pHciRxFifo;
+
 
     switch (hciType)
     {
@@ -156,9 +154,9 @@ int HCI_Tr_H4BackUpHandler(u8 *pPacket, u32 len)
 
             if (hciH4TrCB.backupCnt == 1 + HCI_CMD_HEAD_LEN + paramLen)
             {
-                u8 *p = pHciRxFifo->p + (pHciRxFifo->wptr & (pHciRxFifo->num-1)) * pHciRxFifo->size;
+                u8 p[HCI_TR_RX_BUF_SIZE] ;
                 memcpy(p, hciH4TrCB.pBackUpBuf, hciH4TrCB.backupCnt);
-                pHciRxFifo->wptr++;
+                blc_hci_dispatch(&p[0], 0);  //the second parameter is not used.
 
                 hciH4TrCB.backupCnt = 0;  //!!! important
                 HCI_Tr_H4TimerDisable();
@@ -190,10 +188,9 @@ int HCI_Tr_H4BackUpHandler(u8 *pPacket, u32 len)
 
                 if (hciH4TrCB.backupCnt == 1 + HCI_CMD_HEAD_LEN + paramLen)
                 {
-                    u8 *p = pHciRxFifo->p + (pHciRxFifo->wptr & (pHciRxFifo->num-1)) * pHciRxFifo->size;
+                    u8 p[HCI_TR_RX_BUF_SIZE] ;
                     memcpy(p, hciH4TrCB.pBackUpBuf, hciH4TrCB.backupCnt);
-                    pHciRxFifo->wptr++;
-
+                    blc_hci_dispatch(&p[0], 0);  //the second parameter is not used.
                     hciH4TrCB.backupCnt = 0;  //!!! important
                     HCI_Tr_H4TimerDisable();
                 }
@@ -224,10 +221,9 @@ int HCI_Tr_H4BackUpHandler(u8 *pPacket, u32 len)
 
             if (hciH4TrCB.backupCnt == 1 + HCI_ACL_HEAD_LEN + paramLen)
             {
-                u8 *p = pHciRxFifo->p + (pHciRxFifo->wptr & (pHciRxFifo->num-1)) * pHciRxFifo->size;
+                u8 p[HCI_TR_RX_BUF_SIZE] ;
                 memcpy(p, hciH4TrCB.pBackUpBuf, hciH4TrCB.backupCnt);
-                pHciRxFifo->wptr++;
-
+                blc_hci_dispatch(&p[0], 0);  //the second parameter is not used.
                 hciH4TrCB.backupCnt = 0;  //!!!important
                 HCI_Tr_H4TimerDisable();
             }
@@ -258,10 +254,9 @@ int HCI_Tr_H4BackUpHandler(u8 *pPacket, u32 len)
 
                 if (hciH4TrCB.backupCnt == 1 + HCI_ACL_HEAD_LEN + paramLen)
                 {
-                    u8 *p = pHciRxFifo->p + (pHciRxFifo->wptr & (pHciRxFifo->num-1)) * pHciRxFifo->size;
+                    u8 p[HCI_TR_RX_BUF_SIZE] ;
                     memcpy(p, hciH4TrCB.pBackUpBuf, hciH4TrCB.backupCnt);
-                    pHciRxFifo->wptr++;
-
+                    blc_hci_dispatch(&p[0], 0);  //the second parameter is not used.
                     hciH4TrCB.backupCnt = 0;  //!!!important
                     HCI_Tr_H4TimerDisable();
                 }
@@ -310,8 +305,6 @@ void HCI_Tr_H4RxHandler(void)
     u8 *pPacket = pRxFifo->p + (pRxFifo->rptr & pRxFifo->mask) * pRxFifo->size;
     u32 len = 0;
     BSTREAM_TO_UINT32(len, pPacket);  //DMA mode length
-
-    hci_fifo_t *pHciRxFifo = hciH4TrCB.pHciRxFifo;
 
     while (len)
     {
@@ -395,10 +388,9 @@ void HCI_Tr_H4RxHandler(void)
             //}
 
             /* Copy packet to HCI Rx buffer */
-            u8 *p = pHciRxFifo->p + (pHciRxFifo->wptr & (pHciRxFifo->num-1)) * pHciRxFifo->size;
+            u8 p[HCI_TR_RX_BUF_SIZE] ;
             memcpy(p, pPacket, pktLen);
-            pHciRxFifo->wptr++;
-
+            blc_hci_dispatch(&p[0], 0);  //the second parameter is not used.
             len -= pktLen;
             pPacket += pktLen;
         }

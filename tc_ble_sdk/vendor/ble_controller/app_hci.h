@@ -1,7 +1,7 @@
 /********************************************************************************************************
- * @file    hci_tr_h5.h
+ * @file    app_hci.h
  *
- * @brief   This is the source file for BLE SDK
+ * @brief   App-side HCI header for the controller project.
  *
  * @author  BLE GROUP
  * @date    2020.06
@@ -21,44 +21,15 @@
  *          limitations under the License.
  *
  *******************************************************************************************************/
-#ifndef __HCI_TR_H5_H
-#define __HCI_TR_H5_H
+#pragma once
 
-#include "hci_tr.h"
+#include "stack/ble/hci/hci.h"   // shared HCI interface (stack-owned)
 
-/*! H5 transport buffer config macro. */        //4 dma length
-#define HCI_H5_TR_RX_BUF_SIZE    MEM_SIZE_ALIGN16(4 + 2 + (HCI_H5_HEAD_LEN + HCI_TR_RX_BUF_SIZE + HCI_H5_CRC_LEN) * 2)*2
-#define HCI_H5_TR_RX_BUF_NUM     4
+// App-level HCI/LE feature switches (APP_LE_*) are defined in app_config.h.
+// They enable/disable the command entries of the app_hci tables; the defaults
+// map to the stack LL feature macros so the tables always match the handlers
+// compiled in hci_cmd.c. Override any macro in app_config.h to trim features.
 
-#define HCI_H5_FLUSH_TO         1000/*! in ms*/
-
-/**
- * @brief : H5 transport initialization.
- * @param : none.
- * @param : none.
- */
-void HCI_Tr_H5Init(void);
-
-/**
- * @brief : Register slip handler
- * @param : func    Pointer point to handler function.
- * @param : none.
- */
-void HCI_Tr_H5RegisterSlipHandler(HciH5PacketHandler_t func);
-
-/**
- * @brief : H5 transport rx handler.
- * @param : none.
- * @param : none.
- */
-void HCI_Tr_H5RxHandler(void);
-
-/**
- * @brief : H5 transport IRQ handler.
- * @param : none.
- * @param : none.
- */
-void HCI_Tr_H5IRQHandler(void);
-
-#endif
-
+// app_hci module exports (not part of the stack hci.h interface)
+u8 hci_findTxPowerIndex(void);
+u8 hci_findTxPowerMaxIndex(void);

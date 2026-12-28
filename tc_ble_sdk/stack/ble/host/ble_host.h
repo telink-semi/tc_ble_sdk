@@ -46,7 +46,6 @@
 #include "stack/ble/host/gatt/gatts.h"
 #include "stack/ble/host/gatt/gattc.h"
 
-
 #include "stack/ble/host/smp/smp.h"
 #include "stack/ble/host/smp/smp_storage.h"
 

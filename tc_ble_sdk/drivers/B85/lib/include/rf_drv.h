@@ -428,7 +428,7 @@ typedef enum {
 /**
  *  @brief This define serve to calculate the DMA length of packet.
  */
-//#define rf_tx_packet_dma_len(rf_data_len) rf_data_len
+#define rf_tx_packet_dma_len(rf_data_len) rf_data_len
 
 /*******************************            General APIs            **************************/
 

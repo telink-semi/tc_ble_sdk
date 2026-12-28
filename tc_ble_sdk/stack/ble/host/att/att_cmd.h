@@ -104,7 +104,6 @@ int blt_att_packageFindByTypeReq(u16 startAttHandle, u16 endAttHandle, u8 *pUuid
  */
 int blt_att_packageFindByTypeRsp(u8 dataLen, u8 *pData, attr_pkt_t *txBuf);
 
-
 /**
  * Format of ATT_READ_BY_TYPE_REQ PDU
  * | Parameter                          | Size (octets)     |
@@ -168,7 +167,6 @@ int blt_att_packageReadBlobReq(u16 attHandle, u16 offset, attr_pkt_t *txBuf);
  */
 int blt_att_packageReadBlobRsp(u8 dataLen, u8 *pData, attr_pkt_t *txBuf);
 
-
 /**
  * Format of ATT_READ_MULTIPLE_REQ PDU
  * | Parameter                          | Size (octets)     |
@@ -186,7 +184,6 @@ int blt_att_packageReadMultipleReq(u8 numHandles, u16 *pHandle, attr_pkt_t *txBu
  * | Set Of Values                      | 0 to (ATT_MTU-1)  |
  */
 int blt_att_packageReadMultipleRsp(attr_pkt_t *txBuf);
-
 
 /**
  * Format of ATT_READ_BY_GROUP_TYPE_REQ PDU
@@ -237,7 +234,6 @@ int blt_att_packageReadMultVarReq(u8 numHandles, u16 *pHandle, attr_pkt_t *txBuf
  */
 int blt_att_packageReadMultVarRsp(u8 numVars, u16 *pVarLen, attr_pkt_t *txBuf);
 
-
 /**
  * Format of ATT_WRITE_REQ PDU
  * | Parameter                          | Size (octets)     |
@@ -247,7 +243,6 @@ int blt_att_packageReadMultVarRsp(u8 numVars, u16 *pVarLen, attr_pkt_t *txBuf);
  * | Attribute Value                    | 0 to (ATT_MTU-3)  |
  */
 int blt_att_packageWriteReq(u16 attHandle, u16 dataLen, u8 *pData, attr_pkt_t *txBuf);
-
 
 /**
  * Format of ATT_WRITE_RSP
@@ -348,5 +343,4 @@ int blc_att_prepareConfirm(attr_pkt_t *txBuf);
  *      |          2         |          2         |   Value Length   |
  */
 int blc_att_prepareMultNotify(attr_pkt_t *txBuf);
-
 

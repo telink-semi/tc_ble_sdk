@@ -29,10 +29,10 @@
 
 #if (FEATURE_TEST_MODE == TEST_L2CAP_COC)
 
-#define APP_COC_LOG_EN							1
-#define CREATE_COC_CONNECT_ACL_COUNT			2
-#define COC_CID_COUNT							4
-#define COC_MTU_SIZE							500
+#define APP_COC_LOG_EN               1
+#define CREATE_COC_CONNECT_ACL_COUNT 2
+#define COC_CID_COUNT                4
+#define COC_MTU_SIZE                 500
 
 void app_l2cap_coc_init(void);
 

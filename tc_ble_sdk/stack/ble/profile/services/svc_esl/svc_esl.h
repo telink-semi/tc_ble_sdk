@@ -24,12 +24,12 @@
 #pragma once
 
 //ESLS
-#define SERVICE_ESLS_HDL                                SERVICE_ELECTRONIC_SHELF_LABEL_HDL
-#define ESLS_MAX_HDL_NUM                                0x20
+#define SERVICE_ESLS_HDL SERVICE_ELECTRONIC_SHELF_LABEL_HDL
+#define ESLS_MAX_HDL_NUM 0x20
 
 //PRIMARY OTS
-#define SERVICE_PRIMARY_OTS_HDL                         SERVICE_ESLS_HDL + ESLS_MAX_HDL_NUM
-#define PRIMARY_OTS_MAX_HDL_NUM                         0x20
+#define SERVICE_PRIMARY_OTS_HDL SERVICE_ESLS_HDL + ESLS_MAX_HDL_NUM
+#define PRIMARY_OTS_MAX_HDL_NUM 0x20
 
 #include "esls/svc_esls.h"
 #include "ots/svc_primary_ots.h"

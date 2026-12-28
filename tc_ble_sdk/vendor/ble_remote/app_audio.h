@@ -24,14 +24,14 @@
 #ifndef APP_AUDIO_H_
 #define APP_AUDIO_H_
 
-#define APP_AUDIO_BT_OPEN    0x01
-#define APP_AUDIO_BT_CLOSE   0x00
-#define APP_AUDIO_BT_CONFIG  0x02
+#define APP_AUDIO_BT_OPEN   0x01
+#define APP_AUDIO_BT_CLOSE  0x00
+#define APP_AUDIO_BT_CONFIG 0x02
 
-extern 	unsigned int 		key_voice_pressTick;
-extern	unsigned char		ui_mic_enable;
-extern	unsigned char 		key_voice_press;
-extern	int     			ui_mtu_size_exchange_req;
+extern unsigned int key_voice_pressTick;
+extern unsigned char ui_mic_enable;
+extern unsigned char key_voice_press;
+extern int ui_mtu_size_exchange_req;
 
 /**
  * @brief      the func serve to init dmic

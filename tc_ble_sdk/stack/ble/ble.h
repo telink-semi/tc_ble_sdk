@@ -24,8 +24,6 @@
 #ifndef BLE_H_
 #define BLE_H_
 
-
-
 #include "ble_common.h"
 #include "ble_format.h"
 

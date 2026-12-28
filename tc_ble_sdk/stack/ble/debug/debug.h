@@ -27,26 +27,23 @@
  *  @brief stack log
  */
 typedef enum {
-	STK_LOG_DISABLE		 		= 0,
+    STK_LOG_DISABLE  = 0,
 
-	STK_LOG_LL_CMD		 		= BIT(0),
+    STK_LOG_LL_CMD   = BIT(0),
 
-	STK_LOG_LL_RX		 		= BIT(11),
-	STK_LOG_LL_TX		 		= BIT(12),
+    STK_LOG_LL_RX    = BIT(11),
+    STK_LOG_LL_TX    = BIT(12),
 
-	STK_LOG_SMP_LTK				= BIT(14),
+    STK_LOG_SMP_LTK  = BIT(14),
 
-	STK_LOG_ATT_RX		 		= BIT(20),
-	STK_LOG_ATT_TX		 		= BIT(21),
+    STK_LOG_ATT_RX   = BIT(20),
+    STK_LOG_ATT_TX   = BIT(21),
 
-	STK_LOG_OTA_FLOW			= BIT(24),
-	STK_LOG_OTA_DATA			= BIT(25), 	//attention: print 16 byte OTA data only when using OTA long packet(32,48...240)
+    STK_LOG_OTA_FLOW = BIT(24),
+    STK_LOG_OTA_DATA = BIT(25),  //attention: print 16 byte OTA data only when using OTA long packet(32,48...240)
 
-	STK_LOG_ALL		 			= 0xFFFFFFFF,
-}stk_log_msk_t;
-
-
-
+    STK_LOG_ALL      = 0xFFFFFFFF,
+} stk_log_msk_t;
 
 /**
  * @brief      for user to configure which type of stack print information they want

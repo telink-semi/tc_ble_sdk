@@ -1,7 +1,7 @@
 /********************************************************************************************************
  * @file    driver_ext.h
  *
- * @brief   This is the header file for BLE SDK
+ * @brief   This is the header file for B85
  *
  * @author  BLE Group
  * @date    2020

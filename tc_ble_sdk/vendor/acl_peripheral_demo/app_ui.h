@@ -24,9 +24,7 @@
 #ifndef APP_UI_H_
 #define APP_UI_H_
 
-
-extern int 	key_not_released;
-
+extern int key_not_released;
 
 /**
  * @brief      keyboard task handler
@@ -44,7 +42,7 @@ void proc_keyboard(u8 e, u8 *p, int n);
  * @param[in]  n - data length of event
  * @return     none
  */
-void  app_set_kb_wakeup (u8 e, u8 *p, int n);
+void app_set_kb_wakeup (u8 e, u8 *p, int n);
 
 /**
  * @brief      this function is used to register the function for OTA start.
@@ -52,7 +50,6 @@ void  app_set_kb_wakeup (u8 e, u8 *p, int n);
  * @return     none
  */
 void app_enter_ota_mode(void);
-
 
 /**
  * @brief      keyboard initialization

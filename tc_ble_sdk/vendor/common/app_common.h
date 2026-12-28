@@ -24,78 +24,66 @@
 #ifndef APP_COMMON_H_
 #define APP_COMMON_H_
 
-
 #include "vendor/common/user_config.h"
 
-
 /**
- * @brief	system clock definition
- * 			16M by default, user can set it in app_config.h
+ * @brief   system clock definition
+ *          16M by default, user can set it in app_config.h
  */
-#ifndef	CLOCK_SYS_CLOCK_HZ
-#define CLOCK_SYS_CLOCK_HZ                                 32000000
+#ifndef CLOCK_SYS_CLOCK_HZ
+#define CLOCK_SYS_CLOCK_HZ 32000000
 #endif
 
 #if (CLOCK_SYS_CLOCK_HZ == 16000000)
-	#define SYS_CLK_TYPE  									SYS_CLK_16M_Crystal
+    #define SYS_CLK_TYPE                                    SYS_CLK_16M_Crystal
 #elif (CLOCK_SYS_CLOCK_HZ == 24000000)
-	#define SYS_CLK_TYPE  									SYS_CLK_24M_Crystal
+    #define SYS_CLK_TYPE                                    SYS_CLK_24M_Crystal
 #elif(CLOCK_SYS_CLOCK_HZ == 32000000)
-	#define SYS_CLK_TYPE  									SYS_CLK_32M_Crystal
+    #define SYS_CLK_TYPE                                    SYS_CLK_32M_Crystal
 #elif(CLOCK_SYS_CLOCK_HZ == 48000000)
-	#define SYS_CLK_TYPE  									SYS_CLK_48M_Crystal
+    #define SYS_CLK_TYPE                                    SYS_CLK_48M_Crystal
 #else
-	#error "unsupported system clock !"
+    #error "unsupported system clock !"
 #endif
-
 
 /**
  * @brief
  */
 enum{
-	CLOCK_SYS_CLOCK_1S = CLOCK_SYS_CLOCK_HZ,
-	CLOCK_SYS_CLOCK_1MS = (CLOCK_SYS_CLOCK_1S / 1000),
-	CLOCK_SYS_CLOCK_1US = (CLOCK_SYS_CLOCK_1S / 1000000),
+    CLOCK_SYS_CLOCK_1S  = CLOCK_SYS_CLOCK_HZ,
+    CLOCK_SYS_CLOCK_1MS = (CLOCK_SYS_CLOCK_1S / 1000),
+    CLOCK_SYS_CLOCK_1US = (CLOCK_SYS_CLOCK_1S / 1000000),
 };
 
-
-
-
-
-
-
-
 /**
- * @brief		this function is used to set deepsleep retention SRAM size for all application project.
- * 			    select DEEPSLEEP_MODE_RET_SRAM_LOW16K or DEEPSLEEP_MODE_RET_SRAM_LOW32K according to retention data size used.
- * @param[in]	none
+ * @brief       this function is used to set deepsleep retention SRAM size for all application project.
+ *              select DEEPSLEEP_MODE_RET_SRAM_LOW16K or DEEPSLEEP_MODE_RET_SRAM_LOW32K according to retention data size used.
+ * @param[in]   none
  * @return      none
  */
 void blc_app_setDeepsleepRetentionSramSize(void);
 
 /**
- * @brief		this function is used to Check if any Stack(Controller & Host) Initialization error after all BLE initialization done!!!
- * 			    attention that code will stuck in "while(1)" if any error detected in initialization, user need to find what error happens and then fix it.
- * @param[in]	none
+ * @brief       this function is used to Check if any Stack(Controller & Host) Initialization error after all BLE initialization done!!!
+ *              attention that code will stuck in "while(1)" if any error detected in initialization, user need to find what error happens and then fix it.
+ * @param[in]   none
  * @return      none
  */
 void blc_app_checkControllerHostInitialization(void);
 
-
 /**
- * @brief		this function is used to Check if Controller Stack Initialization error after all BLE initialization done.
- * 			    attention that code will stuck in "while(1)" if any error detected in initialization, user need to find what error happens and then fix it.
- * @param[in]	none
+ * @brief       this function is used to Check if Controller Stack Initialization error after all BLE initialization done.
+ *              attention that code will stuck in "while(1)" if any error detected in initialization, user need to find what error happens and then fix it.
+ * @param[in]   none
  * @return      none
  */
 void blc_app_checkControllerInitialization(void);
-
 
 /**
  * @brief      This function is check If IRK(local IRK or peer IRK) valid
  * @param[in]  pIrk - pointer to IRK(local IRK or peer IRK)
  * @return     1: IRK valid
- * 			   0: IRK invalid
+ *             0: IRK invalid
  */
 bool blc_app_isIrkValid(u8* pIrk);
 

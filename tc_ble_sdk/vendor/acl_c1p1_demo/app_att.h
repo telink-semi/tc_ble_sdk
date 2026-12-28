@@ -26,128 +26,117 @@
 
 #include "tl_common.h"
 
-
 ///////////////////////////////////// slave-role ATT service HANDLER define ///////////////////////////////////////
 typedef enum
 {
-	ATT_H_START = 0,
+    ATT_H_START = 0,
 
+    //// Gap ////
+    /**********************************************************************************************/
+    GenericAccess_PS_H,  //UUID: 2800,   VALUE: uuid 1800
+    GenericAccess_DeviceName_CD_H,  //UUID: 2803,   VALUE:              Prop: Read | Notify
+    GenericAccess_DeviceName_DP_H,  //UUID: 2A00,   VALUE: device name
+    GenericAccess_Appearance_CD_H,  //UUID: 2803,   VALUE:              Prop: Read
+    GenericAccess_Appearance_DP_H,  //UUID: 2A01,   VALUE: appearance
+    CONN_PARAM_CD_H,  //UUID: 2803,   VALUE:              Prop: Read
+    CONN_PARAM_DP_H,  //UUID: 2A04,   VALUE: connParameter
 
-	//// Gap ////
-	/**********************************************************************************************/
-	GenericAccess_PS_H, 					//UUID: 2800, 	VALUE: uuid 1800
-	GenericAccess_DeviceName_CD_H,			//UUID: 2803, 	VALUE:  			Prop: Read | Notify
-	GenericAccess_DeviceName_DP_H,			//UUID: 2A00,   VALUE: device name
-	GenericAccess_Appearance_CD_H,			//UUID: 2803, 	VALUE:  			Prop: Read
-	GenericAccess_Appearance_DP_H,			//UUID: 2A01,	VALUE: appearance
-	CONN_PARAM_CD_H,						//UUID: 2803, 	VALUE:  			Prop: Read
-	CONN_PARAM_DP_H,						//UUID: 2A04,   VALUE: connParameter
+    //// gatt ////
+    /**********************************************************************************************/
+    GenericAttribute_PS_H,  //UUID: 2800,   VALUE: uuid 1801
+    GenericAttribute_ServiceChanged_CD_H,  //UUID: 2803,   VALUE:              Prop: Indicate
+    GenericAttribute_ServiceChanged_DP_H,  //UUID: 2A05,   VALUE: service change
+    GenericAttribute_ServiceChanged_CCB_H,  //UUID: 2902,   VALUE: serviceChangeCCC
 
+    //// device information ////
+    /**********************************************************************************************/
+    DeviceInformation_PS_H,  //UUID: 2800,   VALUE: uuid 180A
+    DeviceInformation_pnpID_CD_H,  //UUID: 2803,   VALUE:              Prop: Read
+    DeviceInformation_pnpID_DP_H,  //UUID: 2A50,   VALUE: PnPtrs
 
-	//// gatt ////
-	/**********************************************************************************************/
-	GenericAttribute_PS_H,					//UUID: 2800, 	VALUE: uuid 1801
-	GenericAttribute_ServiceChanged_CD_H,	//UUID: 2803, 	VALUE:  			Prop: Indicate
-	GenericAttribute_ServiceChanged_DP_H,   //UUID:	2A05,	VALUE: service change
-	GenericAttribute_ServiceChanged_CCB_H,	//UUID: 2902,	VALUE: serviceChangeCCC
+    //// HID ////
+    /**********************************************************************************************/
+    HID_PS_H,  //UUID: 2800,   VALUE: uuid 1812
 
+    //include
+    HID_INCLUDE_H,  //UUID: 2802,   VALUE: include
 
-	//// device information ////
-	/**********************************************************************************************/
-	DeviceInformation_PS_H,					//UUID: 2800, 	VALUE: uuid 180A
-	DeviceInformation_pnpID_CD_H,			//UUID: 2803, 	VALUE:  			Prop: Read
-	DeviceInformation_pnpID_DP_H,			//UUID: 2A50,	VALUE: PnPtrs
+    //protocol
+    HID_PROTOCOL_MODE_CD_H,  //UUID: 2803,   VALUE:              Prop: read | write_without_rsp
+    HID_PROTOCOL_MODE_DP_H,  //UUID: 2A4E,   VALUE: protocolMode
 
+    //boot keyboard input report
+    HID_BOOT_KB_REPORT_INPUT_CD_H,  //UUID: 2803,   VALUE:              Prop: Read | Notify
+    HID_BOOT_KB_REPORT_INPUT_DP_H,  //UUID: 2A22,   VALUE: bootKeyInReport
+    HID_BOOT_KB_REPORT_INPUT_CCB_H,  //UUID: 2902,   VALUE: bootKeyInReportCCC
 
-	//// HID ////
-	/**********************************************************************************************/
-	HID_PS_H, 								//UUID: 2800, 	VALUE: uuid 1812
+    //boot keyboard output report
+    HID_BOOT_KB_REPORT_OUTPUT_CD_H,  //UUID: 2803,   VALUE:              Prop: Read | write| write_without_rsp
+    HID_BOOT_KB_REPORT_OUTPUT_DP_H,  //UUID: 2A32,   VALUE: bootKeyOutReport
 
-	//include
-	HID_INCLUDE_H,							//UUID: 2802, 	VALUE: include
+    //consume report in
+    HID_CONSUME_REPORT_INPUT_CD_H,  //UUID: 2803,   VALUE:              Prop: Read | Notify
+    HID_CONSUME_REPORT_INPUT_DP_H,  //UUID: 2A4D,   VALUE: reportConsumerIn
+    HID_CONSUME_REPORT_INPUT_CCB_H,  //UUID: 2902,   VALUE: reportConsumerInCCC
+    HID_CONSUME_REPORT_INPUT_REF_H,  //UUID: 2908    VALUE: REPORT_ID_CONSUMER, TYPE_INPUT
 
-	//protocol
-	HID_PROTOCOL_MODE_CD_H,					//UUID: 2803, 	VALUE:  			Prop: read | write_without_rsp
-	HID_PROTOCOL_MODE_DP_H,					//UUID: 2A4E,	VALUE: protocolMode
+    //keyboard report in
+    HID_NORMAL_KB_REPORT_INPUT_CD_H,  //UUID: 2803,   VALUE:              Prop: Read | Notify
+    HID_NORMAL_KB_REPORT_INPUT_DP_H,  //UUID: 2A4D,   VALUE: reportKeyIn
+    HID_NORMAL_KB_REPORT_INPUT_CCB_H,  //UUID: 2902,   VALUE: reportKeyInInCCC
+    HID_NORMAL_KB_REPORT_INPUT_REF_H,  //UUID: 2908    VALUE: REPORT_ID_KEYBOARD, TYPE_INPUT
 
-	//boot keyboard input report
-	HID_BOOT_KB_REPORT_INPUT_CD_H,			//UUID: 2803, 	VALUE:  			Prop: Read | Notify
-	HID_BOOT_KB_REPORT_INPUT_DP_H,			//UUID: 2A22, 	VALUE: bootKeyInReport
-	HID_BOOT_KB_REPORT_INPUT_CCB_H,			//UUID: 2902, 	VALUE: bootKeyInReportCCC
+    //keyboard report out
+    HID_NORMAL_KB_REPORT_OUTPUT_CD_H,  //UUID: 2803,   VALUE:              Prop: Read | write| write_without_rsp
+    HID_NORMAL_KB_REPORT_OUTPUT_DP_H,  //UUID: 2A4D,   VALUE: reportKeyOut
+    HID_NORMAL_KB_REPORT_OUTPUT_REF_H,  //UUID: 2908    VALUE: REPORT_ID_KEYBOARD, TYPE_OUTPUT
 
-	//boot keyboard output report
-	HID_BOOT_KB_REPORT_OUTPUT_CD_H,			//UUID: 2803, 	VALUE:  			Prop: Read | write| write_without_rsp
-	HID_BOOT_KB_REPORT_OUTPUT_DP_H,		    //UUID: 2A32, 	VALUE: bootKeyOutReport
+    // report map
+    HID_REPORT_MAP_CD_H,  //UUID: 2803,   VALUE:              Prop: Read
+    HID_REPORT_MAP_DP_H,  //UUID: 2A4B,   VALUE: reportKeyIn
+    HID_REPORT_MAP_EXT_REF_H,  //UUID: 2907    VALUE: extService
 
-	//consume report in
-	HID_CONSUME_REPORT_INPUT_CD_H,			//UUID: 2803, 	VALUE:  			Prop: Read | Notify
-	HID_CONSUME_REPORT_INPUT_DP_H,			//UUID: 2A4D, 	VALUE: reportConsumerIn
-	HID_CONSUME_REPORT_INPUT_CCB_H,			//UUID: 2902, 	VALUE: reportConsumerInCCC
-	HID_CONSUME_REPORT_INPUT_REF_H, 		//UUID: 2908    VALUE: REPORT_ID_CONSUMER, TYPE_INPUT
+    //hid information
+    HID_INFORMATION_CD_H,  //UUID: 2803,   VALUE:              Prop: read
+    HID_INFORMATION_DP_H,  //UUID: 2A4A    VALUE: hidInformation
 
-	//keyboard report in
-	HID_NORMAL_KB_REPORT_INPUT_CD_H,		//UUID: 2803, 	VALUE:  			Prop: Read | Notify
-	HID_NORMAL_KB_REPORT_INPUT_DP_H,		//UUID: 2A4D, 	VALUE: reportKeyIn
-	HID_NORMAL_KB_REPORT_INPUT_CCB_H,		//UUID: 2902, 	VALUE: reportKeyInInCCC
-	HID_NORMAL_KB_REPORT_INPUT_REF_H, 		//UUID: 2908    VALUE: REPORT_ID_KEYBOARD, TYPE_INPUT
+    //control point
+    HID_CONTROL_POINT_CD_H,  //UUID: 2803,   VALUE:              Prop: write_without_rsp
+    HID_CONTROL_POINT_DP_H,  //UUID: 2A4C    VALUE: controlPoint
 
-	//keyboard report out
-	HID_NORMAL_KB_REPORT_OUTPUT_CD_H,		//UUID: 2803, 	VALUE:  			Prop: Read | write| write_without_rsp
-	HID_NORMAL_KB_REPORT_OUTPUT_DP_H,  		//UUID: 2A4D, 	VALUE: reportKeyOut
-	HID_NORMAL_KB_REPORT_OUTPUT_REF_H, 		//UUID: 2908    VALUE: REPORT_ID_KEYBOARD, TYPE_OUTPUT
+    //// battery service ////
+    /**********************************************************************************************/
+    BATT_PS_H,  //UUID: 2800,   VALUE: uuid 180f
+    BATT_LEVEL_INPUT_CD_H,  //UUID: 2803,   VALUE:              Prop: Read | Notify
+    BATT_LEVEL_INPUT_DP_H,  //UUID: 2A19    VALUE: batVal
+    BATT_LEVEL_INPUT_CCB_H,  //UUID: 2902,   VALUE: batValCCC
 
-	// report map
-	HID_REPORT_MAP_CD_H,					//UUID: 2803, 	VALUE:  			Prop: Read
-	HID_REPORT_MAP_DP_H,					//UUID: 2A4B, 	VALUE: reportKeyIn
-	HID_REPORT_MAP_EXT_REF_H,				//UUID: 2907 	VALUE: extService
+    //// SPP ////
+    /**********************************************************************************************/
+    SPP_PS_H,  //UUID: 2800,   VALUE: telink spp service uuid
 
-	//hid information
-	HID_INFORMATION_CD_H,					//UUID: 2803, 	VALUE:  			Prop: read
-	HID_INFORMATION_DP_H,					//UUID: 2A4A 	VALUE: hidInformation
+    //server to client
+    SPP_SERVER_TO_CLIENT_CD_H,  //UUID: 2803,   VALUE:              Prop: read | Notify
+    SPP_SERVER_TO_CLIENT_DP_H,  //UUID: telink spp s2c uuid,  VALUE: SppDataServer2ClientData
+    SPP_SERVER_TO_CLIENT_CCB_H,  //UUID: 2902,   VALUE: SppDataServer2ClientDataCCC
+    SPP_SERVER_TO_CLIENT_DESC_H,  //UUID: 2901,   VALUE: TelinkSPPS2CDescriptor
 
-	//control point
-	HID_CONTROL_POINT_CD_H,					//UUID: 2803, 	VALUE:  			Prop: write_without_rsp
-	HID_CONTROL_POINT_DP_H,					//UUID: 2A4C 	VALUE: controlPoint
+    //client to server
+    SPP_CLIENT_TO_SERVER_CD_H,  //UUID: 2803,   VALUE:              Prop: read | write_without_rsp
+    SPP_CLIENT_TO_SERVER_DP_H,  //UUID: telink spp c2s uuid,  VALUE: SppDataClient2ServerData
+    SPP_CLIENT_TO_SERVER_DESC_H,  //UUID: 2901,   VALUE: TelinkSPPC2SDescriptor
 
+    //// Ota ////
+    /**********************************************************************************************/
+    OTA_PS_H,  //UUID: 2800,   VALUE: telink ota service uuid
+    OTA_CMD_OUT_CD_H,  //UUID: 2803,   VALUE:              Prop: read | write_without_rsp | notify
+    OTA_CMD_OUT_DP_H,  //UUID: telink ota uuid,  VALUE: otaData
+    OTA_CMD_OUT_CCB_H,  //UUID: 2902,   VALUE: my_OtaDataCCC
+    OTA_CMD_OUT_DESC_H,  //UUID: 2901,   VALUE: otaName
 
-	//// battery service ////
-	/**********************************************************************************************/
-	BATT_PS_H, 								//UUID: 2800, 	VALUE: uuid 180f
-	BATT_LEVEL_INPUT_CD_H,					//UUID: 2803, 	VALUE:  			Prop: Read | Notify
-	BATT_LEVEL_INPUT_DP_H,					//UUID: 2A19 	VALUE: batVal
-	BATT_LEVEL_INPUT_CCB_H,					//UUID: 2902, 	VALUE: batValCCC
+    ATT_END_H,
 
-	//// SPP ////
-	/**********************************************************************************************/
-	SPP_PS_H, 							 //UUID: 2800, 	VALUE: telink spp service uuid
-
-	//server to client
-	SPP_SERVER_TO_CLIENT_CD_H,		     //UUID: 2803, 	VALUE:  			Prop: read | Notify
-	SPP_SERVER_TO_CLIENT_DP_H,			 //UUID: telink spp s2c uuid,  VALUE: SppDataServer2ClientData
-	SPP_SERVER_TO_CLIENT_CCB_H,			 //UUID: 2902, 	VALUE: SppDataServer2ClientDataCCC
-	SPP_SERVER_TO_CLIENT_DESC_H,		 //UUID: 2901, 	VALUE: TelinkSPPS2CDescriptor
-
-	//client to server
-	SPP_CLIENT_TO_SERVER_CD_H,		     //UUID: 2803, 	VALUE:  			Prop: read | write_without_rsp
-	SPP_CLIENT_TO_SERVER_DP_H,			 //UUID: telink spp c2s uuid,  VALUE: SppDataClient2ServerData
-	SPP_CLIENT_TO_SERVER_DESC_H,		 //UUID: 2901, 	VALUE: TelinkSPPC2SDescriptor
-
-	//// Ota ////
-	/**********************************************************************************************/
-	OTA_PS_H, 								//UUID: 2800, 	VALUE: telink ota service uuid
-	OTA_CMD_OUT_CD_H,						//UUID: 2803, 	VALUE:  			Prop: read | write_without_rsp | notify
-	OTA_CMD_OUT_DP_H,						//UUID: telink ota uuid,  VALUE: otaData
-	OTA_CMD_OUT_CCB_H,						//UUID: 2902, 	VALUE: my_OtaDataCCC
-	OTA_CMD_OUT_DESC_H,						//UUID: 2901, 	VALUE: otaName
-
-
-	ATT_END_H,
-
-}ATT_HANDLE;
-
-
-
-
+} ATT_HANDLE;
 
 /**
  * @brief   GATT initialization.
@@ -157,10 +146,6 @@ typedef enum
  */
 void my_gatt_init (void);
 
-
-
-
-
 ///////////////////////////////////// master-role ATT client HANDLER define ///////////////////////////////////////
 
 /**
@@ -169,7 +154,7 @@ void my_gatt_init (void);
  * @param[in]   p        - Pointer point to data buffer.
  * @return
  */
-void	att_keyboard (u16 conn, u8 *p);
+void att_keyboard (u16 conn, u8 *p);
 
 /**
  * @brief       This function is used to send consumer HID report by USB.
@@ -177,7 +162,6 @@ void	att_keyboard (u16 conn, u8 *p);
  * @param[in]   p        - Pointer point to data buffer.
  * @return
  */
-void	att_keyboard_media (u16 conn, u8 *p);
-
+void att_keyboard_media (u16 conn, u8 *p);
 
 #endif /* BLM_ATT_H_ */

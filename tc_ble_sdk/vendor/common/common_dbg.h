@@ -24,33 +24,21 @@
 #ifndef COMMON_DBG_H_
 #define COMMON_DBG_H_
 
-
-
 #include "common/utility.h"
 #include "vendor/common/user_config.h"
 
-
-
-
 #ifndef UART_LOW_POWER_DEBUG_EN
-#define UART_LOW_POWER_DEBUG_EN									0
+#define UART_LOW_POWER_DEBUG_EN 0
 #endif
 
-
-
-
 #if (UART_LOW_POWER_DEBUG_EN)
-
 
 extern int lp_uart_init;
 void low_power_uart_debug_init(void);
 #if(MCU_CORE_TYPE == MCU_CORE_825x || MCU_CORE_TYPE == MCU_CORE_827x)
-	extern unsigned char uart_trans_buff[];
+extern unsigned char uart_trans_buff[];
 #endif
 
 #endif
-
-
-
 
 #endif /* COMMON_DBG_H_ */

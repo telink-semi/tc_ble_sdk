@@ -38,7 +38,7 @@
  * @return     bool - true: command handled successfully, false: failed to handle the command.
  */
 bool app_vendor_image_handle_vendor_cmd(blc_eslss_controlPointCommandVendorSpecific_t *vendorCmd,
-                                        blc_eslss_controlPointResponseHdr_t           *rsp);
+blc_eslss_controlPointResponseHdr_t *rsp);
 
 /**
  * @brief      Get the image data for the vendor image.

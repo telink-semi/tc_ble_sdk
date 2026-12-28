@@ -24,7 +24,6 @@
 #ifndef _TELINK_ESL_FON_H_
 #define _TELINK_ESL_FON_H_
 
-
 extern const unsigned char FONT_8_16_NUM_0[];
 extern const unsigned char FONT_8_16_NUM_1[];
 extern const unsigned char FONT_8_16_NUM_2[];
@@ -75,7 +74,6 @@ extern const unsigned char FONT_8_16_CHAR_LL[];
 extern const unsigned char FONT_8_16_CHAR_LN[];
 extern const unsigned char FONT_8_16_CHAR_LP[];
 extern const unsigned char FONT_8_16_CHAR_LU[];
-
 
 //extern const unsigned char bar_code[];
 extern const unsigned char telink_log[];

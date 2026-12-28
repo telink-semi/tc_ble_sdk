@@ -28,7 +28,6 @@
 #include "hci_transport/hci_tr.h"
 #include "hci_transport/hci_dfu.h"
 
-
 /**
  * @brief   IRQ handler
  * @param   none.
@@ -38,63 +37,61 @@ _attribute_ram_code_ void irq_handler(void)
 {
     DBG_CHN15_HIGH;
 
-	blc_sdk_irq_handler();
+    blc_sdk_irq_handler();
 
 #if HCI_TR_EN || HCI_DFU_EN
-	HCI_TransportIRQHandler();
+    HCI_TransportIRQHandler();
 #endif
 
-	DBG_CHN15_LOW;
+    DBG_CHN15_LOW;
 }
 
 /**
- * @brief		This is main function
- * @param[in]	none
+ * @brief       This is main function
+ * @param[in]   none
  * @return      none
  */
 
 int main(void)
 {
-	blc_ota_setFirmwareSizeAndBootAddress(DFU_NEW_FW_MAX_SIZE>>10, DFU_NEW_FW_ADDR_BASE);
+    blc_ota_setFirmwareSizeAndBootAddress(DFU_NEW_FW_MAX_SIZE>>10, DFU_NEW_FW_ADDR_BASE);
 
-	#if(MCU_CORE_TYPE == MCU_CORE_825x)
-		cpu_wakeup_init();
-	#elif(MCU_CORE_TYPE == MCU_CORE_827x || MCU_CORE_TYPE == MCU_CORE_TC321X)
-		cpu_wakeup_init(DCDC_LDO_MODE, INTERNAL_CAP_XTAL24M);
-	#elif (MCU_CORE_TYPE == MCU_CORE_TC123X)
-		cpu_wakeup_init(INTERNAL_CAP_XTAL24M);
-	#endif
+    #if(MCU_CORE_TYPE == MCU_CORE_825x)
+    cpu_wakeup_init();
+    #elif(MCU_CORE_TYPE == MCU_CORE_827x || MCU_CORE_TYPE == MCU_CORE_TC321X)
+    cpu_wakeup_init(DCDC_LDO_MODE, INTERNAL_CAP_XTAL24M);
+    #elif (MCU_CORE_TYPE == MCU_CORE_TC123X)
+    cpu_wakeup_init(INTERNAL_CAP_XTAL24M);
+    #endif
 
-	#if(MCU_CORE_TYPE == MCU_CORE_TC321X)
-		wd_32k_stop();
-	#endif
+    #if(MCU_CORE_TYPE == MCU_CORE_TC321X || MCU_CORE_TYPE == MCU_CORE_TC123X)
+    wd_32k_stop();
+    #endif
 
-	/* detect if MCU is wake_up from deep retention mode */
-	int deepRetWakeUp = pm_is_MCU_deepRetentionWakeup();  //MCU deep retention wakeUp
+    /* detect if MCU is wake_up from deep retention mode */
+    int deepRetWakeUp = pm_is_MCU_deepRetentionWakeup();  //MCU deep retention wakeUp
 
-	
-	clock_init(SYS_CLK_TYPE);
+    clock_init(SYS_CLK_TYPE);
 
-	rf_drv_ble_init();
+    rf_drv_ble_init();
 
-	gpio_init(!deepRetWakeUp);
+    gpio_init(!deepRetWakeUp);
 
+    if (deepRetWakeUp)  //MCU wake_up from deepSleep retention mode
+    {
+        user_init_deepRetn();
+    }
+    else  //MCU power_on or wake_up from deepSleep mode
+    {
+        user_init_normal();
+    }
 
-	if(deepRetWakeUp){ //MCU wake_up from deepSleep retention mode
-		user_init_deepRetn();
-	}
-	else{ //MCU power_on or wake_up from deepSleep mode
-		user_init_normal();
-	}
+    irq_enable();
 
-
-	irq_enable();
-
-	while(1)
-	{
-		main_loop();
-	}
-	return 0;
+    while (1)
+    {
+        main_loop();
+    }
+    return 0;
 }
-
 

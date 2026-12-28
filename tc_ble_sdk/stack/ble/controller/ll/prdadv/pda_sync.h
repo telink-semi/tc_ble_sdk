@@ -24,14 +24,12 @@
 #ifndef STACK_BLE_CONTROLLER_LL_PRDADV_PDA_SYNC_H_
 #define STACK_BLE_CONTROLLER_LL_PRDADV_PDA_SYNC_H_
 
-
 /**
  * @brief      for user to initialize periodic advertising synchronization module
  * @param      none
  * @return     none
  */
 void blc_ll_initPeriodicAdvertisingSynchronization_module(void);
-
 
 /**
  * @brief      this function is used to synchronize with a periodic advertising train from an advertiser and begin
@@ -54,7 +52,6 @@ ble_sts_t blc_ll_periodicAdvertisingCreateSync(option_msk_t options, u8 adv_sid,
  * @return     Status - 0x00: command succeeded; 0x01-0xFF: command failed
  */
 ble_sts_t blc_ll_periodicAdvertisingCreateSyncCancel(void);
-
 
 /**
  * @brief      This function is used to stop reception of the periodic advertising train identified
@@ -99,10 +96,6 @@ ble_sts_t blc_ll_clearPeriodicAdvertiserList(void);
  */
 ble_sts_t blc_ll_readPeriodicAdvertiserListSize(u8 *perdAdvListSize);
 
-ble_sts_t 	blc_hci_le_periodic_advertising_create_sync(hci_le_periodicAdvCreateSync_cmdParam_t* cmdPara);
-
-
-
-
+ble_sts_t blc_hci_le_periodic_advertising_create_sync(hci_le_periodicAdvCreateSync_cmdParam_t* cmdPara);
 
 #endif /* STACK_BLE_CONTROLLER_LL_PRDADV_PDA_SYNC_H_ */

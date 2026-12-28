@@ -24,16 +24,13 @@
 #ifndef APP_UI_H_
 #define APP_UI_H_
 
+extern int central_pairing_enable;
+extern int central_unpair_enable;
 
+extern int central_disconnect_connhandle;
 
-extern 	int	central_pairing_enable;
-extern 	int central_unpair_enable;
-
-extern	int central_disconnect_connhandle;
-
-extern  int 	key_not_released;
-extern	u8      ir_hw_initialed;
-
+extern int key_not_released;
+extern u8 ir_hw_initialed;
 
 /**
  * @brief      keyboard task handler

@@ -24,14 +24,12 @@
 #ifndef ACL_PERIPHERAL_H_
 #define ACL_PERIPHERAL_H_
 
-
 /**
  * @brief      for user to initialize ACL connection peripheral role.
  * @param      none
  * @return     none
  */
 void blc_ll_initAclPeriphrRole_module(void);
-
 
 /**
  * @brief      for user to initialize LinkLayer ACL connection peripheral role TX FIFO.
@@ -43,6 +41,5 @@ void blc_ll_initAclPeriphrRole_module(void);
  *                     other: failed
  */
 ble_sts_t blc_ll_initAclPeriphrTxFifo(u8 *pTxbuf, int fifo_size, int fifo_number, int conn_number);
-
 
 #endif /* ACL_PERIPHERAL_H_ */

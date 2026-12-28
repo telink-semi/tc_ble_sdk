@@ -23,9 +23,9 @@
  *******************************************************************************************************/
 #include "stack/ble/ble.h"
 
-#define ESLS_START_HDL                  SERVICE_ESLS_HDL
+#define ESLS_START_HDL SERVICE_ESLS_HDL
 
-#define ESL_CONTROL_POINT_SIZE          64
+#define ESL_CONTROL_POINT_SIZE 64
 
 const u16 eslsEslDisplayInformationMaxSize = ESLS_DISPLAYS_SUPPORTED * 5;
 const u16 eslsEslSensorInformationMaxSize = ESLS_SENSORS_SUPPORTED * 5;
@@ -120,5 +120,4 @@ void blc_svc_eslsCbackRegister(atts_r_cb_t readCback, atts_w_cb_t writeCback)
     svcEslsGroup.readCback = readCback;
     svcEslsGroup.writeCback = writeCback;
 }
-
 

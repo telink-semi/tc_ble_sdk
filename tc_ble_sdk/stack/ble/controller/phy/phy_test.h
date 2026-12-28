@@ -26,40 +26,31 @@
 
 #include "tl_common.h"
 
-#ifndef			PHYTEST_MODE_DISABLE
-#define			PHYTEST_MODE_DISABLE					0
+#ifndef         PHYTEST_MODE_DISABLE
+#define PHYTEST_MODE_DISABLE 0
 #endif
 
-#ifndef			PHYTEST_MODE_THROUGH_2_WIRE_UART
-#define 		PHYTEST_MODE_THROUGH_2_WIRE_UART		1   //Direct Test Mode through a 2-wire UART interface
+#ifndef         PHYTEST_MODE_THROUGH_2_WIRE_UART
+#define PHYTEST_MODE_THROUGH_2_WIRE_UART 1   //Direct Test Mode through a 2-wire UART interface
 #endif
 
-#ifndef			PHYTEST_MODE_OVER_HCI_WITH_USB
-#define 		PHYTEST_MODE_OVER_HCI_WITH_USB			2   //Direct Test Mode over HCI(UART hardware interface)
+#ifndef         PHYTEST_MODE_OVER_HCI_WITH_USB
+#define PHYTEST_MODE_OVER_HCI_WITH_USB 2   //Direct Test Mode over HCI(UART hardware interface)
 #endif
 
-#ifndef			PHYTEST_MODE_OVER_HCI_WITH_UART
-#define 		PHYTEST_MODE_OVER_HCI_WITH_UART			3   //Direct Test Mode over HCI(USB  hardware interface)
+#ifndef         PHYTEST_MODE_OVER_HCI_WITH_UART
+#define PHYTEST_MODE_OVER_HCI_WITH_UART 3   //Direct Test Mode over HCI(USB  hardware interface)
 #endif
 
-
-#define 		BLC_PHYTEST_DISABLE						0
-#define 		BLC_PHYTEST_ENABLE						1
-
-
-
-
-
-
-
+#define BLC_PHYTEST_DISABLE 0
+#define BLC_PHYTEST_ENABLE  1
 
 /**
  * @brief      for user to initialize PHY test module
  * @param      none
  * @return     none
  */
-void 	  blc_phy_initPhyTest_module(void);
-
+void blc_phy_initPhyTest_module(void);
 
 /**
  * @brief      for user to set PHY test enable or disable
@@ -68,41 +59,57 @@ void 	  blc_phy_initPhyTest_module(void);
  */
 ble_sts_t blc_phy_setPhyTestEnable (u8 en);
 
+/**
+ * @brief      Configure RF packet buffer for BLE PHY test.
+ * @param[in]  pkt_buf - Pointer to custom PHY test packet buffer
+ * @param[in]  size - Size of the packet buffer
+ * @return     ble_sts_t - Status code
+ */
+ble_sts_t blc_phy_setPhyTestConfigRfBuf(u8 *pkt_buf ,u16 size);
 
 /**
  * @brief      for user to get PHY test status: enable or disable
  * @param      none
  * @return     1: PHY test is enable; 0: PHY test is disable
  */
-bool 	  blc_phy_isPhyTestEnable(void);
-
+bool blc_phy_isPhyTestEnable(void);
 
 /**
  * @brief      uart RX data process for PHY test 2 wire UART mode
  * @param      none
  * @return     always 0
  */
-int 	 phy_test_2_wire_rx_from_uart (void);
-
+int phy_test_2_wire_rx_from_uart (void);
 
 /**
  * @brief      uart TX data process for PHY test 2 wire UART mode
  * @param      none
  * @return     always 0
  */
-int 	 phy_test_2_wire_tx_to_uart (void);
+int phy_test_2_wire_tx_to_uart (void);
 
 /**
  * @brief      This function is used to start a test where the DUT receives test reference packets at a fixed interval. The tester generates the test reference packets.
- * 			   Please refer to BLE Core Specification: Vol 4, Part E, 7.8.28 for more information to understand the meaning of each parameters and
- * 			   the return values.
- * @param[in]  rx_chn -	specify the RF channel to be used by the receiver
+ *             Please refer to BLE Core Specification: Vol 4, Part E, 7.8.28 for more information to understand the meaning of each parameters and
+ *             the return values.
+ * @param[in]  rx_chn - specify the RF channel to be used by the receiver
  * @param[in]  phy_mode - specify the RF PHT to be used by the receiver
  * @param[in]  modulation_index - specifies whether or not the Controller should assume the receiver has a stable modulation index
  * @return     ble_sts_t
  */
 ble_sts_t blc_phy_setEnhancedReceiverTest (u8 rx_chn,u8 phy_mode,u8 modulation_index);
 
-
+/**
+ * @brief      This function is used to start an enhanced transmitter test mode for the DUT.
+ *             The Controller transmits test reference packets continuously based on the specified parameters.
+ *             Please refer to BLE Core Specification: Vol 4, Part E, 7.8.29 for more information to understand the meaning of each parameter and
+ *             the return values.
+ * @param[in]  tx_chn - specify the RF channel to be used for the transmitter test
+ * @param[in]  length - specify the payload length of the test reference packets
+ * @param[in]  pkt_type - specify the packet payload type of the test reference packets
+ * @param[in]  phy_mode - specify the RF PHY to be used for the transmitter test
+ * @return     ble_sts_t - BLE status code (0 for success, non-zero for failure)
+ */
+ble_sts_t blc_phy_setEnhancedTransmitterTest (u8 tx_chn, u8 length, u8 pkt_type,u8 phy_mode);
 
 #endif /* PHY_TEST_H_ */

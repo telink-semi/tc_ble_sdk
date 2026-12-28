@@ -26,14 +26,13 @@
 
 #include "stack/ble/profile/prf_debug.h"
 
-#include "stack/ble/profile/prf_common/storage/prf_storage.h"
-
 //Profile Common
 #include "stack/ble/profile/prf_common/prf_common.h"
 
 #include "stack/ble/profile/services/svc.h"
 
 #include "stack/ble/profile/esl/prf_esl.h"
+
 
 /*********************************************************/
 

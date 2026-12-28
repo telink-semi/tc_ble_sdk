@@ -24,14 +24,12 @@
 #ifndef ACL_CONN_H_
 #define ACL_CONN_H_
 
-
 /**
  * @brief      This function is used to get the current number of ACL connections.
  * @param[in]  none.
  * @return     The number of currently connected ACLs.
  */
-int blc_ll_getCurrentConnectionNumber(void); //central + Peripheral connection number
-
+int blc_ll_getCurrentConnectionNumber(void);  //central + Peripheral connection number
 
 /**
  * @brief      This function is used to obtain the maximum number of connections that can be supported.
@@ -40,22 +38,19 @@ int blc_ll_getCurrentConnectionNumber(void); //central + Peripheral connection n
  */
 int blc_ll_getSupportedMaxConnNumber(void);
 
-
 /**
  * @brief      This function is used to obtain the number of ACL connections of the central role.
  * @param[in]  none.
  * @return     The number of currently connected central ACLs.
  */
-int blc_ll_getCurrentCentralRoleNumber(void); //central role number
-
+int blc_ll_getCurrentCentralRoleNumber(void);  //central role number
 
 /**
  * @brief      This function is used to obtain the number of ACL connections of the peripheral role.
  * @param[in]  none.
  * @return     The number of currently connected peripheral ACLs.
  */
-int blc_ll_getCurrentPeripheralRoleNumber(void); //peripheral role number
-
+int blc_ll_getCurrentPeripheralRoleNumber(void);  //peripheral role number
 
 /**
  * @brief      This function is used to configure the number of central and peripheral connections that the protocol stack can support.
@@ -66,14 +61,12 @@ int blc_ll_getCurrentPeripheralRoleNumber(void); //peripheral role number
  */
 ble_sts_t blc_ll_setMaxConnectionNumber(int max_central_num, int max_peripheral_num);
 
-
 /**
  * @brief      This function is used to obtain the currently available TX FIFO numbers according to the ACL handle.
  * @param[in]  connHandle - ACL connection handle.
  * @return     available TX FIFO numbers
  */
 u8 blc_ll_getTxFifoNumber(u16 connHandle);
-
 
 /**
  * @brief      This function is used to disconnect the device with the specified ACL connection handle and specify the reason for the disconnection.
@@ -84,7 +77,6 @@ u8 blc_ll_getTxFifoNumber(u16 connHandle);
  */
 ble_sts_t blc_ll_disconnect(u16 connHandle, u8 reason);
 
-
 /**
  * @brief      This function is used to obtain the connection establishment time point corresponding to the current ACL connection handle.
  * @param[in]  connHandle - ACL connection handle.
@@ -92,7 +84,6 @@ ble_sts_t blc_ll_disconnect(u16 connHandle, u8 reason);
  * @return     The connection establishment time point corresponding to the current ACL connection handle: Based on 16M system clock ticks.
  */
 u32 blc_ll_getConnectionStartTick(u16 connHandle);
-
 
 /**
  * @brief      This function is used to read remote version with the specified ACL connection handle.
@@ -102,14 +93,12 @@ u32 blc_ll_getConnectionStartTick(u16 connHandle);
  */
 ble_sts_t blc_ll_readRemoteVersion(u16 connHandle);
 
-
 /**
  * @brief      for user to initialize ACL connection module, this is must if user want use ACL central role or ACL peripheral role.
  * @param      none
  * @return     none
  */
 void blc_ll_initAclConnection_module(void);
-
 
 /**
  * @brief      for user to initialize LinkLayer ACL connection RX FIFO.
@@ -122,8 +111,6 @@ void blc_ll_initAclConnection_module(void);
  */
 ble_sts_t blc_ll_initAclConnRxFifo(u8 *pRxbuf, int fifo_size, int fifo_number);
 
-
-
 /**
  * @brief      for user to initialize LinkLayer ACL connection central role TX FIFO.
  * @param[in]  pRxbuf - TX FIFO buffer address.
@@ -134,7 +121,6 @@ ble_sts_t blc_ll_initAclConnRxFifo(u8 *pRxbuf, int fifo_size, int fifo_number);
  *                     other: failed
  */
 ble_sts_t blc_ll_initAclCentralTxFifo(u8 *pTxbuf, int fifo_size, int fifo_number, int conn_number);
-
 
 /**
  * @brief      for user to initialize LinkLayer ACL connection peripheral role TX FIFO.
@@ -155,7 +141,6 @@ ble_sts_t blc_ll_initAclPeriphrTxFifo(u8 *pTxbuf, int fifo_size, int fifo_number
  */
 bool blc_ll_isAclConnEstablished(u16 connHandle);
 
-
 /**
  * @brief      set ACL data length for central and peripheral.
  * @param[in]  maxRxOct - ACL max RX Oct.
@@ -166,14 +151,12 @@ bool blc_ll_isAclConnEstablished(u16 connHandle);
  */
 ble_sts_t blc_ll_setAclConnMaxOctetsNumber(u8 maxRxOct, u8 maxTxOct_central, u8 maxTxOct_peripheral);
 
-
 /**
  * @brief       This function is used to set ll_length_req pending timing after connection created
  * @param[in]   time_ms - pending timing, unit: ms
  * @return      none
  */
 void blc_ll_setDataLengthReqSendingTime_after_connCreate(int time_ms);
-
 
 /**
  * @brief       this function is used to set PHY type for connection
@@ -187,7 +170,6 @@ void blc_ll_setDataLengthReqSendingTime_after_connCreate(int time_ms);
  */
 ble_sts_t blc_ll_setPhy(u16 connHandle, le_phy_prefer_mask_t all_phys, le_phy_prefer_type_t tx_phys, le_phy_prefer_type_t rx_phys, le_ci_prefer_t phy_options);
 
-
 /**
  * @brief       This function is used to set LE Coded PHY preference, S2 or S8, or no specific preference.
  * @param[in]   prefer_CI - Reference structure: hci_le_readPhyCmd_retParam_t.
@@ -195,7 +177,6 @@ ble_sts_t blc_ll_setPhy(u16 connHandle, le_phy_prefer_mask_t all_phys, le_phy_pr
  *                      other: failed
  */
 ble_sts_t blc_ll_setDefaultConnCodingIndication(le_ci_prefer_t prefer_CI);
-
 
 /**
  * @brief       this function is used to allows the Host to specify its preferred values for the transmitter PHY and
@@ -215,7 +196,6 @@ ble_sts_t blc_ll_setDefaultConnCodingIndication(le_ci_prefer_t prefer_CI);
  */
 ble_sts_t blc_ll_setDefaultPhy(le_phy_prefer_mask_t all_phys, le_phy_prefer_type_t tx_phys, le_phy_prefer_type_t rx_phys);
 
-
 /**
  * @brief       this function is used to read the current transmitter PHY and receiver PHY on the connection identified
  *              by the Connection_Handle.
@@ -229,7 +209,6 @@ ble_sts_t blc_ll_setDefaultPhy(le_phy_prefer_mask_t all_phys, le_phy_prefer_type
  *                     other: failed
  */
 ble_sts_t blc_ll_readPhy(u16 connHandle, hci_le_readPhyCmd_retParam_t *para);
-
 
 /**
  * @brief      This function is used to obtain the latest average RSSI of ACL connections.
@@ -253,7 +232,6 @@ u8 blc_ll_getAclLatestRSSI(u16 connHandle);
  */
 u16 blc_ll_getAclConnectionInterval(u16 connHandle);
 
-
 /**
  * @brief      for user to read current ACL connection latency
  * @param[in]  connHandle - ACL connection handle.
@@ -261,7 +239,6 @@ u16 blc_ll_getAclConnectionInterval(u16 connHandle);
  *             other:  connection latency
  */
 u16 blc_ll_getAclConnectionLatency(u16 connHandle);
-
 
 /**
  * @brief      for user to read current ACL connection supervision timeout
@@ -271,7 +248,6 @@ u16 blc_ll_getAclConnectionLatency(u16 connHandle);
  */
 u16 blc_ll_getAclConnectionTimeout(u16 connHandle);
 
-
 /**
  * @brief      This function is used to disable DLE exchange automatically.
  *             User can call this API in connection callback(HCI_LE_EVT_MASK_CONNECTION_COMPLETE/HCI_SUB_EVT_LE_ENHANCED_CONNECTION_COMPLETE).
@@ -280,8 +256,8 @@ u16 blc_ll_getAclConnectionTimeout(u16 connHandle);
  */
 void blc_ll_dataLenAutoExgDisable(u16 connHandle);
 
-ble_sts_t 	blc_hci_le_readBufferSize_cmd(u8 *pData);
-ble_sts_t 	blc_hci_le_getLocalSupportedFeatures(u8 *features);
+ble_sts_t blc_hci_le_readBufferSize_cmd(u8 *pData);
+ble_sts_t blc_hci_le_getLocalSupportedFeatures(u8 *features);
 ble_sts_t blc_hci_readSuggestedDefaultTxDataLength(u8 *tx, u8 *txtime);
 ble_sts_t blc_hci_writeSuggestedDefaultTxDataLength(u16 tx, u16 txtime);
 ble_sts_t blc_hci_readMaximumDataLength(hci_le_readMaxDataLengthCmd_retParam_t *para);

@@ -23,15 +23,15 @@
  *******************************************************************************************************/
 #pragma once
 
-#include "config/user_config.h"			//   for  __DEBUG__
+#include "config/user_config.h"         //   for  __DEBUG__
 
 ///////////////////////////////////////////////////////////////////////////////////
 #if (__DEBUG__)
 
-#define assert(expression)  \
+#define assert(expression) \
   do{if(!(expression)) __assert (expression, __FILE__, __LINE__)}while(0)
 
-#define __assert(expression, file, lineno)  {printf ("%s:%u: assertion failed!\n", file, lineno);}
+#define __assert(expression, file, lineno) {printf ("%s:%u: assertion failed!\n", file, lineno);}
 
 #else
 #define assert(ignore) ((void) 0)
@@ -43,7 +43,7 @@
 // http://stackoverflow.com/questions/3030099/c-c-pragma-in-define-macro
 
 #define _STRINGIFY(x) #x
-#define STRINGIFY(x) _STRINGIFY(x)
+#define STRINGIFY(x)  _STRINGIFY(x)
 
 #ifdef __GNUC__
 #define COMPILE_MESSAGE(x) _Pragma (#x)
@@ -78,5 +78,4 @@
 #else
 #define NOTE(x)
 #endif
-
 

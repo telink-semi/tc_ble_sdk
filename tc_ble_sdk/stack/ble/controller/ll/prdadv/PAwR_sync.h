@@ -65,7 +65,6 @@ ble_sts_t blc_hci_le_setPeriodicSyncSubevent(u16 sync_handle, perd_adv_prop_t pd
  *                     other: failed
  */
 ble_sts_t blc_hci_le_setPAwRsync_rspData(u16 sync_handle, u16 req_pdaEvtCnt, u8 req_subEvtCnt,
-                                         u8 rsp_subEvtCnt, u8 rsp_slotIdx, u8 rspDataLen, u8* pRspData);
-
+u8 rsp_subEvtCnt, u8 rsp_slotIdx, u8 rspDataLen, u8* pRspData);
 
 #endif

@@ -37,7 +37,6 @@
  */
 void proc_keyboard (u8 e, u8 *p, int n);
 
-
 #endif //end of (FEATURE_TEST_MODE == ...)
 
 #endif /* APP_UI_H_ */

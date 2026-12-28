@@ -26,41 +26,43 @@
 #include "stack/ble/ble.h"
 #include "ram_check.h"
 
-
 /**
- * @brief		This is detect initialization function.
- * @param[in]	none
+ * @brief       This is detect initialization function.
+ * @param[in]   none
  * @return      none
  */
 void blc_app_ram_check(u32 ramStartAddr, u32 ramEndAddr, u32 flashStartAddr)
 {
-	//Check whether the contents of flash and RAM are consistent
-	u32 err_ramcode = 0;
-	u8 check_buf[256];
+    //Check whether the contents of flash and RAM are consistent
+    u32 err_ramcode = 0;
+    u8 check_buf[256];
 
-	u32 ram_size_mod = (ramEndAddr - ramStartAddr) % 256;
+    u32 ram_size_mod = (ramEndAddr - ramStartAddr) % 256;
 
-	while(ramStartAddr < (ramEndAddr - ram_size_mod))
-	{
-		flash_read_page(flashStartAddr, 256, check_buf);
+    while (ramStartAddr < (ramEndAddr - ram_size_mod))
+    {
+        flash_read_page(flashStartAddr, 256, check_buf);
 
-		if(memcmp((u8*)(ramStartAddr), check_buf, 256)){
-			err_ramcode = 1;
-		}
-		ramStartAddr += 256;
-		flashStartAddr += 256;
-	}
-	if(ram_size_mod)
-	{
-		flash_read_page(flashStartAddr, ram_size_mod, check_buf);
+        if (memcmp((u8*)(ramStartAddr), check_buf, 256))
+        {
+            err_ramcode = 1;
+        }
+        ramStartAddr += 256;
+        flashStartAddr += 256;
+    }
+    if (ram_size_mod)
+    {
+        flash_read_page(flashStartAddr, ram_size_mod, check_buf);
 
-		if(memcmp((u8*)(ramStartAddr), check_buf, ram_size_mod)){
-			err_ramcode = 1;
-		}
-	}
+        if (memcmp((u8*)(ramStartAddr), check_buf, ram_size_mod))
+        {
+            err_ramcode = 1;
+        }
+    }
 
-	if(err_ramcode){
-		start_reboot();
-	}
+    if (err_ramcode)
+    {
+        start_reboot();
+    }
 }
 

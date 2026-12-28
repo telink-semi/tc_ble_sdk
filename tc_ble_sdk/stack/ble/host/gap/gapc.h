@@ -23,18 +23,18 @@
  *******************************************************************************************************/
 #pragma once
 
-#define BLT_GAPC_DEBUG(fmt, ...)   tlkapi_printf(0, "[GAPC]" fmt, ##__VA_ARGS__)
+#define BLT_GAPC_DEBUG(fmt, ...) tlkapi_printf(0, "[GAPC]" fmt, ##__VA_ARGS__)
 
-#define GAPC_DISCOVERY_MAX_NUM              2
-#define GAPC_DISC_MAX_ATTR_INFO             2
-#define GAPC_DISC_MAX_INCLUDE_INFO          3
+#define GAPC_DISCOVERY_MAX_NUM     2
+#define GAPC_DISC_MAX_ATTR_INFO    2
+#define GAPC_DISC_MAX_INCLUDE_INFO 3
 
 typedef enum{
-    GAPC_CHAR_FIND_DESCRIPTOR = BIT(2),
-    GAPC_CHAR_SUBSCRIBE_CCC_NOTIFY = BITS(0, 2),
+    GAPC_CHAR_FIND_DESCRIPTOR        = BIT(2),
+    GAPC_CHAR_SUBSCRIBE_CCC_NOTIFY   = BITS(0, 2),
     GAPC_CHAR_SUBSCRIBE_CCC_INDICATE = BITS(1, 2),
-    GAPC_CHAR_SUBSCRIBE_CCC_ALL = BITS(0, 1, 2),
-    GAPC_CHAR_READ_CHARACTER_VALUE = BIT(3),
+    GAPC_CHAR_SUBSCRIBE_CCC_ALL      = BITS(0, 1, 2),
+    GAPC_CHAR_READ_CHARACTER_VALUE   = BIT(3),
 } blc_gapc_char_setting_enum;
 
 typedef struct{
@@ -141,16 +141,16 @@ typedef struct{
 
 typedef struct{
     union {
-        u8 setting; //blc_gapc_char_setting_enum
+        u8 setting;  //blc_gapc_char_setting_enum
         struct {
             //Automatically subscribe to the notify property, if had.
-            bool subscribeNtf   :1;
+            bool subscribeNtf :1;
             //Automatically subscribe to the indicate property, if had.
-            bool subscribeInd   :1;
+            bool subscribeInd :1;
             //found Descriptors, if had.
-            bool findDecs       :1;
+            bool findDecs :1;
             //Automatically read characteristic value, if had read property.
-            bool readValue      :1;
+            bool readValue :1;
         };
     };
     //characteristic uuid.

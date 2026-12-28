@@ -25,111 +25,114 @@
 #include "drivers.h"
 #include "stack/ble/ble.h"
 
-
-
+#if (PM_DEEPSLEEP_RETENTION_ENABLE)
 /**
- * @brief		this function is used to set deepsleep retention SRAM size for all application project.
- * 			    select DEEPSLEEP_MODE_RET_SRAM_LOW16K or DEEPSLEEP_MODE_RET_SRAM_LOW32K according to retention data size used.
- * @param[in]	none
+ * @brief       this function is used to set deepsleep retention SRAM size for all application project.
+ *              select DEEPSLEEP_MODE_RET_SRAM_LOW16K or DEEPSLEEP_MODE_RET_SRAM_LOW32K according to retention data size used.
+ * @param[in]   none
  * @return      none
  */
 void blc_app_setDeepsleepRetentionSramSize(void)
 {
-	extern u32 _retention_size_;
+    extern u32 _retention_size_;
 
 #if(MCU_CORE_TYPE == MCU_CORE_TC123X)
-	blc_pm_setDeepsleepRetentionType(DEEPSLEEP_MODE_RET_SRAM_LOW64K); //retention size < 64k, use 64k deep retention
+    blc_pm_setDeepsleepRetentionType(DEEPSLEEP_MODE_RET_SRAM_LOW64K);  //retention size < 64k, use 64k deep retention
 #else
-	if (((u32)&_retention_size_) < 0x8000){
-		blc_pm_setDeepsleepRetentionType(DEEPSLEEP_MODE_RET_SRAM_LOW32K); //retention size < 32k and >16k, use 32k deep retention
-	}
+    if (((u32)&_retention_size_) < 0x8000)
+    {
+        blc_pm_setDeepsleepRetentionType(DEEPSLEEP_MODE_RET_SRAM_LOW32K);  //retention size < 32k and >16k, use 32k deep retention
+    }
 #if(MCU_CORE_TYPE == MCU_CORE_TC321X)
-	else if (((u32)&_retention_size_) < 0x10000) {
-		blc_pm_setDeepsleepRetentionType(DEEPSLEEP_MODE_RET_SRAM_LOW64K); //retention size < 64k and >32k, use 64k deep retention
-	}
+    else if (((u32)&_retention_size_) < 0x10000)
+    {
+        blc_pm_setDeepsleepRetentionType(DEEPSLEEP_MODE_RET_SRAM_LOW64K);  //retention size < 64k and >32k, use 64k deep retention
+    }
 #endif
 
-	else{
-		/* retention size > 32k, overflow. deep retention size setting err*/
-		#if (UART_PRINT_DEBUG_ENABLE)
-			tlkapi_printf(APP_LOG_EN, "[APP][INI] deep retention size setting err");
-		#endif
-	}
+    else
+    {
+        /* retention size > 32k, overflow. deep retention size setting err*/
+        #if (UART_PRINT_DEBUG_ENABLE)
+        tlkapi_printf(APP_LOG_EN, "[APP][INI] deep retention size setting err");
+        #endif
+    }
 #endif
 }
-
-
+#endif
 
 /**
- * @brief		this function is used to Check if any Stack(Controller & Host) Initialization error after all BLE initialization done.
- * 			    attention that code will stuck in "while(1)" if any error detected in initialization, user need to find what error happens and then fix it.
- * @param[in]	none
+ * @brief       this function is used to Check if any Stack(Controller & Host) Initialization error after all BLE initialization done.
+ *              attention that code will stuck in "while(1)" if any error detected in initialization, user need to find what error happens and then fix it.
+ * @param[in]   none
  * @return      none
  */
 void blc_app_checkControllerHostInitialization(void)
 {
-	u32 error_code1 = blc_contr_checkControllerInitialization();
-	u32 error_code2 = blc_host_checkHostInitialization();
-	if(error_code1 != INIT_SUCCESS || error_code2 != INIT_SUCCESS){
-		/* It's recommended that user set some UI alarm to know the exact error, e.g. LED shine, print log */
-		#if (UART_PRINT_DEBUG_ENABLE)
-			tlkapi_printf(APP_LOG_EN, "[APP][INI] Stack INIT ERROR 0x%04x, 0x%04x\n", error_code1, error_code2);
-		#endif
+    u32 error_code1 = blc_contr_checkControllerInitialization();
+    u32 error_code2 = blc_host_checkHostInitialization();
+    if (error_code1 != INIT_SUCCESS || error_code2 != INIT_SUCCESS)
+    {
+        /* It's recommended that user set some UI alarm to know the exact error, e.g. LED shine, print log */
+        #if (UART_PRINT_DEBUG_ENABLE)
+        tlkapi_printf(APP_LOG_EN, "[APP][INI] Stack INIT ERROR 0x%04x, 0x%04x\n", error_code1, error_code2);
+        #endif
 
-		#if (UI_LED_ENABLE)
-			#ifdef GPIO_LED_RED
-				gpio_write(GPIO_LED_RED, LED_ON_LEVAL);
-			#endif
-		#endif
+        #if (UI_LED_ENABLE)
+            #ifdef GPIO_LED_RED
+        gpio_write(GPIO_LED_RED, LED_ON_LEVAL);
+            #endif
+        #endif
 
-		while(1);
-	}
+        while (1);
+    }
 }
 
-
 /**
- * @brief		this function is used to Check if Controller Stack Initialization error after all BLE initialization done.
- * 			    attention that code will stuck in "while(1)" if any error detected in initialization, user need to find what error happens and then fix it.
- * @param[in]	none
+ * @brief       this function is used to Check if Controller Stack Initialization error after all BLE initialization done.
+ *              attention that code will stuck in "while(1)" if any error detected in initialization, user need to find what error happens and then fix it.
+ * @param[in]   none
  * @return      none
  */
 void blc_app_checkControllerInitialization(void)
 {
-	u32 error_code = blc_contr_checkControllerInitialization();
-	if(error_code != INIT_SUCCESS){
-		/* It's recommended that user set some UI alarm to know the exact error, e.g. LED shine, print log */
-		#if (UART_PRINT_DEBUG_ENABLE)
-			tlkapi_printf(APP_LOG_EN, "[APP][INI] Controller Stack INIT ERROR 0x%04x\n", error_code);
-		#endif
+    u32 error_code = blc_contr_checkControllerInitialization();
+    if (error_code != INIT_SUCCESS)
+    {
+        /* It's recommended that user set some UI alarm to know the exact error, e.g. LED shine, print log */
+        #if (UART_PRINT_DEBUG_ENABLE)
+        tlkapi_printf(APP_LOG_EN, "[APP][INI] Controller Stack INIT ERROR 0x%04x\n", error_code);
+        #endif
 
-		#if (UI_LED_ENABLE)
-			#ifdef GPIO_LED_RED
-				gpio_write(GPIO_LED_RED, LED_ON_LEVAL);
-			#endif
-		#endif
+        #if (UI_LED_ENABLE)
+            #ifdef GPIO_LED_RED
+        gpio_write(GPIO_LED_RED, LED_ON_LEVAL);
+            #endif
+        #endif
 
-		while(1);
-	}
+        while (1);
+    }
 }
-
 
 /**
  * @brief      This function is check If IRK(local IRK or peer IRK) valid
  * @param[in]  pIrk - pointer to IRK(local IRK or peer IRK)
  * @return     1: IRK valid
- * 			   0: IRK invalid
+ *             0: IRK invalid
  */
 bool blc_app_isIrkValid(u8* pIrk)
 {
 
-	u8 byte_all_0xFF[16] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
-	u8 byte_all_0x00[16] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+    u8 byte_all_0xFF[16] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
+    u8 byte_all_0x00[16] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 
-	/* IRK valid: not 16 0x00, not 16 0xFF */
-	if(memcmp(pIrk, byte_all_0xFF, 16) && memcmp(pIrk, byte_all_0x00, 16)){
-		return TRUE;
-	}
-	else{
-		return FALSE;
-	}
+    /* IRK valid: not 16 0x00, not 16 0xFF */
+    if (memcmp(pIrk, byte_all_0xFF, 16) && memcmp(pIrk, byte_all_0x00, 16))
+    {
+        return TRUE;
+    }
+    else
+    {
+        return FALSE;
+    }
 }

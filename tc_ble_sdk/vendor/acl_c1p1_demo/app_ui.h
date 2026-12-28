@@ -24,13 +24,11 @@
 #ifndef APP_UI_H_
 #define APP_UI_H_
 
+extern int key_not_released;
+extern int central_pairing_enable;
+extern int central_unpair_enable;
 
-extern  int key_not_released;
-extern 	int	central_pairing_enable;
-extern 	int central_unpair_enable;
-
-extern	int central_disconnect_connhandle;
-
+extern int central_disconnect_connhandle;
 
 /**
  * @brief      keyboard task handler
@@ -48,9 +46,7 @@ void proc_keyboard(u8 e, u8 *p, int n);
  * @param[in]  n - data length of event
  * @return     none
  */
-void  app_set_kb_wakeup (u8 e, u8 *p, int n);
-
-
+void app_set_kb_wakeup (u8 e, u8 *p, int n);
 
 /**
  * @brief      keyboard initialization
@@ -58,8 +54,6 @@ void  app_set_kb_wakeup (u8 e, u8 *p, int n);
  * @return     none.
  */
 void keyboard_init(void);
-
-
 
 /**
  * @brief   BLE Unpair handle for master
@@ -74,6 +68,5 @@ void proc_master_role_unpair(void);
  * @return     none
  */
 void app_enter_ota_mode(void);
-
 
 #endif /* APP_UI_H_ */

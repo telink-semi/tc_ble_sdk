@@ -1,7 +1,7 @@
 /********************************************************************************************************
  * @file    rf_pa.h
  *
- * @brief   This is the header file for BLE SDK
+ * @brief   This is the header file for TC123X
  *
  * @author  BLE GROUP
  * @date    2020.06

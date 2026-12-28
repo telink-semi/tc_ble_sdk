@@ -24,86 +24,84 @@
 #ifndef RC_IR_LEARN_H_
 #define RC_IR_LEARN_H_
 
+    //ir control GPIO and irq define
+    #define         GPIO_IR_CONTROL          GPIO_PA1
+    #define         GPIO_IR_OUT              GPIO_PB3
+    #define         GPIO_IR_LEARN_IN         GPIO_PA2
 
-	//ir control GPIO and irq define
-	#define 		GPIO_IR_CONTROL			 GPIO_PA1
-	#define         GPIO_IR_OUT              GPIO_PB3
-	#define         GPIO_IR_LEARN_IN         GPIO_PA2
+    #define         IR_LEARN_INTERRUPT_MASK  (FLD_IRQ_GPIO_EN)
 
-	#define 		IR_LEARN_INTERRUPT_MASK  (FLD_IRQ_GPIO_EN)
+/************************************************************************************************
+    * defineIR_LEARN_FREQUENCY_RANGE_MODE :                                                     *
+    * Choose IR Learn frequency range that device supported.                                        *
+    * defineIR_LEARN_MAX_FREQUENCY: Max carrier frequency that device support to do IR learn        *
+    * defineIR_LEARN_MIN_FREQUENCY: Min carrier frequency that device support to do IR learn        *
+    ************************************************************************************************/
 
-	/************************************************************************************************
-	* defineIR_LEARN_FREQUENCY_RANGE_MODE :														*
-	* Choose IR Learn frequency range that device supported.										*
-    * defineIR_LEARN_MAX_FREQUENCY: Max carrier frequency that device support to do IR learn		*
-	* defineIR_LEARN_MIN_FREQUENCY: Min carrier frequency that device support to do IR learn		*
-	************************************************************************************************/
+    #define         IR_LEARN_SET_PARAMETER_MODE USER_DEFINE
 
-	#define			IR_LEARN_SET_PARAMETER_MODE	USER_DEFINE
+    #define         USER_DEFINE 1
+    #define         DEFAULT     2
 
-	#define			USER_DEFINE	1
-	#define			DEFAULT		2
+    #if(IR_LEARN_SET_PARAMETER_MODE == USER_DEFINE)
 
+/************************************************************************************************
+        * defineIR_LEARN_FREQUENCY_RANGE_MODE :                                                     *
+        * Choose IR Learn frequency range that device supported                                         *
+        * defineIR_LEARN_MAX_FREQUENCY: Max carrier frequency that device support to do IR learn        *
+        * defineIR_LEARN_MIN_FREQUENCY: Min carrier frequency that device support to do IR learn        *
+        ************************************************************************************************/
 
-	#if(IR_LEARN_SET_PARAMETER_MODE == USER_DEFINE)
+        #define         IR_LEARN_MAX_FREQUENCY          40000
+        #define         IR_LEARN_MIN_FREQUENCY          30000
 
-		/************************************************************************************************
-		* defineIR_LEARN_FREQUENCY_RANGE_MODE :														*
-		* Choose IR Learn frequency range that device supported											*
-		* defineIR_LEARN_MAX_FREQUENCY: Max carrier frequency that device support to do IR learn		*
-		* defineIR_LEARN_MIN_FREQUENCY: Min carrier frequency that device support to do IR learn		*
-		************************************************************************************************/
+        #define         IR_LEARN_CARRIER_MIN_CYCLE      16000000/IR_LEARN_MAX_FREQUENCY
+        #define         IR_LEARN_CARRIER_MIN_HIGH_TICK  IR_LEARN_CARRIER_MIN_CYCLE/3
+        #define         IR_LEARN_CARRIER_MAX_CYCLE      16000000/IR_LEARN_MIN_FREQUENCY
+        #define         IR_LEARN_CARRIER_MAX_HIGH_TICK  IR_LEARN_CARRIER_MAX_CYCLE/3
 
-		#define			IR_LEARN_MAX_FREQUENCY			40000
-		#define			IR_LEARN_MIN_FREQUENCY			30000
+/************************************************************************************************
+        * definePARAMETER SETTING :                                                                 *
+        * Related parameter setting to change IR learn result                                           *
+        ************************************************************************************************/
 
-		#define			IR_LEARN_CARRIER_MIN_CYCLE		16000000/IR_LEARN_MAX_FREQUENCY
-		#define			IR_LEARN_CARRIER_MIN_HIGH_TICK	IR_LEARN_CARRIER_MIN_CYCLE/3
-		#define			IR_LEARN_CARRIER_MAX_CYCLE		16000000/IR_LEARN_MIN_FREQUENCY
-		#define			IR_LEARN_CARRIER_MAX_HIGH_TICK	IR_LEARN_CARRIER_MAX_CYCLE/3
+        #define         IR_LEARN_INTERVAL_THRESHOLD         (IR_LEARN_CARRIER_MAX_CYCLE*2)
+        #define         IR_LEARN_END_THRESHOLD              (30*CLOCK_16M_SYS_TIMER_CLK_1MS)
+        #define         IR_LEARN_OVERTIME_THRESHOLD         10000000                        //10s
+        #define         IR_CARR_CHECK_CNT                   10
+        #define         CARR_AND_NO_CARR_MIN_NUMBER         15
+        #define         MAX_SECTION_NUMBER                  100
 
-		/************************************************************************************************
-		* definePARAMETER SETTING :																	*
-		* Related parameter setting to change IR learn result											*
-		************************************************************************************************/
+    #else
 
-		#define			IR_LEARN_INTERVAL_THRESHOLD			(IR_LEARN_CARRIER_MAX_CYCLE*2)
-		#define			IR_LEARN_END_THRESHOLD	 			(30*CLOCK_16M_SYS_TIMER_CLK_1MS)
-		#define			IR_LEARN_OVERTIME_THRESHOLD			10000000						//10s
-		#define			IR_CARR_CHECK_CNT		 			10
-		#define			CARR_AND_NO_CARR_MIN_NUMBER			15
-		#define			MAX_SECTION_NUMBER					100
+/************************************************************************************************
+        * defineIR_LEARN_FREQUENCY_RANGE_MODE :                                                     *
+        * Choose IR Learn frequency range that device supported.                                        *
+        * defineIR_LEARN_MAX_FREQUENCY: Max carrier frequency that device support to do IR learn        *
+        * defineIR_LEARN_MIN_FREQUENCY: Min carrier frequency that device support to do IR learn        *
+        ************************************************************************************************/
 
-	#else
+        #define         IR_LEARN_MAX_FREQUENCY          40000
+        #define         IR_LEARN_MIN_FREQUENCY          30000
 
-		/************************************************************************************************
-		* defineIR_LEARN_FREQUENCY_RANGE_MODE :														*
-		* Choose IR Learn frequency range that device supported.										*
-		* defineIR_LEARN_MAX_FREQUENCY: Max carrier frequency that device support to do IR learn		*
-		* defineIR_LEARN_MIN_FREQUENCY: Min carrier frequency that device support to do IR learn		*
-		************************************************************************************************/
+        #define         IR_LEARN_CARRIER_MIN_CYCLE      16000000/IR_LEARN_MAX_FREQUENCY
+        #define         IR_LEARN_CARRIER_MIN_HIGH_TICK  IR_LEARN_CARRIER_MIN_CYCLE/3
+        #define         IR_LEARN_CARRIER_MAX_CYCLE      16000000/IR_LEARN_MIN_FREQUENCY
+        #define         IR_LEARN_CARRIER_MAX_HIGH_TICK  IR_LEARN_CARRIER_MAX_CYCLE/3
 
-		#define			IR_LEARN_MAX_FREQUENCY			40000
-		#define			IR_LEARN_MIN_FREQUENCY			30000
+/************************************************************************************************
+        * definePARAMETER SETTING :                                                                 *
+        * Related parameter setting to change IR learn result                                           *
+        ************************************************************************************************/
 
-		#define			IR_LEARN_CARRIER_MIN_CYCLE		16000000/IR_LEARN_MAX_FREQUENCY
-		#define			IR_LEARN_CARRIER_MIN_HIGH_TICK	IR_LEARN_CARRIER_MIN_CYCLE/3
-		#define			IR_LEARN_CARRIER_MAX_CYCLE		16000000/IR_LEARN_MIN_FREQUENCY
-		#define			IR_LEARN_CARRIER_MAX_HIGH_TICK	IR_LEARN_CARRIER_MAX_CYCLE/3
+        #define         IR_LEARN_INTERVAL_THRESHOLD         (IR_LEARN_CARRIER_MAX_CYCLE*3/2)
+        #define         IR_LEARN_END_THRESHOLD              (30*CLOCK_16M_SYS_TIMER_CLK_1MS)
+        #define         IR_LEARN_OVERTIME_THRESHOLD         10000000                        //10s
+        #define         IR_CARR_CHECK_CNT                   10
+        #define         CARR_AND_NO_CARR_MIN_NUMBER         15
+        #define         MAX_SECTION_NUMBER                  100
 
-		/************************************************************************************************
-		* definePARAMETER SETTING :																	*
-		* Related parameter setting to change IR learn result											*
-		************************************************************************************************/
-
-		#define			IR_LEARN_INTERVAL_THRESHOLD			(IR_LEARN_CARRIER_MAX_CYCLE*3/2)
-		#define			IR_LEARN_END_THRESHOLD	 			(30*CLOCK_16M_SYS_TIMER_CLK_1MS)
-		#define			IR_LEARN_OVERTIME_THRESHOLD			10000000						//10s
-		#define			IR_CARR_CHECK_CNT		 			10
-		#define			CARR_AND_NO_CARR_MIN_NUMBER			15
-		#define			MAX_SECTION_NUMBER					100
-
-	#endif
+    #endif
 
 enum {
     IR_LEARN_DISABLE = 0x00,
@@ -111,47 +109,46 @@ enum {
     IR_LEARN_KEY,
     IR_LEARN_BEGIN,
     IR_LEARN_SAMPLE_END,
-	IR_LEARN_SUCCESS,
+    IR_LEARN_SUCCESS,
     IR_LEARN_FAIL_FIRST_INTERVAL_TOO_LONG,
     IR_LEARN_FAIL_TWO_LONG_NO_CARRIER,
     IR_LEARN_FAIL_WAIT_OVER_TIME,
     IR_LEARN_FAIL_WAVE_NUM_TOO_FEW,
     IR_LEARN_FAIL_FLASH_FULL,
     IR_LEARN_FAIL,
-}ir_learn_states;
+} ir_learn_states;
 
 typedef struct{
-	unsigned int   last_trigger_tm_point;
-	unsigned int   curr_trigger_tm_point;
-	unsigned int   time_interval;
-	unsigned int   carr_first_interval;
+    unsigned int last_trigger_tm_point;
+    unsigned int curr_trigger_tm_point;
+    unsigned int time_interval;
+    unsigned int carr_first_interval;
 
-	unsigned int   carr_switch_start_tm_point;
-	unsigned char  carr_check_cnt;
-	unsigned char  carr_or_not;
-	unsigned char  ir_learn_state;
-	unsigned char  ir_learn_for_later_use;
-	unsigned int   ir_learn_tick;
-	unsigned int   carr_cycle_interval;
+    unsigned int carr_switch_start_tm_point;
+    unsigned char carr_check_cnt;
+    unsigned char carr_or_not;
+    unsigned char ir_learn_state;
+    unsigned char ir_learn_for_later_use;
+    unsigned int ir_learn_tick;
+    unsigned int carr_cycle_interval;
 
-	unsigned int   ir_learn_finish_tm;
-	unsigned short ir_enter_irq_cnt;
-	unsigned short wave_series_cnt;
-	unsigned int   wave_series_buf[MAX_SECTION_NUMBER];
-}ir_learn_ctrl_t;
-
-typedef struct{
-	unsigned int   ir_learn_carrier_cycle;
-	unsigned short ir_learn_wave_num;
-	unsigned int   ir_lenrn_send_buf[MAX_SECTION_NUMBER];
-}ir_learn_send_t;
-
+    unsigned int ir_learn_finish_tm;
+    unsigned short ir_enter_irq_cnt;
+    unsigned short wave_series_cnt;
+    unsigned int wave_series_buf[MAX_SECTION_NUMBER];
+} ir_learn_ctrl_t;
 
 typedef struct{
-    unsigned int   dma_len;        // dma len
+    unsigned int ir_learn_carrier_cycle;
+    unsigned short ir_learn_wave_num;
+    unsigned int ir_lenrn_send_buf[MAX_SECTION_NUMBER];
+} ir_learn_send_t;
+
+typedef struct{
+    unsigned int dma_len;  // dma len
     unsigned short data[MAX_SECTION_NUMBER];
-    unsigned int   data_num;
-}ir_send_dma_data_t;
+    unsigned int data_num;
+} ir_send_dma_data_t;
 
 /**
  * @brief      this function is used to begin IR learn process

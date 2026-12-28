@@ -173,6 +173,9 @@ _attribute_ram_code_sec_noinline_ void flash_mspi_write_ram(unsigned char cmd, u
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the flash data area is 100,000 cycles, and read operations do not affect the endurance.
+ *              For applications that frequently update data, please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
  */
 void flash_erase_sector(unsigned long addr)
 {
@@ -223,6 +226,9 @@ void flash_read_data(unsigned long addr, unsigned long len, unsigned char *buf)
  *              because xip function was disabled during spi flash access.
  *              to avoid this issue, a sram moving operation was added if the buf pointer passed in is flash addr, and the stack cost was defined by STACK_SIZE_FOR_FLASH_DATA.
  *              once the passed buffer len is larger than STACK_SIZE_FOR_FLASH_DATA, the program stalled for user debug.
+ *
+ *              Attention: The erase/write endurance of the flash data area is 100,000 cycles, and read operations do not affect the endurance.
+ *              For applications that frequently update data, please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
  */
 void flash_page_program(unsigned long addr, unsigned long len, unsigned char *buf)
 {
@@ -292,6 +298,9 @@ unsigned char flash_read_status(unsigned char cmd)
  *              Because the operation of the write state takes a long time, and the interface of the write state will close the interrupt,
  *              it is not suitable for the situation that needs to respond to the interrupt in a timely manner.
  *              By using a weak definition for this interface, the application layer can redefine the interface according to its own needs.
+ *
+ *              Attention: The erase/write endurance of the status registers is 100,000 cycles, and read operations do not affect the endurance.
+ *              Exceeding this limit may cause the status register data to be stored incorrectly, please avoid unnecessary frequent writes.
  */
 __attribute__((weak)) void flash_write_status(flash_status_typedef_e type , unsigned short data)
 {
@@ -376,51 +385,6 @@ void flash_write_otp(unsigned long addr, unsigned long len, unsigned char *buf)
 void flash_erase_otp(unsigned long addr)
 {
 	flash_mspi_write_ram(FLASH_ERASE_SECURITY_REGISTERS_CMD, addr, 1, NULL, 0);
-}
-
-/**
- * @brief	  	This function serves to read MID of flash(MAC id). Before reading UID of flash,
- * 				you must read MID of flash. and then you can look up the related table to select
- * 				the idcmd and read UID of flash.
- * @return    	MID of the flash(4 bytes).
- * @note        Attention: Before calling the FLASH function, please check the power supply voltage of the chip.
- *              Only if the detected voltage is greater than the safe voltage value, the FLASH function can be called.
- *              Taking into account the factors such as power supply fluctuations, the safe voltage value needs to be greater
- *              than the minimum chip operating voltage. For the specific value, please make a reasonable setting according
- *              to the specific application and hardware circuit.
- *
- *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
- *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
- *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
- */
-flash_mid_e flash_read_mid(void)
-{
-	unsigned int flash_mid = 0;
-	flash_mspi_read_ram(FLASH_GET_JEDEC_ID, 0, 0, 0, (unsigned char*)(&flash_mid), 3);
-
-	/*
-	 * The mids of ZB25WD80B/ZB25WD80C are both 0x14325e,
-	 * but the status register of ZB25WD80B are 8 bits, and the status register of ZB25WD80C is 16 bits.
-	 * The functions of the two chips are different.
-	 * The software detection method is to read SFDP Signature of one byte. If it is 53H, it is ZB25WD80C,
-	 * If the SFDP Signature read does not match, it is ZB25WD80B.
-	 */
-	if(flash_mid == 0x14325e)
-	{
-		static const unsigned char SIGNATURE = 0x53;
-		unsigned char sfdp_data = 0;
-		flash_mspi_read_ram(FLASH_GET_JEDEC_STATUS_CMD, (unsigned long)0, 1, 1, (unsigned char*)(&sfdp_data), 1);
-		if(sfdp_data != SIGNATURE)
-		{
-			return flash_mid;
-		}
-
-		flash_mid = 0x0114325e;
-	}
-
-
-
-	return flash_mid;
 }
 
 /**
@@ -511,12 +475,16 @@ unsigned int flash_get_vendor(unsigned int flash_mid)
 		return FLASH_SONOS_PUYA;
 	case 0x00004485:
 		return FLASH_SONOS_PUYA;
+	case 0x00004585:
+		return FLASH_SONOS_PUYA;
 	case 0x000060EB:
 		return FLASH_SONOS_TH;
 	case 0x000060CD:
 		return FLASH_SST_TH;
 	case 0x000060B3:
 		return FLASH_SONOS_UCUN;
+	case 0x000071CD:
+		return FLASH_NORD_TH;
 	default:
 		return 0;
 	}

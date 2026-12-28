@@ -25,7 +25,7 @@
 #pragma once
 
 #ifndef OTS_SERVER_MAX_OBJECT_NAME_LENGTH
-#define OTS_SERVER_MAX_OBJECT_NAME_LENGTH   (0x20)
+#define OTS_SERVER_MAX_OBJECT_NAME_LENGTH (0x20)
 #endif
 
 #ifndef OTS_SERVER_MAX_OBJECTS_NUM
@@ -33,7 +33,7 @@
 #endif
 
 #ifndef OTS_SERVER_OBJECT_ID_START
-#define OTS_SERVER_OBJECT_ID_START  ( 0x100 )
+#define OTS_SERVER_OBJECT_ID_START ( 0x100 )
 #endif
 
 struct ots_server_data_object;

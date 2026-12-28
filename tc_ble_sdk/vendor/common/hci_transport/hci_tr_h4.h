@@ -27,17 +27,17 @@
 #include "hci_tr.h"
 
 /*!  H4 transport buffer config macro. */        // 4 dma length
-#define HCI_H4_TR_RX_BUF_SIZE   (MEM_SIZE_ALIGN16(4 + HCI_TR_RX_BUF_SIZE)*2)//80 /*! The value of this size must be set according to the size of the HCI RX buffer, and at least twice the size of the HCI RX buffer.*/
-#define HCI_H4_TR_RX_BUF_NUM    4
+#define HCI_H4_TR_RX_BUF_SIZE (MEM_SIZE_ALIGN16(4 + HCI_TR_RX_BUF_SIZE)*2)//80 /*! The value of this size must be set according to the size of the HCI RX buffer, and at least twice the size of the HCI RX buffer.*/
+#define HCI_H4_TR_RX_BUF_NUM  4
 
-#define HCI_H4_FLUSH_TO         1000/*! in ms*/
+#define HCI_H4_FLUSH_TO       1000/*! in ms*/
 
 /**
  * @brief : H4 transport initialization.
  * @param : pFifo       Pointer point to HCI rx fifo.
  * @return: none
  */
-void HCI_Tr_H4Init(hci_fifo_t *pFifo);
+void HCI_Tr_H4Init(void);
 
 /**
  * @brief : H4 transport rx handler.
@@ -52,6 +52,5 @@ void HCI_Tr_H4RxHandler(void);
  * @return: none
  */
 void HCI_Tr_H4IRQHandler(void);
-
 
 #endif /* HCI_TR_H4_H_ */

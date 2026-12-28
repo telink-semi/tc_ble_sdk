@@ -1,7 +1,7 @@
 /********************************************************************************************************
  * @file    string.h
  *
- * @brief   This is the header file for B85
+ * @brief   This is the header file for BLE SDK
  *
  * @author  BLE GROUP
  * @date    06,2020
@@ -25,22 +25,22 @@
 #define COMMON_STRING_H_
 
 #ifndef NULL
-#define NULL  0
+#define NULL 0
 #endif
 
-void *  memset(void * d, int c, unsigned int  n);
-void *  memcpy(void * des_ptr, const void * src_ptr, unsigned int);
+void * memset(void * d, int c, unsigned int n);
+void * memcpy(void * des_ptr, const void * src_ptr, unsigned int);
 
 // do not return void*,  otherwise, we must use a variable to store the dest porinter, that is not performance
-void   	memcpy4(void * dest, const void * src, unsigned int);
+void memcpy4(void * dest, const void * src, unsigned int);
 
-int		memcmp(const void *_s1, const void *_s2, unsigned int _n);
+int memcmp(const void *_s1, const void *_s2, unsigned int _n);
 
 /**
- * @brief		This function is used to determine whether the array is all 0s.
- * @param[in]	data	- the buffer data.
- * @param[in]	len		- the length of data.
- * @return		1: all 0, 0: not all 0.
+ * @brief       This function is used to determine whether the array is all 0s.
+ * @param[in]   data    - the buffer data.
+ * @param[in]   len     - the length of data.
+ * @return      1: all 0, 0: not all 0.
  */
 int ismemzero4(void *data, unsigned int len);
 #endif /* COMMON_STRING_H_ */

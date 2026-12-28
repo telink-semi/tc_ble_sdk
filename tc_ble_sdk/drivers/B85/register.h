@@ -248,6 +248,11 @@ enum
 	FLD_PWDN_CTRL_SLEEP  = BIT(7),
 };
 
+#define reg_wdt_status			REG_ADDR8(0x72)
+enum
+{
+	FLD_WDT_REBOOT_STATUS = BIT(0),
+};
 
 #define reg_mcu_wakeup_mask		REG_ADDR32(0x78)
 
@@ -581,6 +586,13 @@ enum{
 	FLD_USB_ENP8_FULL_FLAG =	BIT(1),
 };
 
+#define reg_rf_preamble_trail        REG_ADDR8(0x402)
+enum
+{
+    FLD_RF_PREAMBLE_LEN = BIT_RNG(0, 4),
+    FLD_RF_TRAILER_LEN  = BIT_RNG(5, 7),
+};
+
 #define reg_rf_acc_len			REG_ADDR8(0x405)
 enum{
 	FLD_RF_ACC_LEN	    = 		BIT_RNG(0,2),
@@ -590,9 +602,13 @@ enum{
 	FLD_RF_LR_ACC_TRIG	=   	BIT(7),
 };
 
+#define reg_rf_pkt_dec_err        REG_ADDR8(0x44f)
+enum
+{
+    FLD_RF_PKT_DEC_ERR = BIT_RNG(0, 3),
+};
 
 #define reg_rf_timestamp		REG_ADDR32(0x450)
-
 
 /*******************************      aes registers: 0x540      ******************************/
 
@@ -713,6 +729,8 @@ enum{
 #define reg_gpio_pa_setting2	REG_ADDR32(0x584)
 #define reg_gpio_pd_setting1	REG_ADDR32(0x598)
 #define reg_gpio_pd_setting2	REG_ADDR32(0x59c)
+#define reg_gpio_pe_setting1	REG_ADDR32(0x5a0)
+#define reg_gpio_pe_setting2	REG_ADDR32(0x5a4)
 
 #define reg_gpio_in(i)				REG_ADDR8(0x580+((i>>8)<<3))
 #define reg_gpio_ie(i)				REG_ADDR8(0x581+((i>>8)<<3))

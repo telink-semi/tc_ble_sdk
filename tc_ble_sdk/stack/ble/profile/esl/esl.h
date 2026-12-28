@@ -1,4 +1,4 @@
-	/********************************************************************************************************
+/********************************************************************************************************
  * @file    esl.h
  *
  * @brief   This is the header file for BLE SDK
@@ -28,7 +28,7 @@
  * ESLP specification 5.3.1 Synchronization packet:
  * "The ESL Payload shall be less than or equal to 48 octets in length."
  */
-#define MAX_ESL_PAYLOAD_SIZE            ( 48 )
+#define MAX_ESL_PAYLOAD_SIZE ( 48 )
 
 /*
  * 2 octets for ESL tag + length
@@ -36,15 +36,14 @@
  * 48 octets for max ESL payload size
  * 4 bytes for MIC
  */
-#define MAX_ESL_ENCRYPTED_DATA_LENGTH   ( 2 + 5 + MAX_ESL_PAYLOAD_SIZE + 4)
+#define MAX_ESL_ENCRYPTED_DATA_LENGTH ( 2 + 5 + MAX_ESL_PAYLOAD_SIZE + 4)
 
-#define RANDOMIZER_SIZE                 ( 5 )
-#define MIC_SIZE                        ( 4 )
-
+#define RANDOMIZER_SIZE ( 5 )
+#define MIC_SIZE        ( 4 )
 
 u8* blc_eslp_getAdvTypeInfo(u8 *pAdvDat, u32 len, data_type_t advType, u8* outLen);
 
-#define BLT_ESL_LOG(fmt, ...)               BLC_PROFILE_DEBUG(DBG_PRF_MASK_ESL_ESLP_LOG, "[ESL]"fmt, ##__VA_ARGS__)
+#define BLT_ESL_LOG(fmt, ...) BLC_PROFILE_DEBUG(DBG_PRF_MASK_ESL_ESLP_LOG, "[ESL]"fmt, ##__VA_ARGS__)
 
 /******************************* ESLP Electonic Shelf Label Start **********************************************************************/
 
@@ -73,25 +72,25 @@ typedef enum{
     ESL_EVT_ESLP_ESL_STATE,
 } eslp_esl_evt_enum;
 
-typedef struct { //Event ID: ESL_EVT_ESLP_ESL_CURRENT_ABSOLUTE_TIME
+typedef struct {  //Event ID: ESL_EVT_ESLP_ESL_CURRENT_ABSOLUTE_TIME
     u32 time;
 } blc_eslp_esl_currentAbsoluteTimeEvt_t;
 
-typedef struct { //Event ID: ESL_EVT_ESLP_ESL_AP_SYNC_KEY_MATERIAL
+typedef struct {  //Event ID: ESL_EVT_ESLP_ESL_AP_SYNC_KEY_MATERIAL
                  //Event ID: ESL_EVT_ESLP_ESL_ESL_RESPONSE_KEY_MATERIAL
     blc_esls_keyMaterial_t key;
 } blc_eslp_esl_keyMaterialEvt_t;
 
-typedef struct { //Event ID: ESL_EVT_ESLP_ESL_AP_SYNC_KEY_MATERIAL
+typedef struct {  //Event ID: ESL_EVT_ESLP_ESL_AP_SYNC_KEY_MATERIAL
                  //Event ID: ESL_EVT_ESLP_ESL_ESL_RESPONSE_KEY_MATERIAL
     blc_esls_eslAddress_t address;
 } blc_eslp_esl_addressEvt_t;
 
-typedef struct { //Event ID: ESL_EVT_ESLP_ESL_STATE
+typedef struct {  //Event ID: ESL_EVT_ESLP_ESL_STATE
     blc_esls_state_t state;
 } blc_eslp_esl_stateEvt_t;
 
-typedef struct { //Event ID: ESL_EVT_ESLP_ESL_CONTROL_POINT_CMD
+typedef struct {  //Event ID: ESL_EVT_ESLP_ESL_CONTROL_POINT_CMD
     blc_esl_handle_t handle;
     u8 numCmds;
     u8 cmds[0];

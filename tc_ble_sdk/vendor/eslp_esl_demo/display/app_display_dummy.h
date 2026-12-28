@@ -28,4 +28,3 @@
 
 const app_display_iface_t *app_display_dummy_get_iface(void);
 
-

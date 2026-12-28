@@ -28,67 +28,59 @@
 
 #if (FEATURE_TEST_MODE == TEST_OTA)
 
-
-#define ACL_CENTRAL_MAX_NUM								1
-#define ACL_PERIPHR_MAX_NUM								1
-#define MASTER_ACL_PERIPHR_MAX_NUM						(ACL_CENTRAL_MAX_NUM + ACL_PERIPHR_MAX_NUM)
-
+#define ACL_CENTRAL_MAX_NUM        1
+#define ACL_PERIPHR_MAX_NUM        1
+#define MASTER_ACL_PERIPHR_MAX_NUM (ACL_CENTRAL_MAX_NUM + ACL_PERIPHR_MAX_NUM)
 
 ///////////////////////// Feature Configuration////////////////////////////////////////////////
-#define ACL_PERIPHR_SMP_ENABLE						1   //1 for smp,  0 no security
-#define ACL_CENTRAL_SMP_ENABLE						0   //1 for smp,  0 no security
+#define ACL_PERIPHR_SMP_ENABLE 1   //1 for smp,  0 no security
+#define ACL_CENTRAL_SMP_ENABLE 0   //1 for smp,  0 no security
 
 //Limited by B85m Flash size, user can not enable OTA server and OTA client at the same time.
-#define BLE_OTA_SERVER_ENABLE						0
-#define BLE_OTA_CLIENT_ENABLE						1
-
+#define BLE_OTA_SERVER_ENABLE 0
+#define BLE_OTA_CLIENT_ENABLE 1
 
 #if (BLE_OTA_CLIENT_ENABLE)
-	#define OTA_LEGACY_PROTOCOL						0  //0: OTA extended protocol; 1: OTA legacy protocol
+    #define OTA_LEGACY_PROTOCOL                     0  //0: OTA extended protocol; 1: OTA legacy protocol
 #endif
 
-
-#define OTA_SERVER_SUPPORT_BIG_PDU_ENABLE			0  //receive big PDU from BLE master
-#define OTA_CLIENT_SUPPORT_BIG_PDU_ENABLE			0  //send big PDU to BLE slave
-
+#define OTA_SERVER_SUPPORT_BIG_PDU_ENABLE 0  //receive big PDU from BLE master
+#define OTA_CLIENT_SUPPORT_BIG_PDU_ENABLE 0  //send big PDU to BLE slave
 
 ///////////////////////// DEBUG  Configuration ////////////////////////////////////////////////
-#define DEBUG_GPIO_ENABLE							0
-#define UART_PRINT_DEBUG_ENABLE                     0  //printf
+#define DEBUG_GPIO_ENABLE       0
+#define UART_PRINT_DEBUG_ENABLE 0  //printf
 
-#define APP_LOG_EN							1
-#define APP_SMP_LOG_EN						0
-#define APP_KEY_LOG_EN						1
-#define APP_CONTR_EVENT_LOG_EN				1  //controller event log
-#define APP_HOST_EVENT_LOG_EN				1  //host event log
-#define APP_OTA_LOG_EN						1
+#define APP_LOG_EN                                  1
+#define APP_SMP_LOG_EN                              0
+#define APP_KEY_LOG_EN                              1
+#define APP_CONTR_EVENT_LOG_EN                      1  //controller event log
+#define APP_HOST_EVENT_LOG_EN                       1  //host event log
+#define APP_OTA_LOG_EN                              1
 
-#define APP_DEFAULT_HID_BATTERY_OTA_ATTRIBUTE_TABLE			1
-
+#define APP_DEFAULT_HID_BATTERY_OTA_ATTRIBUTE_TABLE 1
 
 /////////////////////// Board Select Configuration ///////////////////////////////
 #if (CHIP_TYPE == CHIP_TYPE_825x)
-	//Only support BOARD_825X_EVK_C1T139A30
-	#define BOARD_SELECT							BOARD_825X_EVK_C1T139A30
+    //Only support BOARD_825X_EVK_C1T139A30
+    #define BOARD_SELECT                            BOARD_825X_EVK_C1T139A30
 #elif (CHIP_TYPE == CHIP_TYPE_827x)
-	//Only support BOARD_827X_EVK_C1T197A30
-	#define BOARD_SELECT							BOARD_827X_EVK_C1T197A30
+    //Only support BOARD_827X_EVK_C1T197A30
+    #define BOARD_SELECT                            BOARD_827X_EVK_C1T197A30
 #elif (CHIP_TYPE == CHIP_TYPE_TC321X)
-	//Only support BOARD_TC321X_EVK_C1T357A20 & BOARD_TC321X_EVK_C1T357A20_V2_1
-	#define BOARD_SELECT							BOARD_TC321X_EVK_C1T357A20_V2_1
+    //Only support BOARD_TC321X_EVK_C1T357A20 & BOARD_TC321X_EVK_C1T357A20_V2_1
+    #define BOARD_SELECT                            BOARD_TC321X_EVK_C1T357A20_V2_1
+#elif (CHIP_TYPE == CHIP_TYPE_TC123X)
+    //Only support BOARD_TC123X_EVK_C1T415A20 & BOARD_TC123X_EVK_C1T414A20
+    #define BOARD_SELECT                            BOARD_TC123X_EVK_C1T415A20
 #endif
 
-
 ///////////////////////// UI Configuration ////////////////////////////////////////////////////
-#define UI_LED_ENABLE								1
-#define	UI_KEYBOARD_ENABLE							1
-
+#define UI_LED_ENABLE      1
+#define UI_KEYBOARD_ENABLE 1
 
 /////////////////// Clock  /////////////////////////////////
-#define CLOCK_SYS_CLOCK_HZ  							32000000
-
-
-
+#define CLOCK_SYS_CLOCK_HZ 32000000
 
 #include "../../common/default_config.h"
 

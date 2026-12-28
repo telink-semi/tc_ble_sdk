@@ -24,8 +24,8 @@
 
 #pragma once
 
-#define OLCP_IND_SIZE   ( 7 )
-#define OACP_IND_SIZE   ( 7 )
+#define OLCP_IND_SIZE ( 7 )
+#define OACP_IND_SIZE ( 7 )
 
 typedef struct{
     u16 otsFeatureHdl;

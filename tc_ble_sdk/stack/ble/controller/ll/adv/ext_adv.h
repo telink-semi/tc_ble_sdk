@@ -26,38 +26,31 @@
 
 #include "stack/ble/hci/hci_cmd.h"
 
-
 /* maximum number of advertising sets this SDK can support, periodic advertising is included. */
 #define ADV_SETS_NUMBER_MAX 4 //user can't modify this value !!!
-
 
 /* extended ADV parameters buffer length for each ADV set */
 #define ADV_SET_PARAM_LENGTH (380) //user can't modify this value !!!
 
-
 /**
  * @brief      for user to initialize extended advertising module
- * 			   notice that: 1. only one module can be selected between legacy advertising module and extended advertising module
- *							2. this API must be used before any other extended ADV initialization APIs.
- * @param	   none
+ *             notice that: 1. only one module can be selected between legacy advertising module and extended advertising module
+ *                          2. this API must be used before any other extended ADV initialization APIs.
+ * @param      none
  * @return     none
  */
-void 		blc_ll_initExtendedAdvertising_module(void);
-
-
-
+void blc_ll_initExtendedAdvertising_module(void);
 
 /**
  * @brief      for user to allocate single or multiple advertising sets buffer
- * 			   notice that: this API must used after "blc_ll_initExtendedAdvertising_module",
- * 			                and before any other extended ADV initialization APIs.
+ *             notice that: this API must used after "blc_ll_initExtendedAdvertising_module",
+ *                          and before any other extended ADV initialization APIs.
  * @param[in]  pBuff_advSets - global buffer allocated by application layer.
  * @param[in]  num_advSets - number of application adv_sets
  * @return     Status - 0x00: command succeeded;
- * 						0x12: num_advSets exceed maximum number of supported adv_sets.
+ *                      0x12: num_advSets exceed maximum number of supported adv_sets.
  */
-ble_sts_t 	blc_ll_initExtendedAdvSetBuffer(u8 *pBuff_advSets, int num_advSets);
-
+ble_sts_t blc_ll_initExtendedAdvSetBuffer(u8 *pBuff_advSets, int num_advSets);
 
 /**
  * @brief      initialize Advertising Data buffer for all ADV sets
@@ -67,7 +60,6 @@ ble_sts_t 	blc_ll_initExtendedAdvSetBuffer(u8 *pBuff_advSets, int num_advSets);
  */
 void blc_ll_initExtendedAdvDataBuffer(u8 *pExtAdvData, int max_len_advData);
 
-
 /**
  * @brief      initialize Scan Response Data Buffer for all adv_set
  * @param[in]  pScanRspData - global extended ADV scan response data buffer allocated by application layer.
@@ -75,7 +67,6 @@ void blc_ll_initExtendedAdvDataBuffer(u8 *pExtAdvData, int max_len_advData);
  * @return     none
  */
 void blc_ll_initExtendedScanRspDataBuffer(u8 *pScanRspData, int max_len_scanRspData);
-
 
 /**
  * @brief      This function is used to set the advertising parameters
@@ -101,7 +92,6 @@ void blc_ll_initExtendedScanRspDataBuffer(u8 *pScanRspData, int max_len_scanRspD
  */
 ble_sts_t blc_ll_setExtAdvParam(u8 adv_handle, advEvtProp_type_t adv_evt_prop, u32 pri_advInter_min, u32 pri_advInter_max, adv_chn_map_t pri_advChnMap, own_addr_type_t ownAddrType, u8 peerAddrType, u8 *peerAddr, adv_fp_type_t advFilterPolicy, tx_power_t adv_tx_pow, le_phy_type_t pri_adv_phy, u8 sec_adv_max_skip, le_phy_type_t sec_adv_phy, u8 adv_sid, u8 scan_req_notify_en);
 
-
 /**
  * @brief      This function is used to set the data used in advertising PDU that have a data field
  *             notice that: setting legacy ADV data also use this API, data length can not exceed 31
@@ -112,7 +102,6 @@ ble_sts_t blc_ll_setExtAdvParam(u8 adv_handle, advEvtProp_type_t adv_evt_prop, u
  */
 ble_sts_t blc_ll_setExtAdvData(u8 adv_handle, int advData_len, const u8 *advData);
 
-
 /**
  * @brief      This function is used to provide scan response data used in scanning response PDUs.
  *             notice that: setting legacy scan response data also use this API, data length can not exceed 31
@@ -122,7 +111,6 @@ ble_sts_t blc_ll_setExtAdvData(u8 adv_handle, int advData_len, const u8 *advData
  * @return     Status - 0x00: command succeeded; 0x01-0xFF: command failed
  */
 ble_sts_t blc_ll_setExtScanRspData(u8 adv_handle, int scanRspData_len, const u8 *scanRspData);
-
 
 /**
  * @brief      This function is used to request the Controller to enable or disable one or more advertising sets using the
@@ -137,7 +125,6 @@ ble_sts_t blc_ll_setExtScanRspData(u8 adv_handle, int scanRspData_len, const u8 
  */
 ble_sts_t blc_ll_setExtAdvEnable(adv_en_t enable, u8 adv_handle, u16 duration, u8 max_extAdvEvt);
 
-
 /**
  * @brief      This function is used by the Host to set the random device address specified by the Random_Address
                parameter
@@ -147,14 +134,12 @@ ble_sts_t blc_ll_setExtAdvEnable(adv_en_t enable, u8 adv_handle, u16 duration, u
  */
 ble_sts_t blc_ll_setAdvRandomAddr(u8 adv_handle, u8 *rand_addr);
 
-
 /**
  * @brief      This function is is used to remove an advertising set from the Controller.
  * @param[in]  adv_handle - Used to identify an advertising set
  * @return     Status - 0x00: command succeeded; 0x01-0xFF: command failed
  */
 ble_sts_t blc_ll_removeAdvSet(u8 adv_handle);
-
 
 /**
  * @brief      This function is used to remove all existing advertising sets from the Controller.
@@ -163,10 +148,7 @@ ble_sts_t blc_ll_removeAdvSet(u8 adv_handle);
  */
 ble_sts_t blc_ll_clearAdvSets(void);
 
-
-
-
 //only for Debug
-ble_sts_t	blc_ll_setAuxAdvChnIdxByCustomers(u8 aux_chn);
+ble_sts_t blc_ll_setAuxAdvChnIdxByCustomers(u8 aux_chn);
 
 #endif /* LL_EXT_ADV_H_ */

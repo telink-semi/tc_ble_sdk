@@ -24,8 +24,6 @@
 #ifndef VENDOR_APP_H_
 #define VENDOR_APP_H_
 
-
-
 /**
  * @brief      use initialization
  * @param[in]  none.
@@ -33,9 +31,7 @@
  */
 void user_init_normal();
 
-
 void user_init_deepRetn();
-
 
 /**
  * @brief     BLE main idle loop
@@ -44,14 +40,11 @@ void user_init_deepRetn();
  */
 int main_idle_loop(void);
 
-
 /**
  * @brief     BLE main loop
  * @param[in]  none.
  * @return     none.
  */
 void main_loop(void);
-
-
 
 #endif /* VENDOR_APP_H_ */

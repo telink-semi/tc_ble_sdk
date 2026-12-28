@@ -24,7 +24,6 @@
 #ifndef LL_RESOLVELIST_H_
 #define LL_RESOLVELIST_H_
 
-
 /**
  * @brief      This function is used to add a device to resolving list
  *             attention: maximum device number in Resolving List is 4 by default. Please contact Telink if this number can not meet your requirement.
@@ -37,7 +36,6 @@
  */
 ble_sts_t blc_ll_addDeviceToResolvingList(ida_type_t peerIdAddrType, u8 *peerIdAddr, u8 *peer_irk, u8 *local_irk);
 
-
 /**
  * @brief      This function is used to remove a device from resolving list
  *             Please refer to BLE Core Specification: Vol 4, Part E, 7.8.39 for more information to understand the meaning of each parameters and
@@ -49,7 +47,6 @@ ble_sts_t blc_ll_addDeviceToResolvingList(ida_type_t peerIdAddrType, u8 *peerIdA
  */
 ble_sts_t blc_ll_removeDeviceFromResolvingList(ida_type_t peerIdAddrType, u8 *peerIdAddr);
 
-
 /**
  * @brief      This function is used to reset resolving list
  * @param[in]  none
@@ -58,7 +55,6 @@ ble_sts_t blc_ll_removeDeviceFromResolvingList(ida_type_t peerIdAddrType, u8 *pe
  */
 ble_sts_t blc_ll_clearResolvingList(void);
 
-
 /**
  * @brief      This function is used to read resolving list size
  * @param[in]  none
@@ -66,14 +62,12 @@ ble_sts_t blc_ll_clearResolvingList(void);
  */
 int blc_ll_readResolvingListSize(void);
 
-
 /**
  * @brief      This function is used to enable resolution of Resolvable Private Addresses in the Controller.
  * @param[in]  resolution_en - Address Resolution Enable/Disable
  * @return     Status - 0x00: command succeeded; 0x01-0xFF: command failed
  */
 ble_sts_t blc_ll_setAddressResolutionEnable(addr_res_en_t resolution_en);
-
 
 /*
  * @brief      This function is used to set the length of time the controller uses a
@@ -88,7 +82,6 @@ ble_sts_t blc_ll_setAddressResolutionEnable(addr_res_en_t resolution_en);
  */
 ble_sts_t blc_ll_setResolvablePrivateAddressTimeout(u16 rpa_timeout_s);
 
-
 /*
  * @brief      This function is used to allow the Host to specify the privacy mode to be used for a given entry on the resolving list.
  * @param[in]  peerIdAddrType - Peer Identity Address Type
@@ -98,6 +91,5 @@ ble_sts_t blc_ll_setResolvablePrivateAddressTimeout(u16 rpa_timeout_s);
  *                      Others: command failed, refer to definition of "ble_sts_t" to know the reason
  */
 ble_sts_t blc_ll_setPrivacyMode(ida_type_t peerIdAddrType, u8 *peerIdAddr, privacy_mode_t privMode);
-
 
 #endif /* LL_RESOLVELIST_H_ */

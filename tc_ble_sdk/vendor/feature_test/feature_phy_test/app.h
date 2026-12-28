@@ -29,20 +29,18 @@
 #if (FEATURE_TEST_MODE == TEST_BLE_PHY)
 
 /**
- * @brief		user initialization when MCU power on or wake_up from deepSleep mode
- * @param[in]	none
+ * @brief       user initialization when MCU power on or wake_up from deepSleep mode
+ * @param[in]   none
  * @return      none
  */
 void user_init_normal(void);
 
-
 /**
- * @brief		user initialization when MCU wake_up from deepSleep_retention mode
- * @param[in]	none
+ * @brief       user initialization when MCU wake_up from deepSleep_retention mode
+ * @param[in]   none
  * @return      none
  */
 void user_init_deepRetn(void);
-
 
 /**
  * @brief     BLE main idle loop
@@ -51,14 +49,12 @@ void user_init_deepRetn(void);
  */
 int main_idle_loop(void);
 
-
 /**
  * @brief     BLE main loop
  * @param[in]  none.
  * @return     none.
  */
 void main_loop(void);
-
 
 /**
  * @brief      BLE controller event handler call-back.
@@ -69,7 +65,6 @@ void main_loop(void);
  */
 int app_controller_event_callback(u32 h, u8 *p, int n);
 
-
 /**
  * @brief      BLE host event handler call-back.
  * @param[in]  h       event type
@@ -78,7 +73,6 @@ int app_controller_event_callback(u32 h, u8 *p, int n);
  * @return
  */
 int app_host_event_callback(u32 h, u8 *para, int n);
-
 
 /**
  * @brief      BLE GATT data handler call-back.
@@ -89,8 +83,8 @@ int app_host_event_callback(u32 h, u8 *para, int n);
 int app_gatt_data_handler(u16 connHandle, u8 *pkt);
 
 /**
- * @brief		this function is used to process uart irq
- * @param[in]	none
+ * @brief       this function is used to process uart irq
+ * @param[in]   none
  * @return      none
  */
 

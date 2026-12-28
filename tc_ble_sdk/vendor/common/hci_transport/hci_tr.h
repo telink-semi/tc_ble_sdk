@@ -30,61 +30,62 @@
 #include "user_config.h"
 
 #ifndef HCI_TR_EN
-#define HCI_TR_EN            0
+#define HCI_TR_EN 0
 #endif
-
 
 #if (__PROJECT_CONTROLLER__)
 #include "vendor/ble_controller/app_buffer.h"
+#elif (__PROJECT_BQB_CONTROLLER__)
+#include "vendor/BQB_controller/app_buffer.h"
 #else
 #endif
 
 /*! HCI transport layer protocol selection. */
-#define HCI_TR_H4            0
-#define HCI_TR_H5            1
-#define HCI_TR_USB           2  /*!< Not currently supported */
+#define HCI_TR_H4  0
+#define HCI_TR_H5  1
+#define HCI_TR_USB 2  /*!< Not currently supported */
 #ifndef HCI_TR_MODE
-#define HCI_TR_MODE          HCI_TR_H4
+#define HCI_TR_MODE HCI_TR_H4
 #endif
 
 /*! HCI RX/TX path max buffer size define. */
-#define HCI_TR_RX_BUF_SIZE   (HCI_RX_FIFO_SIZE)
-#define HCI_TR_TX_BUF_SIZE   (HCI_TX_FIFO_SIZE)
+#define HCI_TR_RX_BUF_SIZE (HCI_RX_FIFO_SIZE)
+#define HCI_TR_TX_BUF_SIZE (HCI_TX_FIFO_SIZE)
 
 /*! HCI UART transport pin define */
 #ifndef HCI_TR_RX_PIN
-#define HCI_TR_RX_PIN        UART_RX_PB0
+#define HCI_TR_RX_PIN UART_RX_PB0
 #endif
 #ifndef HCI_TR_TX_PIN
-#define HCI_TR_TX_PIN        UART_TX_PA2
+#define HCI_TR_TX_PIN UART_TX_PA2
 #endif
 #ifndef HCI_TR_BAUDRATE
-#define HCI_TR_BAUDRATE      (1000000)
+#define HCI_TR_BAUDRATE (1000000)
 #endif
 /*! HCI UART transport Flow Control. */
 #ifndef HCI_TR_FLOW_CTRL_EN
-#define HCI_TR_FLOW_CTRL_EN  0
+#define HCI_TR_FLOW_CTRL_EN 0
 #endif
 #if HCI_TR_FLOW_CTRL_EN
 /*** RTS/CTS Pin ***/
 #ifndef HCI_TR_RTS_PIN
-#define HCI_TR_RTS_PIN       UART_RTS_PB3
+#define HCI_TR_RTS_PIN GPIO_PB7
 #endif
 #ifndef HCI_TR_CTS_PIN
-#define HCI_TR_CTS_PIN       UART_CTS_PA3
+#define HCI_TR_CTS_PIN GPIO_PA1
 #endif
-#if 0
+
 /*** RTS ***/
-#define HCI_TR_RTS_INVERT    1 /*!< 0: RTS PIN will change from low to high. !! use for RTS auto mode(default auto mode)*/
-#define HCI_TR_RTS_THRESH    5 /*!< RTS trigger threshold. range: 1-16. */
+#define HCI_TR_RTS_INVERT 1 /*!< 0: RTS PIN will change from low to high. !! use for RTS auto mode(default auto mode)*/
+#define HCI_TR_RTS_THRESH 5 /*!< RTS trigger threshold. range: 1-16. */
 /*** CTS ***/
-#define HCI_TR_CTS_POLARITY  1 /*!< 0: low level stop TX; 1: high level stop TX.*/
-#endif
+#define HCI_TR_CTS_POLARITY 1 /*!< 0: low level stop TX; 1: high level stop TX.*/
+
 
 #endif
 
 typedef void (*HciH5PacketHandler_t)(u8 *pPacket, u32 len);
- extern volatile u8 isUartTxDone;
+extern volatile u8 isUartTxDone;
 
 /*! HCI transport layer API. */
 

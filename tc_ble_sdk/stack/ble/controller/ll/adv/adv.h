@@ -24,22 +24,15 @@
 #ifndef ADV_H_
 #define ADV_H_
 
-
-
 /**
  *  @brief  Definition for ADV maximum random delay time
  */
 typedef enum{
-	  MAX_DELAY_10MS 	= 128,
-	  MAX_DELAY_5MS		= 64,
-	  MAX_DELAY_2P5MS	= 32,
-	  MAX_DELAY_0MS 	= 0,
-}adv_max_delay_t;
-
-
-
-
-
+    MAX_DELAY_10MS  = 128,
+    MAX_DELAY_5MS   = 64,
+    MAX_DELAY_2P5MS = 32,
+    MAX_DELAY_0MS   = 0,
+} adv_max_delay_t;
 
 /**
  * @brief   Set Advertising Interval maximum random delay time. If not set, default value is 10mS according to BLE SPEC.
@@ -50,10 +43,5 @@ typedef enum{
  * @return  None
  */
 void blc_ll_setMaxAdvDelay_for_AdvEvent(adv_max_delay_t max_delay);
-
-
-
-
-
 
 #endif /* ADV_H_ */

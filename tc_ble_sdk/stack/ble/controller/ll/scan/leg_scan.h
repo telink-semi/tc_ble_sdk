@@ -24,9 +24,7 @@
 #ifndef LLMS_SCAN_H_
 #define LLMS_SCAN_H_
 
-
 #include "stack/ble/hci/hci_cmd.h"
-
 
 /**
  * @brief      for user to initialize legacy scanning module
@@ -35,7 +33,6 @@
  * @return     none
  */
 void blc_ll_initLegacyScanning_module(void);
-
 
 /**
  * @brief      This function is used to set the scan parameters
@@ -48,7 +45,6 @@ void blc_ll_initLegacyScanning_module(void);
  */
 ble_sts_t blc_ll_setScanParameter(scan_type_t scan_type, scan_inter_t scan_interval, scan_wind_t scan_window, own_addr_type_t ownAddrType, scan_fp_type_t scan_fp);
 
-
 /**
  * @brief      enable or disable legacy scanning.
  * @param[in]  scan_enable
@@ -58,14 +54,13 @@ ble_sts_t blc_ll_setScanParameter(scan_type_t scan_type, scan_inter_t scan_inter
  */
 ble_sts_t blc_ll_setScanEnable(scan_en_t scan_enable, dupFilter_en_t filter_duplicate);
 
-
 /**
  * @brief      This function is used to enable the private LegScan filter to filter specific private BIGInfo
- * 			   packets according to the SID value of the received ExtAdv packet
+ *             packets according to the SID value of the received ExtAdv packet
  * @param[in]  sid - The value of SID in the received ExtAdv packet
  * @return     none
  */
-void		blc_ll_enPrivLegScanFilterByExtAdvSid(u8 sid);
+void blc_ll_enPrivLegScanFilterByExtAdvSid(u8 sid);
 
 /**
  * @brief      This function is used to set some other channel to replace primary advertising chn37/38/39 in SCAN state.
@@ -75,6 +70,5 @@ void		blc_ll_enPrivLegScanFilterByExtAdvSid(u8 sid);
  * @return     none
  */
 void blc_ll_setScanCustomizedChannel (u8 chn0, u8 chn1, u8 chn2);
-
 
 #endif /* LLMS_SCAN_H_ */

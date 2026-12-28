@@ -91,7 +91,7 @@ typedef struct
 typedef struct
 {
     app_vendor_image_cmd_hdr_t hdr;
-    u8                         pattern;
+    u8 pattern;
 } app_vendor_image_cmd_clear_t;
 
 typedef struct
@@ -102,29 +102,29 @@ typedef struct
 typedef struct
 {
     app_vendor_image_cmd_hdr_t hdr;
-    u8                         offset;
-    u8                         len;
+    u8 offset;
+    u8 len;
 } app_vendor_image_cmd_get_data_t;
 
 typedef struct
 {
     app_vendor_image_cmd_hdr_t hdr;
-    u8                         offset;
-    u8                         data[];
+    u8 offset;
+    u8 data[];
 } app_vendor_image_cmd_patch_t;
 
 typedef struct
 {
     app_vendor_image_cmd_hdr_t hdr;
-    u16                        offset;
-    u8                         len;
+    u16 offset;
+    u8 len;
 } app_vendor_image_cmd_get_data_v2_t;
 
 typedef struct
 {
     app_vendor_image_cmd_hdr_t hdr;
-    u16                        offset;
-    u8                         data[];
+    u16 offset;
+    u8 data[];
 } app_vendor_image_cmd_patch_v2_t;
 
 typedef struct
@@ -139,15 +139,15 @@ typedef void (*op_handler)(u8 *cmd, u8 cmdLength, blc_eslss_controlPointResponse
 
 typedef struct
 {
-    u8         opcode;
+    u8 opcode;
     op_handler handler;
-    u8         minCmdLength;
-    u8         maxCmdLength;
+    u8 minCmdLength;
+    u8 maxCmdLength;
 } app_vendor_op_handlers_t;
 
 typedef struct
 {
-    u8  cat;
+    u8 cat;
     u8 *data;
     u16 dataLength;
 } app_vendor_cat_data_t;
@@ -175,7 +175,7 @@ _attribute_data_retention_ static u8 unit_of_measure[UNIT_OF_MEASURE_LEN];
 _attribute_data_retention_ static u8 bar_code[BAR_CODE_LEN];
 _attribute_data_retention_ static u8 bar_code_num[BAR_CODE_NUM_LEN];
 _attribute_data_retention_ static u8 pic[PIC_LEN];
-static const u8                      pics[] = {
+static const u8 pics[] = {
     // Picture 0
     0xef,
     0xff,
@@ -2491,24 +2491,25 @@ static const u8                      pics[] = {
 };
 
 _attribute_data_retention_ static app_vendor_cat_data_t cat_data[] = {
-    {APP_VENDOR_IMAGE_CMD_OPCODE_CAT_PRODUCT_NAME,        product_name,        sizeof(product_name) - 1       },
-    {APP_VENDOR_IMAGE_CMD_OPCODE_CAT_PRODUCT_PRICE,       product_price,       sizeof(product_price) - 1      },
-    {APP_VENDOR_IMAGE_CMD_OPCODE_CAT_PRODUCT_DESCRIPTION, product_desc,        sizeof(product_desc) - 1       },
-    {APP_VENDOR_IMAGE_CMD_OPCODE_CAT_BAR_CODE,            bar_code,            sizeof(bar_code)               },
-    {APP_VENDOR_IMAGE_CMD_OPCODE_CAT_BAR_CODE_NUM,        bar_code_num,        sizeof(bar_code_num) - 1       },
-    {APP_VENDOR_IMAGE_CMD_OPCODE_CAT_PIC,                 pic,                 sizeof(pic)                    },
-    {APP_VENDOR_IMAGE_CMD_OPCODE_CAT_CURRENCY_CODE,       currency_code,       sizeof(currency_code) - 1      },
-    {APP_VENDOR_IMAGE_CMD_OPCODE_CAT_PRICE_MAJOR,         product_price_major, sizeof(product_price_major) - 1},
-    {APP_VENDOR_IMAGE_CMD_OPCODE_CAT_PRICE_MINOR,         product_price_minor, sizeof(product_price_minor) - 1},
-    {APP_VENDOR_IMAGE_CMD_OPCODE_CAT_UNIT_OF_MEASURE,     unit_of_measure,     sizeof(unit_of_measure) - 1    },
+    {APP_VENDOR_IMAGE_CMD_OPCODE_CAT_PRODUCT_NAME, product_name, sizeof(product_name) - 1 },
+    {APP_VENDOR_IMAGE_CMD_OPCODE_CAT_PRODUCT_PRICE, product_price, sizeof(product_price) - 1 },
+    {APP_VENDOR_IMAGE_CMD_OPCODE_CAT_PRODUCT_DESCRIPTION, product_desc, sizeof(product_desc) - 1 },
+    {APP_VENDOR_IMAGE_CMD_OPCODE_CAT_BAR_CODE, bar_code, sizeof(bar_code) },
+    {APP_VENDOR_IMAGE_CMD_OPCODE_CAT_BAR_CODE_NUM, bar_code_num, sizeof(bar_code_num) - 1 },
+    {APP_VENDOR_IMAGE_CMD_OPCODE_CAT_PIC, pic, sizeof(pic) },
+    {APP_VENDOR_IMAGE_CMD_OPCODE_CAT_CURRENCY_CODE, currency_code, sizeof(currency_code) - 1 },
+    {APP_VENDOR_IMAGE_CMD_OPCODE_CAT_PRICE_MAJOR, product_price_major, sizeof(product_price_major) - 1},
+    {APP_VENDOR_IMAGE_CMD_OPCODE_CAT_PRICE_MINOR, product_price_minor, sizeof(product_price_minor) - 1},
+    {APP_VENDOR_IMAGE_CMD_OPCODE_CAT_UNIT_OF_MEASURE, unit_of_measure, sizeof(unit_of_measure) - 1 },
 };
 
 static void app_vendor_fill_response(blc_eslss_controlPointResponseHdr_t *rsp, u8 reqOpcode, u8 status, u8 parametersLen, u8 *params)
 {
-    blc_eslss_controlPointResponseVendorSpecific_t *vendorRsp  = (blc_eslss_controlPointResponseVendorSpecific_t *)rsp;
-    app_vendor_image_rsp_t                         *parameters = (app_vendor_image_rsp_t *)vendorRsp->parameters;
+    blc_eslss_controlPointResponseVendorSpecific_t *vendorRsp = (blc_eslss_controlPointResponseVendorSpecific_t *)rsp;
+    app_vendor_image_rsp_t *parameters = (app_vendor_image_rsp_t *)vendorRsp->parameters;
 
-    if (!rsp) {
+    if (!rsp)
+    {
         return;
     }
 
@@ -2516,8 +2517,9 @@ static void app_vendor_fill_response(blc_eslss_controlPointResponseHdr_t *rsp, u
 
     parameters->req_opcode = reqOpcode;
     parameters->rsp_opcode = APP_VENDOR_IMAGE_RSP_OPCODE;
-    parameters->status     = status;
-    if (parametersLen) {
+    parameters->status = status;
+    if (parametersLen)
+    {
         memcpy(parameters->params, params, parametersLen);
     }
 }
@@ -2525,18 +2527,20 @@ static void app_vendor_fill_response(blc_eslss_controlPointResponseHdr_t *rsp, u
 static void app_vendor_image_handle_clear(u8 *cmd, u8 cmdLength, blc_eslss_controlPointResponseHdr_t *rsp)
 {
     app_vendor_image_cmd_clear_t *cmdClear = (app_vendor_image_cmd_clear_t *)cmd;
-    app_vendor_cat_data_t        *data     = NULL;
+    app_vendor_cat_data_t *data = NULL;
     (void)cmdLength;
 
     foreach_arr(i, cat_data)
     {
-        if (cat_data[i].cat == OPCODE_CAT(cmdClear->hdr.opcode)) {
+        if (cat_data[i].cat == OPCODE_CAT(cmdClear->hdr.opcode))
+        {
             data = &cat_data[i];
             break;
         }
     }
 
-    if (data) {
+    if (data)
+    {
         memset(data->data, cmdClear->pattern, data->dataLength);
     }
 
@@ -2546,13 +2550,14 @@ static void app_vendor_image_handle_clear(u8 *cmd, u8 cmdLength, blc_eslss_contr
 static void app_vendor_image_handle_get_length(u8 *cmd, u8 cmdLength, blc_eslss_controlPointResponseHdr_t *rsp)
 {
     app_vendor_image_cmd_get_length_t *cmdGetLength = (app_vendor_image_cmd_get_length_t *)cmd;
-    app_vendor_cat_data_t             *data         = NULL;
-    u8                                 length[sizeof(u16)];
+    app_vendor_cat_data_t *data = NULL;
+    u8 length[sizeof(u16)];
     (void)cmdLength;
 
     foreach_arr(i, cat_data)
     {
-        if (cat_data[i].cat == OPCODE_CAT(cmdGetLength->hdr.opcode)) {
+        if (cat_data[i].cat == OPCODE_CAT(cmdGetLength->hdr.opcode))
+        {
             data = &cat_data[i];
             u16_to_bstream_le(data->dataLength, length);
             break;
@@ -2565,25 +2570,28 @@ static void app_vendor_image_handle_get_length(u8 *cmd, u8 cmdLength, blc_eslss_
 static void app_vendor_image_handle_patch(u8 *cmd, u8 cmdLength, blc_eslss_controlPointResponseHdr_t *rsp)
 {
     app_vendor_image_cmd_patch_t *cmdPatch = (app_vendor_image_cmd_patch_t *)cmd;
-    app_vendor_cat_data_t        *data     = NULL;
-    u8                            patch_length;
-    u8                            status;
+    app_vendor_cat_data_t *data = NULL;
+    u8 patch_length;
+    u8 status;
 
     foreach_arr(i, cat_data)
     {
-        if (cat_data[i].cat == OPCODE_CAT(cmdPatch->hdr.opcode)) {
+        if (cat_data[i].cat == OPCODE_CAT(cmdPatch->hdr.opcode))
+        {
             data = &cat_data[i];
             break;
         }
     }
 
-    if (!data) {
+    if (!data)
+    {
         status = APP_VENDOR_IMAGE_RSP_STATUS_INVALID_PARAMETERS;
         goto done;
     }
 
     patch_length = cmdLength - sizeof(*cmdPatch);
-    if (patch_length + cmdPatch->offset > data->dataLength) {
+    if (patch_length + cmdPatch->offset > data->dataLength)
+    {
         status = APP_VENDOR_IMAGE_RSP_STATUS_INVALID_PARAMETERS;
         goto done;
     }
@@ -2591,70 +2599,76 @@ static void app_vendor_image_handle_patch(u8 *cmd, u8 cmdLength, blc_eslss_contr
     memcpy(&data->data[cmdPatch->offset], cmdPatch->data, patch_length);
     status = APP_VENDOR_IMAGE_RSP_STATUS_SUCCESS;
 
-done:
+    done:
     app_vendor_fill_response(rsp, cmdPatch->hdr.opcode, status, 0, NULL);
 }
 
 static void app_vendor_image_handle_get_data(u8 *cmd, u8 cmdLength, blc_eslss_controlPointResponseHdr_t *rsp)
 {
     app_vendor_image_cmd_get_data_t *cmdGetData = (app_vendor_image_cmd_get_data_t *)cmd;
-    app_vendor_cat_data_t           *data       = NULL;
-    u8                               ret_length = 0;
-    u8                              *ret_data   = NULL;
-    u8                               status;
+    app_vendor_cat_data_t *data = NULL;
+    u8 ret_length = 0;
+    u8 *ret_data = NULL;
+    u8 status;
 
     (void)cmdLength;
 
     foreach_arr(i, cat_data)
     {
-        if (cat_data[i].cat == OPCODE_CAT(cmdGetData->hdr.opcode)) {
+        if (cat_data[i].cat == OPCODE_CAT(cmdGetData->hdr.opcode))
+        {
             data = &cat_data[i];
             break;
         }
     }
 
-    if (!data) {
+    if (!data)
+    {
         status = APP_VENDOR_IMAGE_RSP_STATUS_INVALID_PARAMETERS;
         goto done;
     }
 
-    if ((cmdGetData->offset + cmdGetData->len > data->dataLength) || cmdGetData->len > 15) {
+    if ((cmdGetData->offset + cmdGetData->len > data->dataLength) || cmdGetData->len > 15)
+    {
         status = APP_VENDOR_IMAGE_RSP_STATUS_INVALID_PARAMETERS;
         goto done;
     }
 
     ret_length = cmdGetData->len;
-    ret_data   = &data->data[cmdGetData->offset];
-    status     = APP_VENDOR_IMAGE_RSP_STATUS_SUCCESS;
+    ret_data = &data->data[cmdGetData->offset];
+    status = APP_VENDOR_IMAGE_RSP_STATUS_SUCCESS;
 
-done:
+    done:
     app_vendor_fill_response(rsp, cmdGetData->hdr.opcode, status, ret_length, ret_data);
 }
 
 static void app_vendor_image_handle_patch_v2(u8 *cmd, u8 cmdLength, blc_eslss_controlPointResponseHdr_t *rsp)
 {
     app_vendor_image_cmd_patch_v2_t *cmdPatch = (app_vendor_image_cmd_patch_v2_t *)cmd;
-    app_vendor_cat_data_t           *data     = NULL;
-    u8                               patch_length;
-    u16                              patchOffset;
-    u8                               status;
+    app_vendor_cat_data_t *data = NULL;
+    u8 patch_length;
+    u16 patchOffset;
+    u8 status;
 
     foreach_arr(i, cat_data)
     {
-        if (cat_data[i].cat == OPCODE_CAT(cmdPatch->hdr.opcode)) {
+        if (cat_data[i].cat == OPCODE_CAT(cmdPatch->hdr.opcode))
+        {
             data = &cat_data[i];
             break;
         }
     }
 
-    if (!data) {
+    if (!data)
+    {
         status = APP_VENDOR_IMAGE_RSP_STATUS_INVALID_PARAMETERS;
         goto done;
     }
 
     patch_length = cmdLength - sizeof(*cmdPatch);
     BYTE_TO_UINT16(patchOffset, (u8 *)&cmdPatch->offset);
-    if (patch_length + patchOffset > data->dataLength) {
+    if (patch_length + patchOffset > data->dataLength)
+    {
         status = APP_VENDOR_IMAGE_RSP_STATUS_INVALID_PARAMETERS;
         goto done;
     }
@@ -2662,79 +2676,85 @@ static void app_vendor_image_handle_patch_v2(u8 *cmd, u8 cmdLength, blc_eslss_co
     memcpy(&data->data[patchOffset], cmdPatch->data, patch_length);
     status = APP_VENDOR_IMAGE_RSP_STATUS_SUCCESS;
 
-done:
+    done:
     app_vendor_fill_response(rsp, cmdPatch->hdr.opcode, status, 0, NULL);
 }
 
 static void app_vendor_image_handle_get_data_v2(u8 *cmd, u8 cmdLength, blc_eslss_controlPointResponseHdr_t *rsp)
 {
     app_vendor_image_cmd_get_data_v2_t *cmdGetData = (app_vendor_image_cmd_get_data_v2_t *)cmd;
-    app_vendor_cat_data_t              *data       = NULL;
-    u16                                 offset;
-    u8                                  ret_length = 0;
-    u8                                 *ret_data   = NULL;
-    u8                                  status;
+    app_vendor_cat_data_t *data = NULL;
+    u16 offset;
+    u8 ret_length = 0;
+    u8 *ret_data = NULL;
+    u8 status;
     (void)cmdLength;
 
     foreach_arr(i, cat_data)
     {
-        if (cat_data[i].cat == OPCODE_CAT(cmdGetData->hdr.opcode)) {
+        if (cat_data[i].cat == OPCODE_CAT(cmdGetData->hdr.opcode))
+        {
             data = &cat_data[i];
             break;
         }
     }
 
-    if (!data) {
+    if (!data)
+    {
         status = APP_VENDOR_IMAGE_RSP_STATUS_INVALID_PARAMETERS;
         goto done;
     }
 
     BYTE_TO_UINT16(offset, (u8 *)&cmdGetData->offset);
-    if ((offset + cmdGetData->len > data->dataLength) || cmdGetData->len > 15) {
+    if ((offset + cmdGetData->len > data->dataLength) || cmdGetData->len > 15)
+    {
         status = APP_VENDOR_IMAGE_RSP_STATUS_INVALID_PARAMETERS;
         goto done;
     }
 
     ret_length = cmdGetData->len;
-    ret_data   = &data->data[offset];
-    status     = APP_VENDOR_IMAGE_RSP_STATUS_SUCCESS;
+    ret_data = &data->data[offset];
+    status = APP_VENDOR_IMAGE_RSP_STATUS_SUCCESS;
 
-done:
+    done:
     app_vendor_fill_response(rsp, cmdGetData->hdr.opcode, status, ret_length, ret_data);
 }
 
 static app_vendor_op_handlers_t handlers[] = {
-    {APP_VENDOR_IMAGE_CMD_OPCODE_OP_CLEAR,       app_vendor_image_handle_clear,       sizeof(app_vendor_image_cmd_clear_t),       sizeof(app_vendor_image_cmd_clear_t)        },
-    {APP_VENDOR_IMAGE_CMD_OPCODE_OP_PATCH,       app_vendor_image_handle_patch,       sizeof(app_vendor_image_cmd_patch_t),       sizeof(app_vendor_image_cmd_patch_t) + 15   },
-    {APP_VENDOR_IMAGE_CMD_OPCODE_OP_GET_LENGTH,  app_vendor_image_handle_get_length,  sizeof(app_vendor_image_cmd_get_length_t),  sizeof(app_vendor_image_cmd_get_length_t)   },
-    {APP_VENDOR_IMAGE_CMD_OPCODE_OP_GET_DATA,    app_vendor_image_handle_get_data,    sizeof(app_vendor_image_cmd_get_data_t),    sizeof(app_vendor_image_cmd_get_data_t)     },
-    {APP_VENDOR_IMAGE_CMD_OPCODE_OP_GET_DATA_V2, app_vendor_image_handle_get_data_v2, sizeof(app_vendor_image_cmd_get_data_v2_t), sizeof(app_vendor_image_cmd_get_data_v2_t)  },
-    {APP_VENDOR_IMAGE_CMD_OPCODE_OP_PATCH_V2,    app_vendor_image_handle_patch_v2,    sizeof(app_vendor_image_cmd_patch_v2_t),    sizeof(app_vendor_image_cmd_patch_v2_t) + 14},
+    {APP_VENDOR_IMAGE_CMD_OPCODE_OP_CLEAR, app_vendor_image_handle_clear, sizeof(app_vendor_image_cmd_clear_t), sizeof(app_vendor_image_cmd_clear_t) },
+    {APP_VENDOR_IMAGE_CMD_OPCODE_OP_PATCH, app_vendor_image_handle_patch, sizeof(app_vendor_image_cmd_patch_t), sizeof(app_vendor_image_cmd_patch_t) + 15 },
+    {APP_VENDOR_IMAGE_CMD_OPCODE_OP_GET_LENGTH, app_vendor_image_handle_get_length, sizeof(app_vendor_image_cmd_get_length_t), sizeof(app_vendor_image_cmd_get_length_t) },
+    {APP_VENDOR_IMAGE_CMD_OPCODE_OP_GET_DATA, app_vendor_image_handle_get_data, sizeof(app_vendor_image_cmd_get_data_t), sizeof(app_vendor_image_cmd_get_data_t) },
+    {APP_VENDOR_IMAGE_CMD_OPCODE_OP_GET_DATA_V2, app_vendor_image_handle_get_data_v2, sizeof(app_vendor_image_cmd_get_data_v2_t), sizeof(app_vendor_image_cmd_get_data_v2_t) },
+    {APP_VENDOR_IMAGE_CMD_OPCODE_OP_PATCH_V2, app_vendor_image_handle_patch_v2, sizeof(app_vendor_image_cmd_patch_v2_t), sizeof(app_vendor_image_cmd_patch_v2_t) + 14},
 };
 
 bool app_vendor_image_handle_vendor_cmd(blc_eslss_controlPointCommandVendorSpecific_t *vendorCmd,
-                                        blc_eslss_controlPointResponseHdr_t           *rsp)
+blc_eslss_controlPointResponseHdr_t *rsp)
 {
-    u8                        commandLength = (vendorCmd->hdr.opcode & 0xF0) >> 4;
-    app_vendor_op_handlers_t *handler       = NULL;
-    u8                        opcode;
+    u8 commandLength = (vendorCmd->hdr.opcode & 0xF0) >> 4;
+    app_vendor_op_handlers_t *handler = NULL;
+    u8 opcode;
 
     rsp = vendorCmd->hdr.eslId == BLC_ESLS_ESL_ID_BROADCAST ? NULL : rsp;
 
-    if (commandLength < 1) {
+    if (commandLength < 1)
+    {
         return false;
     }
 
     opcode = vendorCmd->parameters[0];
     foreach_arr(i, handlers)
     {
-        if (handlers[i].opcode == OPCODE_OP(opcode)) {
+        if (handlers[i].opcode == OPCODE_OP(opcode))
+        {
             handler = &handlers[i];
             break;
         }
     }
 
-    if (!handler || commandLength < handler->minCmdLength || commandLength > handler->maxCmdLength) {
+    if (!handler || commandLength < handler->minCmdLength || commandLength > handler->maxCmdLength)
+    {
         app_vendor_fill_response(rsp, opcode, APP_VENDOR_IMAGE_RSP_STATUS_INVALID_PARAMETERS, 0, NULL);
         return true;
     }
@@ -2752,7 +2772,8 @@ static void bar_code_render(u8 *bar_code_rendered)
     {
         u8 j = 8;
 
-        do {
+        do
+        {
             j--;
             memset(ptr, (bar_code[i] & (1 << j)) ? 0x00 : 0xFF, 4);
             ptr += 2;
@@ -2764,7 +2785,8 @@ static char get_currency_symbol(char *cur_code)
 {
     foreach_arr(i, currency_codes)
     {
-        if (app_strcasecmp(currency_codes[i].currency_code, cur_code) == 0) {
+        if (app_strcasecmp(currency_codes[i].currency_code, cur_code) == 0)
+        {
             return currency_codes[i].currency_char;
         }
     }
@@ -2773,36 +2795,41 @@ static char get_currency_symbol(char *cur_code)
 
 void app_vendor_image_get_image(u8 image[4736])
 {
-    u16  position_marker = 0;
+    u16 position_marker = 0;
     char temp_buffer[CURRENCY_CODE_LEN];
-    product_name[sizeof(product_name) - 1]               = 0;
-    product_desc[sizeof(product_desc) - 1]               = 0;
+    product_name[sizeof(product_name) - 1] = 0;
+    product_desc[sizeof(product_desc) - 1] = 0;
     product_price_major[sizeof(product_price_major) - 1] = 0;
     product_price_minor[sizeof(product_price_minor) - 1] = 0;
-    currency_code[sizeof(currency_code) - 1]             = 0;
-    unit_of_measure[sizeof(unit_of_measure) - 1]         = 0;
-    bar_code_num[sizeof(bar_code_num) - 1]               = 0;
+    currency_code[sizeof(currency_code) - 1] = 0;
+    unit_of_measure[sizeof(unit_of_measure) - 1] = 0;
+    bar_code_num[sizeof(bar_code_num) - 1] = 0;
 
     GUI_Clear(image, 1);
     GUI_DispStr(image, 6, 0, (const char *)product_name, 1, FONT_8_x_16);
 
-    if ((pic[0] == PIC_DISPLAY) && (pic[1] < (ARRAY_SIZE(pics) / PIC_SIZE))) {
+    if ((pic[0] == PIC_DISPLAY) && (pic[1] < (ARRAY_SIZE(pics) / PIC_SIZE)))
+    {
         GUI_DispPic(image, 220, 6, &pics[PIC_SIZE * pic[1]], PIC_WIDTH, PIC_HEIGHT);
     }
 
     GUI_DispStr(image, 6, 2, (const char *)product_desc, 1, FONT_8_x_16);
 
     // Display Currency symbol (or currency code if symbol is not available)
-    if (currency_code[0] != 0) {
+    if (currency_code[0] != 0)
+    {
         temp_buffer[0] = get_currency_symbol((char *)currency_code);
 
         // If currency code is not available, display currency code.
-        if (temp_buffer[0] == 0x00) {
+        if (temp_buffer[0] == 0x00)
+        {
             memcpy(temp_buffer, currency_code, CURRENCY_CODE_LEN - 1);
             temp_buffer[CURRENCY_CODE_LEN - 1] = 0x00;
             GUI_DispStr(image, 6, 5, temp_buffer, 1, FONT_8_x_16);
             position_marker += 6 + app_strlen(temp_buffer) * FONT_8_16_WIDTH;
-        } else {
+        }
+        else
+        {
             temp_buffer[1] = 0x00;
             GUI_DispStr(image, 6, 4, temp_buffer, 1, FONT_16_x_32);
             position_marker += 6 + app_strlen(temp_buffer) * FONT_16_32_WIDTH;

@@ -28,11 +28,10 @@
 
 #if (FEATURE_TEST_MODE == TEST_SOFT_TIMER)
 
-extern 	int	central_pairing_enable;
-extern 	int central_unpair_enable;
+extern int central_pairing_enable;
+extern int central_unpair_enable;
 
-extern	int central_disconnect_connhandle;
-
+extern int central_disconnect_connhandle;
 
 /**
  * @brief      keyboard task handler
@@ -57,7 +56,7 @@ void proc_master_role_unpair(void);
  * @param[in]  n - data length of event
  * @return     none
  */
-void  app_set_gpio_wakeup (u8 e, u8 *p, int n);
+void app_set_gpio_wakeup (u8 e, u8 *p, int n);
 
 #endif //end of FEATURE_TEST_MODE == xxx
 

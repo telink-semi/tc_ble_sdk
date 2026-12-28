@@ -31,8 +31,7 @@
  * @param[in]  none
  * @return     none
  */
-void        blc_ll_initPAST_module(void);
-
+void blc_ll_initPAST_module(void);
 
 /**
  * @brief      This function is used to instruct the Controller to send synchronization information
@@ -43,8 +42,7 @@ void        blc_ll_initPAST_module(void);
  * @param[in]  sync_handle - Sync_Handle identifying the periodic advertising train
  * @return     Status - 0x00: command succeeded; 0x01-0xFF: command failed
  */
-ble_sts_t   blc_ll_periodicAdvSyncTransfer(u16 connHandle, u16 serviceData, u16  syncHandle);
-
+ble_sts_t blc_ll_periodicAdvSyncTransfer(u16 connHandle, u16 serviceData, u16 syncHandle);
 
 /**
  * @brief      This function is used to to instruct the Controller to send synchronization information
@@ -54,8 +52,7 @@ ble_sts_t   blc_ll_periodicAdvSyncTransfer(u16 connHandle, u16 serviceData, u16 
  * @param[in]  advHandle - Used to identify an advertising set: 0x00C0xEF
  * @return     Status - 0x00: command succeeded; 0x01-0xFF: command failed
  */
-ble_sts_t   blc_ll_periodicAdvSetInfoTransfer(u16   connHandle, u16     serviceData, u8     advHandle);
-
+ble_sts_t blc_ll_periodicAdvSetInfoTransfer(u16 connHandle, u16 serviceData, u8 advHandle);
 
 /**
  * @brief      This function is used to specify how the Controller will process periodic advertising
@@ -70,8 +67,7 @@ ble_sts_t   blc_ll_periodicAdvSetInfoTransfer(u16   connHandle, u16     serviceD
  * @param[in]  cteType -
  * @return     Status - 0x00: command succeeded; 0x01-0xFF: command failed
  */
-ble_sts_t   blc_ll_setPeriodicAdvSyncTransferParams(u16 connHandle, u8 mode, u16 skip, u16 syncTimeout, u8 cteType);
-
+ble_sts_t blc_ll_setPeriodicAdvSyncTransferParams(u16 connHandle, u8 mode, u16 skip, u16 syncTimeout, u8 cteType);
 
 /**
  * @brief      This function is used to specify the initial value for the mode, skip, timeout, and
@@ -85,7 +81,7 @@ ble_sts_t   blc_ll_setPeriodicAdvSyncTransferParams(u16 connHandle, u8 mode, u16
  * @param[in]  cteType -
  * @return     Status - 0x00: command succeeded; 0x01-0xFF: command failed
  */
-ble_sts_t   blc_ll_setDftPeriodicAdvSyncTransferParams(u8 mode, u16 skip, u16 syncTimeout, u8 cteType);
+ble_sts_t blc_ll_setDftPeriodicAdvSyncTransferParams(u8 mode, u16 skip, u16 syncTimeout, u8 cteType);
 
 /**
  * @brief      This function is used to enable or disable reports for the periodic advertising train
@@ -96,7 +92,6 @@ ble_sts_t   blc_ll_setDftPeriodicAdvSyncTransferParams(u8 mode, u16 skip, u16 sy
  */
 ble_sts_t blc_hci_le_periodicAdvertisingReceiveEn(hci_le_setPeriodicAdvReceiveEnCmdParams_t *cmdPara);
 
-
 /**
  * @brief      This function is used to instruct the Controller to send synchronization information
  *             about the periodic advertising train identified by the Sync_Handle parameter to a connected
@@ -106,7 +101,6 @@ ble_sts_t blc_hci_le_periodicAdvertisingReceiveEn(hci_le_setPeriodicAdvReceiveEn
  * @return     Status - 0x00: command succeeded; 0x01-0xFF: command failed
  */
 ble_sts_t blc_hci_le_periodicAdvSyncTransfer(hci_le_pastCmdParams_t *cmdPara, hci_le_pastRetParams_t *retPara);
-
 
 /**
  * @brief      This function is used to to instruct the Controller to send synchronization information

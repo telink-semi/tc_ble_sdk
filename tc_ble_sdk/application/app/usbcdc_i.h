@@ -26,5 +26,3 @@
 #include "usbcdc.h"
 #include "application/usbstd/usb.h"
 
-
-

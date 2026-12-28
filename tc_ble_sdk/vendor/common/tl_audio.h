@@ -26,16 +26,14 @@
 
 #include "tl_common.h"
 
-#ifndef		TL_MIC_PACKET_BUFFER_NUM
-#define		TL_MIC_PACKET_BUFFER_NUM		4
+#ifndef     TL_MIC_PACKET_BUFFER_NUM
+#define TL_MIC_PACKET_BUFFER_NUM 4
 #endif
 
-
-#ifndef		TL_MIC_BUFFER_SIZE
-#define		TL_MIC_BUFFER_SIZE				0
+#ifndef     TL_MIC_BUFFER_SIZE
+#define TL_MIC_BUFFER_SIZE 0
 #endif
 
-
-void	adpcm_to_pcm (signed short *ps, signed short *pd, int len);
+void adpcm_to_pcm (signed short *ps, signed short *pd, int len);
 
 #endif

@@ -28,11 +28,10 @@
 
 #if (FEATURE_TEST_MODE == TEST_PRIVACY_CENTRAL)
 
-extern 	int	central_pairing_enable;
-extern 	u16 central_unpair_enable;
+extern int central_pairing_enable;
+extern u16 central_unpair_enable;
 
-extern	u16 central_disconnect_connhandle;
-
+extern u16 central_disconnect_connhandle;
 
 /**
  * @brief      keyboard task handler
@@ -49,7 +48,6 @@ void proc_keyboard (u8 e, u8 *p, int n);
  * @return  none.
  */
 void proc_central_role_unpair(void);
-
 
 #endif //end of (FEATURE_TEST_MODE == ...)
 

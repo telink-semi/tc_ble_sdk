@@ -1,3 +1,249 @@
+# V4.0.2.6(PR)
+
+### Version
+
+* SDK version: tc_ble_sdk_V4.0.2.6
+* Chip Version
+    - B85: TLSR825X
+    - B87: TLSR827X
+    - TC321X (A0/A1/B0)
+    - TC123X (A0/A1)
+* Hardware Version
+    - B85: C1T139A30_V1_2, C1T139A3_V2_0
+    - B87: C1T197A30_V1_1, C1T201A3_V1_0
+    - TC321X: C1T357A20_V1_1, C1T362A5_V1_0, C1T357A78_V1_0, C1T357A20_V2_1
+    - TC123X: C1T414A20_V1_1, C1T415A20_V1_0
+* Platform Version
+    - tc_platform_sdk V3.7.0
+* Toolchain Version
+    - TC32 ELF GCC4.3
+* IDE
+    - [Telink IoT Studio](https://www.telink-semi.com/development-tools)
+    - [Telink VS Code Extension](https://marketplace.visualstudio.com/items?itemName=Telink.tlk)
+
+### Note
+
+- (B85/B87/TC321X/TC123X): The reference designs call `pm_update_status_info` during initialization to update and record the wake-up/reset source of the device.
+
+### Features
+
+- **flash**
+    * (TC321X/TC123X): Added support for new flash and implemented protection mechanisms for them.
+- **ble**
+    * (B85/B87/TC321X/TC123X): Added the APIs `blc_ll_disableGlobalInterrupt` and `blc_ll_enableGlobalInterrupt`, which can be used to disable the global interrupt during Flash operations and to enable it again afterwards with the BLE schedule rebuilt.
+- **board**
+    * (TC123X): Added support for the EVK board C1T415A20.
+
+### Bug Fixes
+
+- **advertising**
+    - (B85/B87/TC321X/TC123X): Fixed an issue where a connecting device using an RPA (resolvable private address) could not establish a connection to a device that advertises with a directed advertisement based on its IDA (identity address):
+        - Detailed description: For a directed advertisement, the advertiser validates the initiator address carried in the received connect request. When the local device advertised with its IDA while the peer initiated the connection with a RPA, the connect request was treated as not addressed to the local device, so the connection could not be established.
+        - Fixing effect: The connection can be established normally in this case.
+        - Update suggestion: Evaluate if needed.
+    - (B85/B87/TC321X/TC123X): Fixed an issue where extended advertising behaved abnormally when a custom subset of advertising channels was configured:
+        - Detailed description: When the application configured extended advertising to use a customized subset of the advertising channels, an out-of-bounds array access occurred, which caused abnormal advertising behavior.
+        - Fixing effect: Extended advertising works normally with any customized advertising channel setting.
+        - Update suggestion: Evaluate if needed.
+- **connection**
+    - (TC321X/TC123X): Fixed an issue where the connection could be disconnected when the application disables interrupts frequently:
+        - Detailed description: When the application frequently disables and enables interrupts (for example to access the Flash), the RF transmit timestamp could be abnormal and the link was disconnected.
+        - Fixing effect: The connection remains stable when the application frequently disables and enables interrupts.
+        - Update suggestion: Evaluate if needed.
+- **print**
+    - (TC123X): Fixed an issue where the debug log output through the emulated UART was incorrect:
+        - Detailed description: The clock source used by the emulated UART does not exist on TC123X, so the baud rate of the log output was incorrect.
+        - Fixing effect: The debug log is output correctly.
+        - Update suggestion: Evaluate if needed.
+
+### Refactoring
+
+- **hci**
+    - (B85/B87/TC321X/TC123X): The HCI command dispatch logic is moved from the stack layer to the application layer, using table-driven command dispatch, and the command table and custom commands can be trimmed through the `APP_LE_*` macros.
+    - (B85/B87/TC321X/TC123X): The HCI transport layer has been cleaned up and optimized to reduce the RAM usage.
+- **profile**
+    - (B85/B87/TC321X/TC123X): Removed the unused profile storage module and the client-only dead code.
+- **application**
+    - (B85/B87/TC321X/TC123X): Removed the `CONN_MAX_NUM_CONFIG` macro from the reference designs configurations; the connection number is configured by `ACL_CENTRAL_MAX_NUM` and `ACL_PERIPHR_MAX_NUM`.
+    - (TC123X): Adapted the reference designs to TC123X, including the HCI/UART configuration of the `ble_controller` and `feature_test` demos and the default EVK board selection.
+
+### BREAKING CHANGES
+
+- (TC321X/TC123X): The retention data is split into `.retention_data` and `.retention_bss`; if the link file (`boot.link`) or the startup file is customized in your project, please update it according to the latest SDK.
+
+### Optimization
+
+- (TC321X/TC123X): Optimized power consumption in BLE advertising and connection states, reducing the average operating current and extending the battery life of battery-powered products.
+- (TC321X/TC123X): Optimized the retention data layout, reducing the firmware size.
+
+### Known issues
+- N/A
+
+### CodeSize
+
+* **B85**
+
+| reference design    | Firmware size (kBytes) | SRAM size (kBytes) | deepsleep retention SRAM size (kBytes) |
+| :------------------ | :--------------------: | :----------------: | :------------------------------------: |
+| acl_peripheral_demo |          85.7          |        33.7        |                  30.2                  |
+| acl_central_demo    |          72.6          |        37.8        |                   /                    |
+| acl_connection_demo |          91.2          |        45.3        |                   /                    |
+| acl_c1p1_demo       |          97.5          |        35.8        |                  31.5                  |
+
+
+* **B87**
+
+| reference design    | Firmware size (kBytes) | SRAM size (kBytes) | deepsleep retention SRAM size (kBytes) |
+| :------------------ | :--------------------: | :----------------: | :------------------------------------: |
+| acl_peripheral_demo |          85.0          |        33.5        |                  30.0                  |
+| acl_central_demo    |          72.8          |        37.5        |                   /                    |
+| acl_connection_demo |          91.9          |        44.8        |                   /                    |
+| acl_c1p1_demo       |          96.6          |        35.6        |                  31.3                  |
+
+
+* **TC321X**
+
+| reference design    | Firmware size (kBytes) | SRAM size (kBytes) | deepsleep retention SRAM size (kBytes) |
+| :------------------ | :--------------------: | :----------------: | :------------------------------------: |
+| acl_peripheral_demo |          85.3          |        37.0        |                  35.9                  |
+| acl_central_demo    |          81.4          |        41.6        |                   /                    |
+| acl_connection_demo |          99.9          |        48.9        |                   /                    |
+| acl_c1p1_demo       |         101.3          |        39.1        |                  37.5                  |
+| ble_remote          |         103.3          |        43.6        |                  40.9                  |
+| eslp_esl_demo       |         163.8          |        55.6        |                  49.4                  |
+
+
+- **TC123X**
+
+| reference design    | Firmware size (kBytes) | SRAM size (kBytes) | deepsleep retention SRAM size (kBytes) |
+| :------------------ | :--------------------: | :----------------: | :------------------------------------: |
+| acl_peripheral_demo |          80.4          |        37.3        |                  36.2                  |
+| acl_central_demo    |          74.8          |        42.1        |                   /                    |
+| acl_connection_demo |          93.8          |        49.4        |                   /                    |
+| acl_c1p1_demo       |          95.3          |        39.4        |                  37.7                  |
+
+### Version
+
+* SDK 版本: tc_ble_sdk_V4.0.2.6
+* Chip 版本
+    - B85: TLSR825X
+    - B87: TLSR827X
+    - TC321X (A0/A1/B0)
+    - TC123X (A0/A1)
+* Hardware 版本
+    - B85: C1T139A30_V1_2, C1T139A3_V2_0
+    - B87: C1T197A30_V1_1, C1T201A3_V1_0
+    - TC321X: C1T357A20_V1_1, C1T362A5_V1_0, C1T357A78_V1_0, C1T357A20_V2_1
+    - TC123X: C1T414A20_V1_1, C1T415A20_V1_0
+* Platform 版本
+    - tc_platform_sdk V3.7.0
+* Toolchain 版本
+    - TC32 ELF GCC4.3
+* IDE
+    - [Telink IoT Studio](https://www.telink-semi.com/development-tools)
+    - [Telink VS Code Extension](https://marketplace.visualstudio.com/items?itemName=Telink.tlk)
+
+### Note
+
+  - (B85/B87/TC321X/TC123X)：参考设计在初始化时调用 pm_update_status_info 接口，用于更新并记录设备的唤醒/复位来源。
+
+### Features
+
+* **flash**
+    * (TC321X/TC123X)：新增 flash 并为其添加保护处理。
+* **ble**
+    * (B85/B87/TC321X/TC123X)：新增接口 blc_ll_disableGlobalInterrupt 和 blc_ll_enableGlobalInterrupt，用于在 Flash 操作期间关闭全局中断，以及操作结束后重新打开全局中断并重建 BLE 调度。
+* **board**
+    * (TC123X)：新增 EVK 板 C1T415A20 支持。
+
+### Bug Fixes
+
+- **advertising**
+    - (B85/B87/TC321X/TC123X)：修复了发起方使用RPA(可解析私有地址)时，无法与使用IDA(身份地址)发送定向广播的设备建立连接的问题：
+        - 详细描述：设备处理定向广播时会校验收到的连接请求中的发起方地址。当本地设备使用IDA发送定向广播、对端使用RPA发起连接时，该连接请求被判定为不是发给本设备的，导致连接无法建立。
+        - 修复效果：该场景下可以正常建立连接。
+        - 更新建议：自行评估。
+    - (B85/B87/TC321X/TC123X)：修复了配置自定义广播信道子集时扩展广播行为异常的问题：
+        - 详细描述：应用为扩展广播配置自定义的广播信道子集时，存在数组越界访问，导致广播行为异常。
+        - 修复效果：任意自定义广播信道配置下扩展广播均正常工作。
+        - 更新建议：自行评估。
+- **connection**
+    - (TC321X/TC123X)：修复了应用频繁关闭中断时连接可能断开的问题：
+        - 详细描述：应用频繁关闭、打开中断（例如访问 Flash）时，射频发送时间戳可能异常，导致连接断开。
+        - 修复效果：应用频繁关闭、打开中断时连接保持稳定。
+        - 更新建议：自行评估。
+- **print**
+    - (TC123X)：修复了模拟串口打印的调试信息错误的问题：
+        - 详细描述：模拟串口打印使用的时钟源在 TC123X 上不存在，导致打印的波特率错误。
+        - 修复效果：调试信息可以正常打印。
+        - 更新建议：自行评估。
+
+### Refactoring
+
+* **hci**
+    * (B85/B87/TC321X/TC123X)：HCI 命令解析逻辑由协议栈层上移到应用层，采用表驱动命令解析，支持通过 APP_LE_* 宏裁剪命令表及自定义命令。
+    * (B85/B87/TC321X/TC123X)：HCI 传输层清理冗余代码，优化实现，降低 RAM 占用。
+* **profile**
+    * (B85/B87/TC321X/TC123X)：删除未使用的 profile storage 模块以及 client 侧无用代码。
+* **application**
+    * (B85/B87/TC321X/TC123X)：删除参考设计配置中的 CONN_MAX_NUM_CONFIG 宏，连接数由 ACL_CENTRAL_MAX_NUM 和 ACL_PERIPHR_MAX_NUM 配置。
+    * (TC123X)：参考设计适配 TC123X，包括 ble_controller 和 feature_test demo 的 HCI/UART 配置以及默认 EVK 板选择。
+
+### BREAKING CHANGES
+
+* (TC321X/TC123X)：retention 数据拆分为 .retention_data 和 .retention_bss 两个段；如果工程中自定义了 link 文件（boot.link）或启动文件，需要按最新 SDK 同步更新。
+
+### Optimization
+
+- (TC321X/TC123X)：优化了 BLE 广播态和连接态的功耗，降低了平均工作电流，延长了电池供电产品的续航时间。
+- (TC321X/TC123X)：优化了 retention 数据布局，减小了固件体积。
+
+### Known issues
+- N/A
+
+### CodeSize
+
+* **B85**
+
+| reference design    | Firmware size (kBytes) | SRAM size (kBytes) | deepsleep retention SRAM size (kBytes) |
+| :------------------ | :--------------------: | :----------------: | :------------------------------------: |
+| acl_peripheral_demo |          85.7          |        33.7        |                  30.2                  |
+| acl_central_demo    |          72.6          |        37.8        |                   /                    |
+| acl_connection_demo |          91.2          |        45.3        |                   /                    |
+| acl_c1p1_demo       |          97.5          |        35.8        |                  31.5                  |
+
+
+* **B87**
+
+| reference design    | Firmware size (kBytes) | SRAM size (kBytes) | deepsleep retention SRAM size (kBytes) |
+| :------------------ | :--------------------: | :----------------: | :------------------------------------: |
+| acl_peripheral_demo |          85.0          |        33.5        |                  30.0                  |
+| acl_central_demo    |          72.8          |        37.5        |                   /                    |
+| acl_connection_demo |          91.9          |        44.8        |                   /                    |
+| acl_c1p1_demo       |          96.6          |        35.6        |                  31.3                  |
+
+
+* **TC321X**
+
+| reference design    | Firmware size (kBytes) | SRAM size (kBytes) | deepsleep retention SRAM size (kBytes) |
+| :------------------ | :--------------------: | :----------------: | :------------------------------------: |
+| acl_peripheral_demo |          85.3          |        37.0        |                  35.9                  |
+| acl_central_demo    |          81.4          |        41.6        |                   /                    |
+| acl_connection_demo |          99.9          |        48.9        |                   /                    |
+| acl_c1p1_demo       |         101.3          |        39.1        |                  37.5                  |
+| ble_remote          |         103.3          |        43.6        |                  40.9                  |
+| eslp_esl_demo       |         163.8          |        55.6        |                  49.4                  |
+
+
+- **TC123X**
+
+| reference design    | Firmware size (kBytes) | SRAM size (kBytes) | deepsleep retention SRAM size (kBytes) |
+| :------------------ | :--------------------: | :----------------: | :------------------------------------: |
+| acl_peripheral_demo |          80.4          |        37.3        |                  36.2                  |
+| acl_central_demo    |          74.8          |        42.1        |                   /                    |
+| acl_connection_demo |          93.8          |        49.4        |                   /                    |
+| acl_c1p1_demo       |          95.3          |        39.4        |                  37.7                  |
+
 # V4.0.2.5(PR)
 
 ### Version

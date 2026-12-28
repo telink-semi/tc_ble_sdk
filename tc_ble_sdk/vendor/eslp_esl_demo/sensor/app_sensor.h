@@ -28,7 +28,7 @@
 #ifndef APP_SENSOR
 #define APP_SENSOR
 
-#define APP_SENSOR_MAX_SENSORS  4
+#define APP_SENSOR_MAX_SENSORS 4
 
 typedef enum {
     APP_SENSOR_SIZE_0 = 0x00,

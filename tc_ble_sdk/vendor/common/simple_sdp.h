@@ -28,99 +28,82 @@
 #include "tl_common.h"
 #include "device_manage.h"
 
-
-
 /* compatible with previous released SDK */
 #if (BLE_MASTER_SIMPLE_SDP_ENABLE)
-#define ACL_CENTRAL_SIMPLE_SDP_ENABLE         		BLE_MASTER_SIMPLE_SDP_ENABLE
+#define ACL_CENTRAL_SIMPLE_SDP_ENABLE BLE_MASTER_SIMPLE_SDP_ENABLE
 #endif
-
 
 #ifndef ACL_CENTRAL_SIMPLE_SDP_ENABLE
-#define ACL_CENTRAL_SIMPLE_SDP_ENABLE         		0
+#define ACL_CENTRAL_SIMPLE_SDP_ENABLE 0
 #endif
-
-
 
 #if (ACL_CENTRAL_SIMPLE_SDP_ENABLE)
 
-
 typedef void (*main_service_t) (void);
-extern	main_service_t		main_service;
+extern main_service_t main_service;
 
-extern	int	central_sdp_pending;
-extern	dev_char_info_t  cur_sdp_device;
+extern int central_sdp_pending;
+extern dev_char_info_t cur_sdp_device;
 
+#define ATT_DB_UUID16_NUM  20
+#define ATT_DB_UUID128_NUM 8
 
-#define		ATT_DB_UUID16_NUM		20
-#define		ATT_DB_UUID128_NUM		8
+typedef struct _attribute_aligned_(4)
+{
+    u8 num;
+    u8 property;
+    u16 handle;
+    u16 uuid;
+    u16 ref;
+} att_db_uuid16_t;  //8-byte
 
-typedef struct _attribute_aligned_(4){ 
-	u8	num;
-	u8	property;
-	u16	handle;
-	u16	uuid;
-	u16 ref;
-} att_db_uuid16_t;			//8-byte
-
-
-typedef struct _attribute_aligned_(4){ 
-	u8	num;
-	u8	property;
-	u16	handle;
-	u8	uuid[16];
-} att_db_uuid128_t;			//20-byte
-
-
-typedef struct{
-	u8	type;
-	u8  rf_len;
-	u16	l2capLen;
-	u16	chanId;
-	u8  opcode;
-	u8  datalen;
-	u8  data[1];			// character_handle / property / value_handle / value
-}ble_att_readByTypeRsp_t;
-
+typedef struct _attribute_aligned_(4)
+{
+    u8 num;
+    u8 property;
+    u16 handle;
+    u8 uuid[16];
+} att_db_uuid128_t;  //20-byte
 
 typedef struct{
-	u8	type;
-	u8  rf_len;
-	u16	l2capLen;
-	u16	chanId;
-	u8  opcode;
-	u8 	value[22];
-}ble_att_readRsp_t;
+    u8 type;
+    u8 rf_len;
+    u16 l2capLen;
+    u16 chanId;
+    u8 opcode;
+    u8 datalen;
+    u8 data[1];  // character_handle / property / value_handle / value
+} ble_att_readByTypeRsp_t;
 
+typedef struct{
+    u8 type;
+    u8 rf_len;
+    u16 l2capLen;
+    u16 chanId;
+    u8 opcode;
+    u8 value[22];
+} ble_att_readRsp_t;
 
+#define ATT_BOND_MARK  0x5A
+#define ATT_ERASE_MARK 0x00
 
+typedef struct _attribute_aligned_(4)
+{
+    u8 flag;
+    u8 adr_type;
+    u8 addr[6];
 
-#define ATT_BOND_MARK 		0x5A
-#define ATT_ERASE_MARK		0x00
-
-
-typedef struct _attribute_aligned_(4){ 
-	u8	flag;
-	u8	adr_type;
-	u8	addr[6];
-
-	u8	rsvd[8];  //very important: 16 byte aligned, to avoid different flash page write for a sequence data
+    u8 rsvd[8];  //very important: 16 byte aligned, to avoid different flash page write for a sequence data
 
 #if (PEER_SLAVE_USE_RPA_EN)
-	u8  irk[16];   //TODO: if peer device mac_address is RPA(resolvable private address), IRK will be used
+    u8 irk[16];  //TODO: if peer device mac_address is RPA(resolvable private address), IRK will be used
 #endif
 
-	u16	char_handle[CHAR_HANDLE_MAX];
-}dev_att_t;
-
-
-
-
+    u16 char_handle[CHAR_HANDLE_MAX];
+} dev_att_t;
 
 u16 blm_att_findHandleOfUuid16 (att_db_uuid16_t *p, u16 uuid, u16 ref);
 u16 blm_att_findHandleOfUuid128 (att_db_uuid128_t *p, const u8 * uuid);
-
-
 
 /**
  * @brief   SDP handler.
@@ -128,14 +111,14 @@ u16 blm_att_findHandleOfUuid128 (att_db_uuid128_t *p, const u8 * uuid);
  * @param   none.
  * @return  none.
  */
-void 	app_service_discovery (void);
+void app_service_discovery (void);
 
 /**
  * @brief       This function is used to register SDP handler.
  * @param[in]   p       - Pointer point to SDP handler.
  * @return      none.
  */
-void 	app_register_service (void *p);
+void app_register_service (void *p);
 
 /**
  * @brief       This function is used to process ATT packets related to SDP
@@ -143,25 +126,21 @@ void 	app_register_service (void *p);
  * @param[in]   p           - Pointer point to ATT data buffer.
  * @return      no used
  */
-int 	host_att_client_handler (u16 connHandle, u8 *p);
+int host_att_client_handler (u16 connHandle, u8 *p);
 
 /**
  * @brief       This function is used to register ble stack mainloop function.
  * @param[in]   p           - Pointer point to ble stack mainloop function.
  * @return
  */
-int 	host_att_register_idle_func (void *p);
-
+int host_att_register_idle_func (void *p);
 
 /**
  * @brief     SDP loop
  * @param[in]  none.
  * @return     none.
  */
-void 	simple_sdp_loop(void);
-
-
-
+void simple_sdp_loop(void);
 
 /**
  * @brief       Used for add peer device service ATThandle.
@@ -169,7 +148,7 @@ void 	simple_sdp_loop(void);
  * @return      0: success
  *              1: failed
  */
-int 	dev_char_info_add_peer_att_handle (dev_char_info_t* dev_char_info);
+int dev_char_info_add_peer_att_handle (dev_char_info_t* dev_char_info);
 
 /**
  * @brief       Use for store peer device att handle to flash.
@@ -177,7 +156,7 @@ int 	dev_char_info_add_peer_att_handle (dev_char_info_t* dev_char_info);
  * @return      0: failed
  *             !0: return flash address
  */
-int		dev_char_info_store_peer_att_handle(dev_char_info_t* dev_char_info);
+int dev_char_info_store_peer_att_handle(dev_char_info_t* dev_char_info);
 
 /**
  * @brief       Get peer device att handle info by peer address
@@ -187,8 +166,7 @@ int		dev_char_info_store_peer_att_handle(dev_char_info_t* dev_char_info);
  * @return      0: failed
  *             !0: return flash address
  */
-int		dev_char_info_search_peer_att_handle_by_peer_mac(u8 adr_type, u8* addr, dev_att_t * dev_att);
-
+int dev_char_info_search_peer_att_handle_by_peer_mac(u8 adr_type, u8* addr, dev_att_t * dev_att);
 
 /**
  * @brief       Delete peer device att handle info by peer address
@@ -197,13 +175,7 @@ int		dev_char_info_search_peer_att_handle_by_peer_mac(u8 adr_type, u8* addr, dev
  * @return      0: success
  *              1: not find
  */
-int		dev_char_info_delete_peer_att_handle_by_peer_mac(u8 addrType, u8 *addr);
-
-
-
-
-
-
+int dev_char_info_delete_peer_att_handle_by_peer_mac(u8 addrType, u8 *addr);
 
 #endif
 

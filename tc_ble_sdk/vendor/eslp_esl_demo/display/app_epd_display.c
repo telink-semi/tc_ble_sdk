@@ -27,15 +27,15 @@
 #include "stack/ble/ble.h"
 #include "app_epd_display.h"
 
-#define APP_EPD_DISPLAY_IMAGE_SIZE  4736
-#define DISPLAY_EPD_WIDTH   296
-#define DISPLAY_EPD_HEIGHT  128
-#define DISPLAY_EPD_TYPE    BLC_ESLS_DISPLAY_TYPE_BLACK_WHITE
+#define APP_EPD_DISPLAY_IMAGE_SIZE 4736
+#define DISPLAY_EPD_WIDTH          296
+#define DISPLAY_EPD_HEIGHT         128
+#define DISPLAY_EPD_TYPE           BLC_ESLS_DISPLAY_TYPE_BLACK_WHITE
 
-#define Simulation          1
+#define Simulation 1
 
 #if ( BOARD_SELECT == BOARD_TC321X_EVK_C1T357A78 )
-	// TODO: Set proper PIN configuration
+    // TODO: Set proper PIN configuration
     #define EPD_SPI_CS_PIN      GPIO_PD5
     #define EPD_SPI_CK_PIN      GPIO_PD6
     #define EPD_SPI_DO_PIN      GPIO_PD7
@@ -55,25 +55,23 @@
     #define EPD_DC_PIN          GPIO_PB2
 #endif
 
-
-#define EPD_ENABLE_WRITE_CMD()   gpio_write(EPD_DC_PIN,0)
-#define EPD_ENABLE_WRITE_DATA()  gpio_write(EPD_DC_PIN,1)
+#define EPD_ENABLE_WRITE_CMD()  gpio_write(EPD_DC_PIN,0)
+#define EPD_ENABLE_WRITE_DATA() gpio_write(EPD_DC_PIN,1)
 #define EPD_IS_BUSY()           (!gpio_read(EPD_BUSY_PIN))
 
-#define  EPD_POWER_ON()  gpio_write(EPD_PWR_CTRL_PIN,0)
+#define EPD_POWER_ON()          gpio_write(EPD_PWR_CTRL_PIN,0)
 
-#define  EPD_POWER_OFF()    do{\
+#define EPD_POWER_OFF()         do{\
     gpio_write(EPD_DC_PIN,0); \
     } while(0)
 
-
-#define APP_EPD_DISPLAY_RESET_STAGE_1_TIMEOUT_MS    1400
-#define APP_EPD_DISPLAY_RESET_STAGE_2_TIMEOUT_MS    1400
-#define APP_EPD_DISPLAY_BUSY_CHECK_1_TIMEOUT_MS     240
-#define APP_EPD_DISPLAY_BUSY_CHECK_2_TIMEOUT_MS     240
-#define APP_EPD_DISPLAY_LOAD_IMAGE_TIMEOUT_MS       2
-#define APP_EPD_DISPLAY_REFRESH_DISPLAY_TIMEOUT_MS  140
-#define APP_EPD_DISPLAY_IMAGE_LOAD_CHUNK_SIZE       64
+#define APP_EPD_DISPLAY_RESET_STAGE_1_TIMEOUT_MS   1400
+#define APP_EPD_DISPLAY_RESET_STAGE_2_TIMEOUT_MS   1400
+#define APP_EPD_DISPLAY_BUSY_CHECK_1_TIMEOUT_MS    240
+#define APP_EPD_DISPLAY_BUSY_CHECK_2_TIMEOUT_MS    240
+#define APP_EPD_DISPLAY_LOAD_IMAGE_TIMEOUT_MS      2
+#define APP_EPD_DISPLAY_REFRESH_DISPLAY_TIMEOUT_MS 140
+#define APP_EPD_DISPLAY_IMAGE_LOAD_CHUNK_SIZE      64
 
 typedef enum {
     APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_IDLE = 0,
@@ -96,14 +94,13 @@ typedef struct {
     u32 timeout;
 } app_epd_display_state_t;
 
-
 //_attribute_iram_noinit_data_ app_epd_display_state_t state;
 static app_epd_display_state_t state;
 
 #if (CHIP_TYPE == CHIP_TYPE_TC321X)
 static void delay_us(int a)
 {
-	sleep_us(a);
+    sleep_us(a);
 }
 #endif
 
@@ -113,21 +110,23 @@ static void EPD_SPI_Write(unsigned char value)
     unsigned char i;
 
     delay_us(10);
-    for(i=0; i<8; i++)
+    for (i=0; i<8; i++)
     {
-    gpio_write(EPD_SPI_CK_PIN,0);
-     delay_us(1);
-    if(value & 0x80){
-    gpio_write(EPD_SPI_DO_PIN,1);
-    }
-    else{
-    gpio_write(EPD_SPI_DO_PIN,0);
-    }
-    value = (value << 1);
-    delay_us(1);
-    delay_us(1);
-    gpio_write(EPD_SPI_CK_PIN,1);
-    delay_us(1);
+        gpio_write(EPD_SPI_CK_PIN,0);
+        delay_us(1);
+        if (value & 0x80)
+        {
+            gpio_write(EPD_SPI_DO_PIN,1);
+        }
+        else
+        {
+            gpio_write(EPD_SPI_DO_PIN,0);
+        }
+        value = (value << 1);
+        delay_us(1);
+        delay_us(1);
+        gpio_write(EPD_SPI_CK_PIN,1);
+        delay_us(1);
     }
 #else
     spi_write(&value, 1, 0, 0, EPD_SPI_CS_PIN);
@@ -154,17 +153,17 @@ static void EPD_WriteData(unsigned char data)
 #if (CHIP_TYPE == CHIP_TYPE_TC321X)
 static void app_epd_set_gpio_output(GPIO_PinTypeDef pin, u8 val)
 {
-	gpio_set_func(pin, AS_GPIO);
-	gpio_set_output_en(pin, 1);
-	gpio_set_input_en(pin, 0);
-	gpio_write(pin, val);
+    gpio_set_func(pin, AS_GPIO);
+    gpio_set_output_en(pin, 1);
+    gpio_set_input_en(pin, 0);
+    gpio_write(pin, val);
 }
 
 static void app_epd_set_gpio_input(GPIO_PinTypeDef pin)
 {
-	gpio_set_func(pin, AS_GPIO);
-	gpio_set_output_en(pin, 0);
-	gpio_set_input_en(pin, 1);
+    gpio_set_func(pin, AS_GPIO);
+    gpio_set_output_en(pin, 0);
+    gpio_set_input_en(pin, 1);
 }
 #endif
 
@@ -272,7 +271,6 @@ static void EPD_Close(void)
     gpio_set_up_down_res(EPD_BUSY_PIN,GPIO_PIN_UP_DOWN_FLOAT);
 #endif
 
-
     //GPIO_AllTurnOff();
 //    gpio_function_en(EPD_RESET_PIN);
 //    //gpio_set_up_down_res(EPD_RESET_PIN,GPIO_PIN_PULLUP_10K);
@@ -320,27 +318,26 @@ static void EPD_Close(void)
 //    gpio_input_en(EPD_SPI_CK_PIN);
 //    gpio_set_up_down_res(EPD_SPI_CK_PIN,GPIO_PIN_PULLDOWN_100K);
 
-
 //    gpio_function_en(EPD_SPI_DO_PIN);
 //    gpio_output_dis(EPD_SPI_DO_PIN);
 //    gpio_input_en(EPD_SPI_DO_PIN);
 //    gpio_set_up_down_res(EPD_SPI_DO_PIN,GPIO_PIN_PULLDOWN_100K);
-
-
 
 }
 
 static void EPD_ClearImageStart(int size)
 {
     EPD_WriteCmd(0x10);
-    for (int i = 0; i < size; i++) {
+    for (int i = 0; i < size; i++)
+    {
         EPD_WriteData(0xff);
     }
 }
 
 static void EPD_ClearImageContinue(int size)
 {
-    for (int i = 0; i < size; i++) {
+    for (int i = 0; i < size; i++)
+    {
         EPD_WriteData(0xff);
     }
 }
@@ -348,14 +345,16 @@ static void EPD_ClearImageContinue(int size)
 static void EPD_LoadImageStart(unsigned char *image, int size)
 {
     EPD_WriteCmd(0x13);
-    for (int i = 0; i < size; i++) {
+    for (int i = 0; i < size; i++)
+    {
         EPD_WriteData(image[i]);
     }
 }
 
 static void EPD_LoadImageContinue(unsigned char *image, int size)
 {
-    for (int i = 0; i < size; i++) {
+    for (int i = 0; i < size; i++)
+    {
         EPD_WriteData(image[i]);
     }
 }
@@ -374,7 +373,8 @@ static bool app_display_epd_get_buffer(u8 **ptr)
 
 static bool app_display_epd_image(void)
 {
-    if (state.state != APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_IDLE) {
+    if (state.state != APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_IDLE)
+    {
         return false;
     }
 
@@ -395,7 +395,8 @@ static bool app_display_epd_image(void)
 
 static bool app_display_epd_clean(void)
 {
-    if (state.state != APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_IDLE) {
+    if (state.state != APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_IDLE)
+    {
         return false;
     }
 
@@ -419,18 +420,20 @@ static void app_display_epd_loop(void)
 {
     u16 to_write, to_clear;
 
-    if (state.state == APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_IDLE || !clock_time_exceed(state.last_tick, state.timeout)) {
+    if (state.state == APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_IDLE || !clock_time_exceed(state.last_tick, state.timeout))
+    {
         return;
     }
 
     state.last_tick = clock_time();
-    switch (state.state) {
-    case APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_RESET_STAGE_1:
+    switch (state.state)
+    {
+        case APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_RESET_STAGE_1:
         gpio_write(EPD_RESET_PIN,1);
         state.state = APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_RESET_STAGE_2;
         state.timeout = 1000 * APP_EPD_DISPLAY_RESET_STAGE_2_TIMEOUT_MS;
         break;
-    case APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_RESET_STAGE_2:
+        case APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_RESET_STAGE_2:
         EPD_WriteCmd(0x06);
         EPD_WriteData(0x17);
         EPD_WriteData(0x17);
@@ -440,92 +443,101 @@ static void app_display_epd_loop(void)
         state.timeout = 0;
         state.state = APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_BUSY_CHECK_1;
         break;
-    case APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_BUSY_CHECK_1:
-    {
-        if (EPD_IS_BUSY()) {
-            state.timeout = 1000 * APP_EPD_DISPLAY_BUSY_CHECK_1_TIMEOUT_MS;
-            break;
-        }
+        case APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_BUSY_CHECK_1:
+        {
+            if (EPD_IS_BUSY())
+            {
+                state.timeout = 1000 * APP_EPD_DISPLAY_BUSY_CHECK_1_TIMEOUT_MS;
+                break;
+            }
         //panel setting
-        EPD_WriteCmd(0x00);
-        EPD_WriteData(0x1f);
-        EPD_WriteData(0x0f);
+            EPD_WriteCmd(0x00);
+            EPD_WriteData(0x1f);
+            EPD_WriteData(0x0f);
 
         //resolution setting
-        EPD_WriteCmd(0x61);
+            EPD_WriteCmd(0x61);
 
-        EPD_WriteData(0x80);
-        EPD_WriteData(0x01);
-        EPD_WriteData(0x28);
-
+            EPD_WriteData(0x80);
+            EPD_WriteData(0x01);
+            EPD_WriteData(0x28);
 
         //Vcom and data interval setting
-        EPD_WriteCmd(0X50);
-        EPD_WriteData(0x97);
+            EPD_WriteCmd(0X50);
+            EPD_WriteData(0x97);
 
         // Begin clear
-        to_clear = (sizeof(state.image) - state.offset) > APP_EPD_DISPLAY_IMAGE_LOAD_CHUNK_SIZE ? APP_EPD_DISPLAY_IMAGE_LOAD_CHUNK_SIZE : sizeof(state.image) - state.offset;
-        EPD_ClearImageStart(to_clear);
-        state.offset += to_clear;
-        state.state = APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_CLEAR_IMAGE_CONTINUE;
-        state.timeout = 0;
-
-        break;
-    }
-    case APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_CLEAR_IMAGE_CONTINUE:
-    {
-        to_clear = sizeof(state.image) - state.offset > APP_EPD_DISPLAY_IMAGE_LOAD_CHUNK_SIZE ? APP_EPD_DISPLAY_IMAGE_LOAD_CHUNK_SIZE : sizeof(state.image) - state.offset;
-        if (to_clear) {
-            EPD_ClearImageContinue(to_clear);
+            to_clear = (sizeof(state.image) - state.offset) > APP_EPD_DISPLAY_IMAGE_LOAD_CHUNK_SIZE ? APP_EPD_DISPLAY_IMAGE_LOAD_CHUNK_SIZE : sizeof(state.image) - state.offset;
+            EPD_ClearImageStart(to_clear);
             state.offset += to_clear;
+            state.state = APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_CLEAR_IMAGE_CONTINUE;
             state.timeout = 0;
-        } else {
+
+            break;
+        }
+        case APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_CLEAR_IMAGE_CONTINUE:
+        {
+            to_clear = sizeof(state.image) - state.offset > APP_EPD_DISPLAY_IMAGE_LOAD_CHUNK_SIZE ? APP_EPD_DISPLAY_IMAGE_LOAD_CHUNK_SIZE : sizeof(state.image) - state.offset;
+            if (to_clear)
+            {
+                EPD_ClearImageContinue(to_clear);
+                state.offset += to_clear;
+                state.timeout = 0;
+            }
+            else
+            {
             // Begin write
-            state.offset = 0;
+                state.offset = 0;
+                to_write = sizeof(state.image) - state.offset > APP_EPD_DISPLAY_IMAGE_LOAD_CHUNK_SIZE ? APP_EPD_DISPLAY_IMAGE_LOAD_CHUNK_SIZE : sizeof(state.image) - state.offset;
+                EPD_LoadImageStart(&state.image[state.offset], to_write);
+                state.offset += to_write;
+                state.state = APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_LOAD_IMAGE_CONTINUE;
+                state.timeout = 0;
+            }
+
+            break;
+        }
+        case APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_LOAD_IMAGE_CONTINUE:
+        {
             to_write = sizeof(state.image) - state.offset > APP_EPD_DISPLAY_IMAGE_LOAD_CHUNK_SIZE ? APP_EPD_DISPLAY_IMAGE_LOAD_CHUNK_SIZE : sizeof(state.image) - state.offset;
-            EPD_LoadImageStart(&state.image[state.offset], to_write);
-            state.offset += to_write;
-            state.state = APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_LOAD_IMAGE_CONTINUE;
-            state.timeout = 0;
-        }
+            if (to_write)
+            {
+                EPD_LoadImageContinue(&state.image[state.offset], to_write);
+                state.offset += to_write;
+                state.timeout = 0;
+            }
+            else
+            {
+                state.state = APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_LOAD_IMAGE_DONE;
+                state.timeout = 1000 * APP_EPD_DISPLAY_LOAD_IMAGE_TIMEOUT_MS;
+            }
 
-        break;
-    }
-    case APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_LOAD_IMAGE_CONTINUE:
-    {
-        to_write = sizeof(state.image) - state.offset > APP_EPD_DISPLAY_IMAGE_LOAD_CHUNK_SIZE ? APP_EPD_DISPLAY_IMAGE_LOAD_CHUNK_SIZE : sizeof(state.image) - state.offset;
-        if (to_write) {
-            EPD_LoadImageContinue(&state.image[state.offset], to_write);
-            state.offset += to_write;
-            state.timeout = 0;
-        } else {
-            state.state = APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_LOAD_IMAGE_DONE;
-            state.timeout = 1000 * APP_EPD_DISPLAY_LOAD_IMAGE_TIMEOUT_MS;
+            break;
         }
-
-        break;
-    }
-    case APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_LOAD_IMAGE_DONE:
+        case APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_LOAD_IMAGE_DONE:
         EPD_WriteCmd(0x12);
         state.state = APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_REFRESH_DISPLAY;
         state.timeout = 1000 * APP_EPD_DISPLAY_REFRESH_DISPLAY_TIMEOUT_MS;
 
         break;
-    case APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_REFRESH_DISPLAY:
+        case APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_REFRESH_DISPLAY:
         state.state = APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_BUSY_CHECK_2;
         state.timeout = 0;
 
         break;
-    case APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_BUSY_CHECK_2:
-        if (EPD_IS_BUSY()) {
+        case APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_BUSY_CHECK_2:
+        if (EPD_IS_BUSY())
+        {
             state.timeout = 1000 * APP_EPD_DISPLAY_BUSY_CHECK_1_TIMEOUT_MS;
-        } else {
+        }
+        else
+        {
             state.timeout = 0;
             state.state = APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_TEARDOWN;
         }
 
         break;
-    case APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_TEARDOWN:
+        case APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_TEARDOWN:
         //Vcom and data interval setting
         EPD_WriteCmd(0X50);
         EPD_WriteData(0xf7);
@@ -543,7 +555,7 @@ static void app_display_epd_loop(void)
 
         EPD_Close();
         break;
-    case APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_IDLE:
+        case APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_IDLE:
         // Do nothing
         break;
     }
@@ -566,7 +578,8 @@ const app_display_iface_t *app_display_epd_get_iface(void)
     return &app_display_epd_cb;
 }
 
-_attribute_ram_code_ void app_display_epd_reset_state(void){
+_attribute_ram_code_ void app_display_epd_reset_state(void)
+{
     state.state = APP_EPD_DISPLAY_UPDATE_DISPLAY_STATE_IDLE;
     return;
 }

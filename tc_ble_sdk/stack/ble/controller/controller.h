@@ -24,72 +24,58 @@
 #ifndef CONTROLLER_H_
 #define CONTROLLER_H_
 
-
-
 /* 1: multiple connection SDK; 0 : single connection SDK */
-#define	BLE_MULTIPLE_CONNECTION_ENABLE								1
-
-
+#define BLE_MULTIPLE_CONNECTION_ENABLE 1
 
 /**
- * @brief	Telink defined Controller Event Callback Declaration
+ * @brief   Telink defined Controller Event Callback Declaration
  */
 typedef void (*blt_event_callback_t)(u8 e, u8 *p, int n);
 
-
-
 /**
- * @brief	Telink defined Controller Event Type
+ * @brief   Telink defined Controller Event Type
  */
 typedef enum{
-	BLT_EV_FLAG_ADV_DURATION_TIMEOUT	=	0,
-	BLT_EV_FLAG_RX_DATA_ABANDOM,
-	BLT_EV_FLAG_GPIO_EARLY_WAKEUP,
-	BLT_EV_FLAG_SLEEP_ENTER,
-	BLT_EV_FLAG_SUSPEND_EXIT,
-	BLT_EV_FLAG_KEY_MISSING,
+    BLT_EV_FLAG_ADV_DURATION_TIMEOUT = 0,
+    BLT_EV_FLAG_RX_DATA_ABANDOM,
+    BLT_EV_FLAG_GPIO_EARLY_WAKEUP,
+    BLT_EV_FLAG_SLEEP_ENTER,
+    BLT_EV_FLAG_SUSPEND_EXIT,
+    BLT_EV_FLAG_KEY_MISSING,
 
-	BLT_EV_MAX_NUM,
-}blt_ev_flag_t;
-
-
+    BLT_EV_MAX_NUM,
+} blt_ev_flag_t;
 
 /**
- * @brief		this function is used to register Controller Event Callback function
- * @param[in]	e - event type when this function is triggered by Controller event
- * @param[in]	p - event callback function
- * @return		none
+ * @brief       this function is used to register Controller Event Callback function
+ * @param[in]   e - event type when this function is triggered by Controller event
+ * @param[in]   p - event callback function
+ * @return      none
  */
-void 		blc_ll_registerTelinkControllerEventCallback (u8 e, blt_event_callback_t p);
-
+void blc_ll_registerTelinkControllerEventCallback (u8 e, blt_event_callback_t p);
 
 /**
  * @brief      this function is used check if any controller initialization incorrect.
- * 			   attention: this function must be called after all controller Initialization finished.
- * @param	   none
+ *             attention: this function must be called after all controller Initialization finished.
+ * @param      none
  * @return     status - 0x00:  succeed, no error
- * 			  		    other: error code
+ *                      other: error code
  */
-init_err_t	blc_contr_checkControllerInitialization(void);
-
-
+init_err_t blc_contr_checkControllerInitialization(void);
 
 /**
  * @brief      this function is used to set Bluetooth core specification version in controller
  * @param[in]  version - core specification version
  * @return     none
  */
-void 		blc_contr_setBluetoothVersion(core_version_t version);
-
-
+void blc_contr_setBluetoothVersion(core_version_t version);
 
 /**
  * @brief      this function is used to reset BLE controller.
- * @param	   none
+ * @param      none
  * @return     status, 0x00:  succeed
- * 					   other: failed
+ *                     other: failed
  */
-ble_sts_t  	blc_hci_reset(void);
-
+ble_sts_t blc_hci_reset(void);
 
 #endif /* CONTROLLER_H_ */

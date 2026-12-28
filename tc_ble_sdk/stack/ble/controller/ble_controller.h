@@ -24,10 +24,8 @@
 #ifndef BLE_CONTROLLER_H_
 #define BLE_CONTROLLER_H_
 
-
 #include "stack/ble/ble_common.h"
 #include "stack/ble/ble_format.h"
-
 
 #include "stack/ble/hci/hci.h"
 #include "stack/ble/hci/hci_const.h"
@@ -52,17 +50,14 @@
 #include "stack/ble/controller/ll/scan/leg_scan.h"
 #include "stack/ble/controller/ll/scan/ext_scan.h"
 
-
 #include "stack/ble/controller/ll/init/init.h"
 #include "stack/ble/controller/ll/init/leg_init.h"
 #include "stack/ble/controller/ll/init/ext_init.h"
-
 
 #include "stack/ble/controller/ll/prdadv/pda.h"
 #include "stack/ble/controller/ll/prdadv/prd_adv.h"
 #include "stack/ble/controller/ll/prdadv/pda_sync.h"
 #include "stack/ble/controller/ll/prdadv/PAwR_sync.h"
-
 
 #include "stack/ble/controller/whitelist/whitelist.h"
 #include "stack/ble/controller/whitelist/resolvelist.h"
@@ -75,8 +70,5 @@
 #include "stack/ble/controller/contr_comp.h"
 
 #include "stack/ble/debug/debug.h"
-
-
-
 
 #endif /* BLE_H_ */

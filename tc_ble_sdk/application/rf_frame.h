@@ -26,180 +26,173 @@
 #include "../drivers.h"
 #include "keyboard/keyboard.h"
 
+#define RF_PROTO_BYTE 0x51
+#define PIPE0_CODE    0x55556666
+#define PIPE1_CODE    0xaabbccdd
 
-
-#define		RF_PROTO_BYTE		0x51
-#define		PIPE0_CODE			0x55556666
-#define		PIPE1_CODE			0xaabbccdd
-
-
-
-#define MOUSE_FRAME_DATA_NUM   4
+#define MOUSE_FRAME_DATA_NUM 4
 
 typedef struct {
-	u8 btn;
-	s8 x;
-	s8 y;
-	s8 wheel;
-}mouse_data_t;
-
+    u8 btn;
+    s8 x;
+    s8 y;
+    s8 wheel;
+} mouse_data_t;
 
 typedef struct{
-	u32 dma_len;            //won't be a fixed number as previous, should adjust with the mouse package number
+    u32 dma_len;  //won't be a fixed number as previous, should adjust with the mouse package number
 
-	u8  rf_len;
-	u8	proto;
-	u8	flow;
-	u8	type;
+    u8 rf_len;
+    u8 proto;
+    u8 flow;
+    u8 type;
 
-//	u32 gid0;		//pipe0 code,	used as sync code for control pipe in hamster
+//  u32 gid0;       //pipe0 code,   used as sync code for control pipe in hamster
 
-	u8	rssi;
-	u8	per;
-	u8	seq_no;
-	u8	rsvd;
+    u8 rssi;
+    u8 per;
+    u8 seq_no;
+    u8 rsvd;
 
-	u32 did;
+    u32 did;
 
-}rf_packet_pairing_t;
-
-typedef struct {
-	u32 dma_len;            //won't be a fixed number as previous, should adjust with the mouse package number
-
-	u8  rf_len;
-	u8	proto;
-	u8	flow;
-	u8	type;
-
-//	u32 gid;		//pipe0 code,	used as sync code for control pipe in hamster
-
-	u8	rssi;
-	u8	per;
-	u8	seq_no;
-	u8	pno;
-	u8 data[MOUSE_FRAME_DATA_NUM*sizeof(mouse_data_t)]; //now the data length is variable, if the previous no ACK, data will send again in next time
-
-}rf_packet_mouse_t;
+} rf_packet_pairing_t;
 
 typedef struct {
-	u32 dma_len;            //won't be a fixed number as previous, should adjust with the mouse package number
+    u32 dma_len;  //won't be a fixed number as previous, should adjust with the mouse package number
 
-	u8  rf_len;
-	u8	proto;
-	u8	flow;
-	u8	type;
+    u8 rf_len;
+    u8 proto;
+    u8 flow;
+    u8 type;
 
-//	u32 gid;		//pipe0 code,	used as sync code for control pipe in hamster
+//  u32 gid;        //pipe0 code,   used as sync code for control pipe in hamster
 
-	u8	rssi;
-	u8	per;
-	u8	seq_no;
-	u8	pno;
+    u8 rssi;
+    u8 per;
+    u8 seq_no;
+    u8 pno;
+    u8 data[MOUSE_FRAME_DATA_NUM*sizeof(mouse_data_t)];  //now the data length is variable, if the previous no ACK, data will send again in next time
 
-	u32 did;
+} rf_packet_mouse_t;
 
-	u8 data[4*sizeof(kb_data_t)]; //now the data length is variable, if the previous no ACK, data will send again in next time
+typedef struct {
+    u32 dma_len;  //won't be a fixed number as previous, should adjust with the mouse package number
 
-}rf_packet_keyboard_t;
+    u8 rf_len;
+    u8 proto;
+    u8 flow;
+    u8 type;
+
+//  u32 gid;        //pipe0 code,   used as sync code for control pipe in hamster
+
+    u8 rssi;
+    u8 per;
+    u8 seq_no;
+    u8 pno;
+
+    u32 did;
+
+    u8 data[4*sizeof(kb_data_t)];  //now the data length is variable, if the previous no ACK, data will send again in next time
+
+} rf_packet_keyboard_t;
 
 ////////////////////////// host side ///////////////////////////////
 typedef struct{
-	u32 dma_len;
+    u32 dma_len;
 
-	u8  rf_len;
-	u8	proto;
-	u8	flow;
-	u8	type;
+    u8 rf_len;
+    u8 proto;
+    u8 flow;
+    u8 type;
 
-//	u32 gid0;
+//  u32 gid0;
 
-	u8	rssi;
-	u8	per;
-	u16	tick;
+    u8 rssi;
+    u8 per;
+    u16 tick;
 
-	u8	chn;
-	u8	info0;
-	u8	info1;
-	u8	info2;
+    u8 chn;
+    u8 info0;
+    u8 info1;
+    u8 info2;
 
-	u32 gid1;
-	u32 did;
+    u32 gid1;
+    u32 did;
 
-}rf_packet_debug_t;
-
-
-typedef struct{
-	u32 dma_len;            //won't be a fixed number as previous, should adjust with the mouse package number
-	u8  rf_len;
-	u8	proto;
-	u8	flow;
-	u8	type;
-
-//	u32 gid0;		//pipe0 code,	used as sync code for control pipe in hamster
-
-	u8	rssi;
-	u8	per;
-	u16	tick;
-	u8	chn;
-}rf_ack_empty_t;
-
+} rf_packet_debug_t;
 
 typedef struct{
-	u32 dma_len;            //won't be a fixed number as previous, should adjust with the mouse package number
+    u32 dma_len;  //won't be a fixed number as previous, should adjust with the mouse package number
+    u8 rf_len;
+    u8 proto;
+    u8 flow;
+    u8 type;
 
-	u8  rf_len;
-	u8	proto;
-	u8	flow;
-	u8	type;
+//  u32 gid0;       //pipe0 code,   used as sync code for control pipe in hamster
 
-//	u32 gid0;		//pipe0 code,	used as sync code for control pipe in hamster
-
-	u8	rssi;
-	u8	per;
-	u16	tick;
-	u8	chn;
-	u8	info0;
-	u8	info1;
-	u8	info2;
-
-	u32 gid1;		//pipe1 code,	used as sync code for data pipe in hamster
-	u32 did;
-
-}rf_packet_ack_pairing_t;
+    u8 rssi;
+    u8 per;
+    u16 tick;
+    u8 chn;
+} rf_ack_empty_t;
 
 typedef struct{
-	u32 dma_len;            //won't be a fixed number as previous, should adjust with the mouse package number
+    u32 dma_len;  //won't be a fixed number as previous, should adjust with the mouse package number
 
-	u8  rf_len;
-	u8	proto;
-	u8	flow;
-	u8	type;
+    u8 rf_len;
+    u8 proto;
+    u8 flow;
+    u8 type;
 
-//	u32 gid;		//pipe0 code,	used as sync code for control pipe in hamster
+//  u32 gid0;       //pipe0 code,   used as sync code for control pipe in hamster
 
-	u8	rssi;
-	u8	per;
-	u16	tick;
-	u8	chn;
+    u8 rssi;
+    u8 per;
+    u16 tick;
+    u8 chn;
+    u8 info0;
+    u8 info1;
+    u8 info2;
 
-    u8  info;
-}rf_packet_ack_mouse_t;
+    u32 gid1;  //pipe1 code,   used as sync code for data pipe in hamster
+    u32 did;
+
+} rf_packet_ack_pairing_t;
 
 typedef struct{
-	u32 dma_len;            //won't be a fixed number as previous, should adjust with the mouse package number
+    u32 dma_len;  //won't be a fixed number as previous, should adjust with the mouse package number
 
-	u8  rf_len;
-	u8	proto;
-	u8	flow;
-	u8	type;
+    u8 rf_len;
+    u8 proto;
+    u8 flow;
+    u8 type;
 
-//	u32 gid;		//pipe0 code,	used as sync code for control pipe in hamster
+//  u32 gid;        //pipe0 code,   used as sync code for control pipe in hamster
 
-	u8	rssi;
-	u8	per;
-	u16	tick;
-	u8	chn;
-	u8	status;
-}rf_packet_ack_keyboard_t;
+    u8 rssi;
+    u8 per;
+    u16 tick;
+    u8 chn;
+
+    u8 info;
+} rf_packet_ack_mouse_t;
+
+typedef struct{
+    u32 dma_len;  //won't be a fixed number as previous, should adjust with the mouse package number
+
+    u8 rf_len;
+    u8 proto;
+    u8 flow;
+    u8 type;
+
+//  u32 gid;        //pipe0 code,   used as sync code for control pipe in hamster
+
+    u8 rssi;
+    u8 per;
+    u16 tick;
+    u8 chn;
+    u8 status;
+} rf_packet_ack_keyboard_t;
 
 #endif /* LED_RF_FRAME_H_ */
